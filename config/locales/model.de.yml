@@ -112,6 +112,7 @@ de:
         max_participants: Teilnehmerlimit
         comment: Anmerkungen
         reference_line: Verwendungszweck
+        mailinglist_slug: Mailinglisten-Titel
       registration:
         event: Veranstaltung
         person: Person
@@ -310,8 +311,15 @@ de:
 
   validations:
     event:
+      title:
+        charset: darf nur Buchstaben, Zahlen, Leerzeichen und Bindestriche enthalten
+        format: sollte den Ort und das vollständige Jahr enthalten
       reference_line:
-        charset: darf nur Buchstaben, Zahlen, Leerzeichen und Bindestrichte enthalten
+        charset: darf nur Buchstaben, Zahlen, Leerzeichen und Bindestriche enthalten
+        format: sollte zum Titel passen und das Jahr zweistellig enthalten
+      mailinglist_slug:
+        charset: darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten
+        format: sollte zum Titel passen und das Jahr zweistellig enthalten
     registration:
       must_accept_terms_of_service: Die Teilnahmebedingungen müssen akzeptiert werden
 

@@ -1,11 +1,11 @@
-mailinglist_mathematikerkonferenz_orgas:
-  title: mathematikerkonferenz-orgas
-  receiver_group: group_mathematikerkonferenz_orgas
+mailinglist_mathematikkonferenz_orgas:
+  title: mathematikkonferenz-orgas
+  receiver_group: group_mathematikkonferenz_orgas
 
-mailinglist_mathematikerkonferenz_teilnehmer:
-  title: mathematikerkonferenz-teilnehmer
-  sender_group: group_mathematikerkonferenz_orgas
-  receiver_group: group_mathematikerkonferenz_teilnehmer
+mailinglist_mathematikkonferenz_teilnehmer:
+  title: mathematikkonferenz-teilnehmer
+  sender_group: group_mathematikkonferenz_orgas
+  receiver_group: group_mathematikkonferenz_teilnehmer
 
 # <% 2012.upto(2027) do |i| %>
 mailinglist_akademie_<%= i %>_orgas:
