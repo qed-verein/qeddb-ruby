@@ -68,13 +68,15 @@ end
 
 group :development do
   # Access an interactive console on exception pages or by calling 'console' anywhere in the code.
+  gem 'irb', require: false
   gem 'listen', '~> 3.3'
-  gem 'web-console', '>= 4.1.0'
-  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
+  gem 'rdoc', require: false
   gem 'rubocop', '~> 1.80', require: false
   gem 'rubocop-capybara', '~> 2.22', require: false
   gem 'rubocop-discourse', '~> 3.12', require: false
   gem 'rubocop-rails', '~> 2.33', require: false
+  gem 'web-console', '>= 4.1.0'
+  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
 end
@@ -83,6 +85,8 @@ group :test do
   # Adds support for Capybara system testing and selenium driver
   gem 'capybara', '>= 3.26'
   gem 'drb', '~> 2.2'
+  # Explicitly set version, since Rails 6.1 doesn't support newer versions
+  gem 'minitest', '<5.19'
   gem 'selenium-webdriver', '~> 4.11', '<= 4.32.0'
 end
 
