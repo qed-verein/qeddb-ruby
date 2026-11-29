@@ -46,6 +46,7 @@ Rails.application.routes.draw do
       get 'payments'
       get 'sepa_mandate'
       get 'groups'
+      get 'vcard'
 
       get 'edit_addresses'
       get 'edit_privacy'

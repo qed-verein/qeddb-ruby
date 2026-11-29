@@ -18,6 +18,21 @@ class Contact < ApplicationRecord
   default_scope { order(:priority) }
   # TODO: Validierung für Email etc.
 
+  PHONE_PROTOCOLS = %w[telefon mobil handy].freeze
+  MOBILE_PROTOCOLS = %w[mobil handy].freeze
+
+  def protocol_key
+    protocol.to_s.split.first.to_s.downcase
+  end
+
+  def phone?
+    PHONE_PROTOCOLS.include?(protocol_key)
+  end
+
+  def mobile?
+    MOBILE_PROTOCOLS.include?(protocol_key)
+  end
+
   def object_name
     person ? person.full_name : 'Contact'
   end

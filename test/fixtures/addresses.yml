@@ -83,3 +83,15 @@ address_fang:
   city: Uqbar
   postal_code: 12345
   priority: 1
+
+# <% %w[vcard_public vcard_published].each do |p| %>
+address_<%= p %>:
+  addressable: <%= p %>
+  addressable_type: Person
+  country: Deutschland
+  city: Göttingen
+  postal_code: 37073
+  street_name: Bunsenstraße
+  house_number: 3
+  priority: 1
+# <% end %>

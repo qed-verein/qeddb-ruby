@@ -154,3 +154,33 @@ fang:
   account_name: fang
   first_name: Prof. María
   last_name: Hlör U. Fang
+
+# Für vCard-Tests: veröffentlichtes Profil, aber keine Details freigegeben
+vcard_public:
+  <<: *DEFAULTS
+  account_name: vcardpublic
+  first_name: Emmy
+  last_name: Noether
+  email_address: emmy.noether@example.com
+  birthday: 1882-03-23
+  meal_preference: vegan
+  comment: Privater Kommentar von Emmy
+  publish: true
+  publish_email: false
+  publish_birthday: false
+  publish_address: false
+
+# Für vCard-Tests: veröffentlichtes Profil mit allen Details
+vcard_published:
+  <<: *DEFAULTS
+  account_name: vcardpublished
+  first_name: Sophie
+  last_name: Germain
+  email_address: sophie.germain@example.com
+  birthday: 1776-04-01
+  meal_preference: vegetarisch
+  comment: Privater Kommentar von Sophie
+  publish: true
+  publish_email: true
+  publish_birthday: true
+  publish_address: true

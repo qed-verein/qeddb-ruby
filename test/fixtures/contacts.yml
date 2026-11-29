@@ -25,3 +25,23 @@ contact2:
   protocol: ICQ
   identifier: 271828182
   priority: 4
+
+# <% %w[vcard_public vcard_published].each do |p| %>
+contact_<%= p %>_mobil:
+  person: <%= p %>
+  protocol: Mobil
+  identifier: 0170 1234567
+  priority: 1
+
+contact_<%= p %>_telegram:
+  person: <%= p %>
+  protocol: Telegram
+  identifier: <%= p %>
+  priority: 2
+
+contact_<%= p %>_matrix:
+  person: <%= p %>
+  protocol: Matrix
+  identifier: SL_2(K)
+  priority: 3
+# <% end %>
