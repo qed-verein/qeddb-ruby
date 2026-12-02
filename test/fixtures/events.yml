@@ -1,7 +1,8 @@
-event_mathematikerkonferenz:
+event_mathematikkonferenz:
   hostel: hostel1
-  title: Mathematikerkonferenz
-  homepage: http://example.com/mathematikerkonferenz
+  title: Mathematikkonferenz 2002
+  homepage: http://example.com/mathematikkonferenz
+  reference_line: Mathematikkonferenz 02
   start: 2017-01-01
   end: 2017-02-02
   deadline: 2016-01-01

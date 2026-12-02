@@ -1,7 +1,7 @@
 # Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 registration1:
-  event: event_mathematikerkonferenz
+  event: event_mathematikkonferenz
   person: person1
   status: 1
   organizer: true
@@ -18,7 +18,7 @@ registration1:
   comment: bringe einen Beamer mit
 
 registration2:
-  event: event_mathematikerkonferenz
+  event: event_mathematikkonferenz
   person: person2
   status: 2
   organizer: false
@@ -34,7 +34,7 @@ registration2:
   comment: bringe ein Kuchen mit
 
 registration3:
-  event: event_mathematikerkonferenz
+  event: event_mathematikkonferenz
   person: person3
   status: 4
   organizer: false

@@ -85,6 +85,7 @@ GEM
     crass (1.0.6)
     date (3.5.1)
     drb (2.2.3)
+    erb (6.0.7)
     erubi (1.13.1)
     faraday (2.14.1)
       faraday-net_http (>= 2.0, < 3.5)
@@ -100,6 +101,12 @@ GEM
     i18n (1.14.8)
       concurrent-ruby (~> 1.0)
     iban-tools (1.2.1)
+    io-console (0.9.5)
+    irb (1.19.0)
+      pp (>= 0.6.0)
+      prism (>= 1.3.0)
+      rdoc (>= 4.0.0)
+      reline (>= 0.4.2)
     jbuilder (2.13.0)
       actionview (>= 5.0.0)
       activesupport (>= 5.0.0)
@@ -134,8 +141,7 @@ GEM
     method_source (1.1.0)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
-    minitest (6.0.1)
-      prism (~> 1.5)
+    minitest (5.18.1)
     msgpack (1.8.0)
     multi_xml (0.8.1)
       bigdecimal (>= 3.1, < 5)
@@ -190,6 +196,9 @@ GEM
     parser (3.3.10.1)
       ast (~> 2.4.1)
       racc
+    pp (0.6.4)
+      prettyprint
+    prettyprint (0.2.1)
     prism (1.9.0)
     public_suffix (7.0.2)
     puma (5.6.9)
@@ -240,7 +249,18 @@ GEM
       ffi (~> 1.0)
     rb_sys (0.9.124)
       rake-compiler-dock (= 1.11.0)
+    rbs (4.2.0)
+      logger
+      prism (>= 1.6.0)
+      tsort
+    rdoc (8.1.0)
+      erb
+      prism (>= 1.6.0)
+      rbs (>= 4.0.0)
+      tsort
     regexp_parser (2.11.3)
+    reline (0.7.0)
+      io-console (~> 0.5)
     request_store (1.7.0)
       rack (>= 1.4)
     rexml (3.4.4)
@@ -326,6 +346,7 @@ GEM
       sprockets (>= 3.0.0)
     thor (1.5.0)
     timeout (0.6.0)
+    tsort (0.2.0)
     typst (0.13.5)
       rb_sys (>= 0.9.116)
       rubyzip (~> 2.4)
@@ -378,12 +399,14 @@ DEPENDENCIES
   concurrent-ruby (= 1.3.4)
   drb (~> 2.2)
   ffi (~> 1.16.3)
+  irb
   jbuilder (~> 2.7)
   jquery-rails (~> 4.6.0)
   listen (~> 3.3)
   loaf (~> 0.10.0)
   mail (~> 2.8.1)
   material_icons (~> 4.0.0)
+  minitest (< 5.19)
   mutex_m
   mysql2
   pagy (~> 3.8.3)
@@ -393,6 +416,7 @@ DEPENDENCIES
   pundit_implications (~> 0.1.0)
   rails (~> 6.1.4)
   rails-i18n
+  rdoc
   rubocop (~> 1.80)
   rubocop-capybara (~> 2.22)
   rubocop-discourse (~> 3.12)

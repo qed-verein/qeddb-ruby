@@ -58,16 +58,16 @@ group_z:
   description: Additive Gruppe der ganzen Zahlen
   kind: manual
 
-group_mathematikerkonferenz_orgas:
-  title: Orgas der Mathematikerkonferenz
-  event: event_mathematikerkonferenz
-  description: Alle Orgas der Mathematikerkonferenz
+group_mathematikkonferenz_orgas:
+  title: Orgas der Mathematikkonferenz
+  event: event_mathematikkonferenz
+  description: Alle Orgas der Mathematikkonferenz
   kind: organizers
 
-group_mathematikerkonferenz_teilnehmer:
-  title: Teilnehmer der Mathematikerkonferenz
-  event: event_mathematikerkonferenz
-  description: Alle Teilnehmer der Mathematikerkonferenz
+group_mathematikkonferenz_teilnehmer:
+  title: Teilnehmer der Mathematikkonferenz
+  event: event_mathematikkonferenz
+  description: Alle Teilnehmer der Mathematikkonferenz
   kind: participants
 
 group_physikerkonferenz_orgas:
