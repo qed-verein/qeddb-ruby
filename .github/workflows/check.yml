@@ -20,7 +20,7 @@ jobs:
           bundler-cache: true
 
       - name: Run RuboCop checks
-        run: bundle exec rubocop --fail-level warning
+        run: bundle exec rubocop --fail-level convention
 
   prettier:
     runs-on: ubuntu-latest
