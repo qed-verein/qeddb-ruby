@@ -48,7 +48,8 @@ class Event < ApplicationRecord
   # first check the characters are a reasonable subset, to have a more useful error message
   validates :title, format: { with: /\A[\p{Latin}\p{Emoji} -]+\z/, message: I18n.t('validations.event.title.charset') }
   # then separately check it follows a reasonable format
-  validates :title, format: { with: /\A[\p{Latin}\p{Emoji} -]+ [\d]{4}\z/, message: I18n.t('validations.event.title.format') }
+  validates :title,
+            format: { with: /\A[\p{Latin}\p{Emoji} -]+ \d{4}\z/, message: I18n.t('validations.event.title.format') }
   validates :homepage, length: { maximum: 200 }
   validate :time_ordering
   validates :cost, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
@@ -58,13 +59,18 @@ class Event < ApplicationRecord
   validates :reference_line,
             format: { with: /\A[a-zA-Z0-9 -]+\z/, message: I18n.t('validations.event.reference_line.charset') }
   validates :reference_line,
-            format: { with: /\A[a-zA-Z0-9 -]+ [\d]{2}\z/, message: I18n.t('validations.event.reference_line.format') }
+            format: { with: /\A[a-zA-Z0-9 -]+ \d{2}\z/, message: I18n.t('validations.event.reference_line.format') }
   attr_accessor :mailinglist_slug
+
   validates :mailinglist_slug, length: { maximum: 25 }, if: -> { new_record? }
   validates :mailinglist_slug,
-            format: { with: /\A[a-z0-9-]+\z/, message: I18n.t('validations.event.mailinglist_slug.charset') }, if: -> { new_record? }
+            format: { with: /\A[a-z0-9-]+\z/,
+                      message: I18n.t('validations.event.mailinglist_slug.charset') },
+            if: -> { new_record? }
   validates :mailinglist_slug,
-            format: { with: /\A[a-z0-9-]+[\d]{2}\z/, message: I18n.t('validations.event.mailinglist_slug.format') }, if: -> { new_record? }
+            format: { with: /\A[a-z0-9-]+\d{2}\z/,
+                      message: I18n.t('validations.event.mailinglist_slug.format') },
+            if: -> { new_record? }
   validate :max_participants_not_exceeded
 
   before_validation :set_defaults, if: -> { new_record? }
@@ -210,11 +216,11 @@ class Event < ApplicationRecord
 
   def check_mailinglist_slug_for_spaces
     return if mailinglist_slug.nil?
+
     errors.add(:mailinglist_slug, 'darf keine Leerzeichen enthalten') if mailinglist_slug.include?(' ')
   end
 
-  def check_reference_line
-  end
+  def check_reference_line; end
 
   # Überprüft ob die angegeben Zeiten für Anfang und Ende in der korrekten Reihenfolge sind.
   def time_ordering
