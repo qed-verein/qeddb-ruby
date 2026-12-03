@@ -129,6 +129,8 @@ Wir linten und formatten den rubycode mit rubocop. Das lässt sich mit `docker c
 
 Wir formattieren javascript, html, yaml und json mit prettier. Das lässt sich mit `yarnpkg run prettier -c .` überprüfen. Mit `yarnpkg run prettier -w .` werden die Formattierungen automatisch korrigiert.
 
+Diese checks werden auch in einer Github-pipeline ausgeführt (s. `.github/workflows/`). Diese lassen sich lokal bspw. mit [https://github.com/nektos/act](https://github.com/nektos/act) testen.
+
 ## Verzeichnisstruktur
 
 - `app` - Hier befindet sich der eigentliche Programmcode.

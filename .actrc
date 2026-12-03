@@ -1,0 +1,2 @@
+# We need to use 24.04 for the workflow and act doesn't know it by default
+-P ubuntu-24.04=catthehacker/ubuntu:runner-24.04
