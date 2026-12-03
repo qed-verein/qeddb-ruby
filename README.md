@@ -131,6 +131,8 @@ Wir formattieren javascript, html, yaml und json mit prettier. Das lässt sich m
 
 Diese checks werden auch in einer Github-pipeline ausgeführt (s. `.github/workflows/`). Diese lassen sich lokal bspw. mit [https://github.com/nektos/act](https://github.com/nektos/act) testen.
 
+In `hooks/` ist ein pre-push hook. Diesen kann man nach `.git/hooks/` kopieren um linting und formatting vor dem push zu checken. Der Check ist etwas zu langsam für einen pre-commit hook.
+
 ## Verzeichnisstruktur
 
 - `app` - Hier befindet sich der eigentliche Programmcode.
