@@ -128,7 +128,7 @@ de:
         departure: Abfahrtszeit
         nights_stay: Übernachtungen
         station_arrival: Anreisebahnhof
-        station_departure: Abfahrtsbahnhof
+        station_departure: Abreisebahnhof
         railway_discount: Bahncard
 
         member_discount: Mitgliedsermäßigung

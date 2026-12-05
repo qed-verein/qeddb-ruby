@@ -14,7 +14,16 @@ de:
     person:
       generalinfo: Personendaten
       settings: Einstellungen
-      additional_information: Weitere Informationen
+    additional_information:
+      title: Weitere Informationen
+      note:
+        event: (wird für zukünftige Veranstaltungen übernommen)
+        travel: (wird für zukünftige Reisen übernommen)
+      hints:
+        railway_station: Voreinstellung für den An/Abreisebahnhof
+        railway_discount: Für Ermäßigungen wie BahnCard oder Semesterticket
+        meal_preference: Für besondere Essenwünsche wie Vegetarier oder Allergien
+        comment: Freifeld für beliebige weitere Informationen
   outstanding_payments:
     show:
       title: Offene Posten
