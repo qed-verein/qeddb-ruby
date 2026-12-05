@@ -80,8 +80,9 @@ module PeopleHelper
     return nil unless policy(person).archive_person? && person.archived_at.nil?
 
     form_with url: send('archive_person_path', person),
-                    data: { confirm: format('Person „%s“ datenschutzkonform löschen?'\
-                    'Bitte überprüfe, dass die Person keine offenen Rechnungen hat (oder frage einen Kassier).', person.full_name) } do
+              data: { confirm: format('Person „%s“ datenschutzkonform löschen?' \
+                                      'Bitte überprüfe, dass die Person keine offenen Rechnungen hat ' \
+                                      '(oder frage einen Kassier).', person.full_name) } do
       button_tag class: 'button' do
         concat tag.i(class: 'material-icons md-24') { 'delete' }
         concat t('actions.person.archive')
