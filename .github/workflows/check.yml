@@ -94,10 +94,27 @@ jobs:
       - name: Prepare database
         run: bin/rails db:prepare
 
+      - name: Start Rails server
+        run: |
+          bundle exec rails server -b 0.0.0.0 > /tmp/qeddb-rails.log 2>&1 &
+          echo $! > /tmp/qeddb-rails.pid
+
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then
+              echo "Rails server is ready"
+              exit 0
+            fi
+
+            if ! kill -0 "$(cat /tmp/qeddb-rails.pid)" 2>/dev/null; then
+              cat /tmp/qeddb-rails.log
+              exit 1
+            fi
+
+            sleep 2
+          done
+
+          cat /tmp/qeddb-rails.log
+          exit 1
+
       - name: Run Cypress
-        uses: cypress-io/github-action@v6
-        with:
-          install: false
-          start: bundle exec rails server -b 0.0.0.0
-          wait-on: http://127.0.0.1:3000
-          command: yarn cypress run
+        run: yarn cypress run
