@@ -1,5 +1,5 @@
 <% provide :title, Person.model_name.human(count: :other) %>
-<h1><%= Person.model_name.human(count: :other) =%></h1>
+<h1><%= Person.model_name.human(count: :other) -%></h1>
 
 <% if @person_policy.list_members? %>
 
@@ -7,145 +7,144 @@
 
 <div class="flexlayout">
 <fieldset>
-	<legend>Ansicht konfigurieren</legend>
-	<div class="flexlayout">
-	<fieldset>
-		<label>Personen auswählen</label>
-		<%= checkbox("show_member_row", "Mitglieder anzeigen", true) %>
-		<%= checkbox("show_non_member_row", "Nichtmitglieder anzeigen", true) %>
-	</fieldset>
-	<fieldset>
-		<label>Informationen auswählen</label>
-		<%= checkbox("show_person_field", "Geschlecht und Geburtstag", true) %>
-		<%= checkbox("show_phone_field", "Handynummer", true) %>
-		<%= checkbox("show_email_field", "Emailadresse", true) %>
-		<%= checkbox("show_address_field", "Addressdaten", true) %>
-		<%= checkbox("show_account_field", "Benutzerkonto", false) %>
-		<%= checkbox("show_status_field", "Mitgliedsstatus", false) %>
-		<%= checkbox("show_events_count_field", "Anzahl Veranstaltungen", false) %>
-		<% if @person_policy.view_payments? %>
-		  <%= checkbox("show_payment_field", "Zahlungsstatus", false) %>
-		<% end %>
-	</fieldset>
-	</div>
-	<div class="actions">
-		<%= download_table_button('#people_table') %>
-	</div>
+  <legend>Ansicht konfigurieren</legend>
+  <div class="flexlayout">
+  <fieldset>
+    <label>Personen auswählen</label>
+    <%= checkbox("show_member_row", "Mitglieder anzeigen", true) %>
+    <%= checkbox("show_non_member_row", "Nichtmitglieder anzeigen", true) %>
+  </fieldset>
+  <fieldset>
+    <label>Informationen auswählen</label>
+    <%= checkbox("show_person_field", "Geschlecht und Geburtstag", true) %>
+    <%= checkbox("show_phone_field", "Handynummer", true) %>
+    <%= checkbox("show_email_field", "Emailadresse", true) %>
+    <%= checkbox("show_address_field", "Addressdaten", true) %>
+    <%= checkbox("show_account_field", "Benutzerkonto", false) %>
+    <%= checkbox("show_status_field", "Mitgliedsstatus", false) %>
+    <%= checkbox("show_events_count_field", "Anzahl Veranstaltungen", false) %>
+    <% if @person_policy.view_payments? %>
+      <%= checkbox("show_payment_field", "Zahlungsstatus", false) %>
+    <% end %>
+  </fieldset>
+  </div>
+  <div class="actions">
+    <%= download_table_button('#people_table') %>
+  </div>
 </fieldset>
 </div>
 
 <table class="indexed_table" id="people_table">
-	<thead>
-		<tr>
-			<th>#</th>
-			<th data-sort="string"><%= Person.human_attribute_name :first_name %></th>
-			<th data-sort="string"><%= Person.human_attribute_name :last_name %></th>
-			<th data-sort="string" class="person_field"><%= Person.human_attribute_name :gender %></th>
-			<th data-sort="string" class="person_field"><%= Person.human_attribute_name :birthday %></th>
-			<th data-sort="string" class="email_field"><%= Person.human_attribute_name :email_address %></th>
-			<th data-sort="string" class="address_field"><%= Person.human_attribute_name :main_address %></th>
-			<th data-sort="string" class="phone_field"><%= Person.human_attribute_name :mobile_phone %></th>
-			<th data-sort="int"    class="account_field"><%= Person.human_attribute_name :id %></th>
-			<th data-sort="string" class="account_field"><%= Person.human_attribute_name :account_name %></th>
-			<th data-sort="string" class="account_field"><%= Person.human_attribute_name :active %></th>
-			<th data-sort="string" class="status_field"><%= Person.human_attribute_name :member %></th>
-			<th data-sort="string" class="status_field"><%= Person.human_attribute_name :joined %></th>
-			<th data-sort="string" class="status_field"><%= Person.human_attribute_name :quitted %></th>
-			<th data-sort="int" class="events_count_field"><%= Person.human_attribute_name :participated_events_count %></th>
-			<% if @person_policy.view_payments? %>
-			<th data-sort="string" class="payment_field"><%= Person.human_attribute_name :paid_until %></th>
-			<% end %>
-		</tr>
-	</thead>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th data-sort="string"><%= Person.human_attribute_name :first_name %></th>
+      <th data-sort="string"><%= Person.human_attribute_name :last_name %></th>
+      <th data-sort="string" class="person_field"><%= Person.human_attribute_name :gender %></th>
+      <th data-sort="string" class="person_field"><%= Person.human_attribute_name :birthday %></th>
+      <th data-sort="string" class="email_field"><%= Person.human_attribute_name :email_address %></th>
+      <th data-sort="string" class="address_field"><%= Person.human_attribute_name :main_address %></th>
+      <th data-sort="string" class="phone_field"><%= Person.human_attribute_name :mobile_phone %></th>
+      <th data-sort="int" class="account_field"><%= Person.human_attribute_name :id %></th>
+      <th data-sort="string" class="account_field"><%= Person.human_attribute_name :account_name %></th>
+      <th data-sort="string" class="account_field"><%= Person.human_attribute_name :active %></th>
+      <th data-sort="string" class="status_field"><%= Person.human_attribute_name :member %></th>
+      <th data-sort="string" class="status_field"><%= Person.human_attribute_name :joined %></th>
+      <th data-sort="string" class="status_field"><%= Person.human_attribute_name :quitted %></th>
+      <th data-sort="int" class="events_count_field"><%= Person.human_attribute_name :participated_events_count %></th>
+      <% if @person_policy.view_payments? %>
+      <th data-sort="string" class="payment_field"><%= Person.human_attribute_name :paid_until %></th>
+      <% end %>
+    </tr>
+  </thead>
 
-	<tbody>
-		<% @people.each do |person| %>
-			<tr class="<%= person.member? ? 'member_row' : 'non_member_row' %>">
-				<td></td>
-				<% if @person_policy.view_private? || person.publish %>
-				<td><%= link_to person.first_name, person %></td>
-				<td><%= link_to person.last_name, person %></td>
-				<% else %>
-				<td><%= person.first_name %></td>
-				<td><%= person.last_name %></td>
-				<% end %>
+  <tbody>
+    <% @people.each do |person| %>
+      <tr class="<%= person.member? ? 'member_row' : 'non_member_row' %>">
+        <td></td>
+        <% if @person_policy.view_private? || person.publish %>
+        <td><%= link_to person.first_name, person %></td>
+        <td><%= link_to person.last_name, person %></td>
+        <% else %>
+        <td><%= person.first_name %></td>
+        <td><%= person.last_name %></td>
+        <% end %>
 
-				<td class="person_field"><%= Person.human_enum_value(:gender, person.gender) %></td>
+        <td class="person_field"><%= Person.human_enum_value(:gender, person.gender) %></td>
 
-				<% if @person_policy.view_private? || (person.publish && person.publish_birthday) %>
-					<td class="person_field" data-sort-value="<%= person.birthday %>">
-						<%= render_date person.birthday %>
-					</td>
-				<% else %>
-					<td class="person_field"><%= tag.i "privat" %></td>
-				<% end %>
+        <% if @person_policy.view_private? || (person.publish && person.publish_birthday) %>
+          <td class="person_field" data-sort-value="<%= person.birthday %>">
+            <%= render_date person.birthday %>
+          </td>
+        <% else %>
+          <td class="person_field"><%= tag.i "privat" %></td>
+        <% end %>
 
+        <td class="email_field">
+          <% if @person_policy.view_private? || (person.publish && person.publish_email) %>
+            <%= mail_to person.email_address %>
+          <% else %>
+            <%= tag.i "privat" %>
+          <% end %>
+        </td>
 
-				<td class="email_field">
-					<% if @person_policy.view_private? || (person.publish && person.publish_email) %>
-						<%= mail_to person.email_address %>
-					<% else %>
-						<%= tag.i "privat" %>
-					<% end %>
-				</td>
+        <td class="address_field">
+          <% if @person_policy.view_private? || (person.publish && person.publish_address) %>
+            <%= check_unknown(person.main_address) {|a| render_inline_address(a)}	%>
+          <% else %>
+            <%= tag.i "privat" %>
+          <% end %>
+        </td>
 
-				<td class="address_field">
-					<% if @person_policy.view_private? || (person.publish && person.publish_address) %>
-						<%= check_unknown(person.main_address) {|a| render_inline_address(a)}	%>
-					<% else %>
-						<%= tag.i "privat" %>
-					<% end %>
-				</td>
+        <td class="phone_field">
+          <% if @person_policy.view_private? || (person.publish && person.publish_address) %>
+            <%= check_unknown(person.mobile_number) {|n| mobile_phone_html(n)}	%>
+          <% else %>
+            <%= tag.i "privat" %>
+          <% end %>
+        </td>
 
-				<td class="phone_field">
-					<% if @person_policy.view_private? || (person.publish && person.publish_address) %>
-						<%= check_unknown(person.mobile_number) {|n| mobile_phone_html(n)}	%>
-					<% else %>
-						<%= tag.i "privat" %>
-					<% end %>
-				</td>
+        <td class="account_field">
+          <%= person.id %>
+        </td>
 
-				<td class="account_field">
-					<%= person.id %>
-				</td>
+        <td class="account_field">
+          <%= person.account_name %>
+        </td>
 
-				<td class="account_field">
-					<%= person.account_name %>
-				</td>
+        <td class="account_field">
+          <%= render_yes_no(person.active) %>
+        </td>
 
-				<td class="account_field">
-					<%= render_yes_no(person.active) %>
-				</td>
+        <td class="status_field">
+          <%= render_yes_no(person.member?) %>
+        </td>
 
-				<td class="status_field">
-					<%= render_yes_no(person.member?) %>
-				</td>
+        <td class="status_field" data-sort-value="<%= person.joined %>">
+          <%= render_date person.joined %>
+        </td>
 
-				<td class="status_field" data-sort-value="<%= person.joined %>">
-					<%= render_date person.joined %>
-				</td>
+        <td class="status_field" data-sort-value="<%= person.quitted %>">
+          <%= render_date person.quitted %>
+        </td>
 
-				<td class="status_field" data-sort-value="<%= person.quitted %>">
-					<%= render_date person.quitted %>
-				</td>
+        <td class="events_count_field">
+          <%= @person_participated_events_count[person.id] || 0 %>
+        </td>
 
-				<td class="events_count_field">
-					<%= @person_participated_events_count[person.id] || 0 %>
-				</td>
-
-				<% if @person_policy.view_payments? %>
-					<td class="payment_field" data-sort-value="<%= person.paid_until %>"><%= render_date(person.paid_until) %></td>
-				<% end %>
-			</tr>
-		<% end %>
-	</tbody>
+        <% if @person_policy.view_payments? %>
+          <td class="payment_field" data-sort-value="<%= person.paid_until %>"><%= render_date(person.paid_until) %></td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
 </table>
 </section>
 
 <script>
 $(function(){
-	$("#people_table").stupidtable();
-	$('#people_data input[type=checkbox]').each(function(index, item) {updateVisibility(item)})})
+  $("#people_table").stupidtable();
+  $('#people_data input[type=checkbox]').each(function(index, item) {updateVisibility(item)})})
 $('#people_data input[type=checkbox]').click(function() {updateVisibility(this)});
 </script>
 

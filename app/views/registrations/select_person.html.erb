@@ -5,17 +5,17 @@
 
 <%= form_tag event_select_person_path(@event) do %>
 <fieldset>
-	<legend>Benutzer wählen</legend>
-	<p>Wähle die Person aus, welche zur Veranstaltung <em><%= @event.title %></em> hinzugefügt werden soll.</p>
-	<div class="aligned">
-		<%= label_tag :person_id, Person.model_name.human %>
-                <%= searchable_select :person_id, 
+  <legend>Benutzer wählen</legend>
+  <p>Wähle die Person aus, welche zur Veranstaltung <em><%= @event.title %></em> hinzugefügt werden soll.</p>
+  <div class="aligned">
+    <%= label_tag :person_id, Person.model_name.human %>
+                <%= searchable_select :person_id,
                         options_from_collection_for_select(Person.all.sort_by(&:full_name), :id, :full_name),
                         placeholder: "#{Person.model_name.human} suchen", non_found: "Keine #{Person.model_name.human} gefunden" %>
-	</div>
-	<div class="actions">
-		<%= submit_tag "Weiter zu Anmeldung"  %>
-	</div>
+  </div>
+  <div class="actions">
+    <%= submit_tag "Weiter zu Anmeldung" %>
+  </div>
 </fieldset>
 <% end %>
 </article>
