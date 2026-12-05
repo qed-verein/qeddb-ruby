@@ -5,7 +5,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby '>= 4.0.0'
 
 # Keep Bundler aligned with Ruby 4.0's default JSON gem.
-gem 'json', '= 2.18.3'
+gem 'json', '~> 2.18.3'
 
 # Workaround for https://github.com/ffi/ffi/issues/1105
 gem 'ffi', '~> 1.16.3'
