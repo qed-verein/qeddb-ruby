@@ -9,7 +9,7 @@ class UserContext
 end
 
 class ApplicationController < ActionController::Base
-  include Pundit
+  include Pundit::Authorization
 
   breadcrumb Rails.configuration.database_title, :root_path
 

@@ -25,7 +25,7 @@ class Registration < ApplicationRecord
   #  cancelled: Die Person hat von sich aus abgesagt
   #  dummy:     Die Person ist ausschließlich aus technischen Gründen angemeldet
   #             (bspw. um eine zugehörige Zahlung einzutragen)
-  enum status: { pending: 1, confirmed: 2, rejected: 3, cancelled: 4, dummy: 5 }
+  enum :status, { pending: 1, confirmed: 2, rejected: 3, cancelled: 4, dummy: 5 }
 
   PARTICIPANT_STATUS = %i[pending confirmed].freeze
   scope :participant_scope, -> { where(status: PARTICIPANT_STATUS) }

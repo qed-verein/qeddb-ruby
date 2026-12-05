@@ -6,7 +6,7 @@ class RegistrationPayment < ApplicationRecord
   # Zu dieser Person gehört der Kontakt
   belongs_to :registration
 
-  enum payment_type: { transfer: 1, expense: 2 }
+  enum :payment_type, { transfer: 1, expense: 2 }
 
   # Validierungen
   validates :payment_type, :money_transfer_date, :money_amount, presence: true

@@ -8,7 +8,7 @@ ruby '>= 4.0.0'
 gem 'mysql2'
 
 ## PaperTrail for Version managment
-gem 'paper_trail', '~> 15.2.0'
+gem 'paper_trail', '~> 17.0.0'
 # Pundit for Authorization
 gem 'pundit', '~> 2.5.2'
 # Pundit Implications to handle permission implications
@@ -30,7 +30,7 @@ gem 'material_icons', '~> 4.0.0'
 gem 'jquery-rails', '~> 4.6.1'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.0'
+gem 'rails', '~> 8.0.0'
 # Use Puma as the app server
 gem 'puma', '~> 8.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
@@ -59,11 +59,11 @@ group :development do
   gem 'irb', require: false
   gem 'listen', '~> 3.10'
   gem 'rdoc', require: false
-  gem 'rubocop', '~> 1.80', require: false
-  gem 'rubocop-capybara', '~> 2.22', require: false
+  gem 'rubocop', '~> 1.93', require: false
+  gem 'rubocop-capybara', '~> 3.1', require: false
   gem 'rubocop-discourse', '~> 3.12', require: false
-  gem 'rubocop-rails', '~> 2.33', require: false
-  gem 'web-console', '>= 4.2.0'
+  gem 'rubocop-rails', '~> 2.38', require: false
+  gem 'web-console', '>= 4.3.0'
 
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
