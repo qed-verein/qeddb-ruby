@@ -9,7 +9,7 @@ class Mailinglist < ApplicationRecord
 
   # Art der Mailingliste
   enum :kind, { manual: 'manual', function: 'function', organizers: 'organizers',
-               participants: 'participants', exchange: 'exchange', bulletin: 'bulletin' }
+                participants: 'participants', exchange: 'exchange', bulletin: 'bulletin' }
   # Moderationsstatus (Präfix, damit es z.B. moderated_never? statt never? heißt)
   enum :moderation_state, { never: 'never', always: 'always', unknown_senders: 'unknown_senders' }, prefix: :moderated
 
