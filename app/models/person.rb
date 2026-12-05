@@ -130,8 +130,8 @@ class Person < ApplicationRecord
   # Standardwerte setzen
   after_initialize :set_defaults
   before_save :give_priority_numbers
-
   before_save :compute_membership_status
+  after_update :sync_registration_preferences
 
   # Dies ist ein Standardscope und sorgt dafür, dass Personen nach Nachname sortiert sind
   default_scope { order(:last_name) }
@@ -242,5 +242,23 @@ class Person < ApplicationRecord
 
   def object_name
     full_name
+  end
+
+  PREFERENCE_SYNC = {
+    railway_station: { station_departure: 'events.end >= :today',
+                       station_arrival: 'events.start > :today' },
+    railway_discount: { railway_discount: 'events.end >= :today' },
+    meal_preference: { meal_preference: 'events.deadline >= :today' }
+  }.freeze
+
+  def sync_registration_preferences
+    PREFERENCE_SYNC.each do |attr, targets|
+      next unless saved_change_to_attribute?(attr)
+
+      targets.each do |column, condition|
+        registrations.joins(:event).where(condition, today: Date.current)
+                     .update_all(column => self[attr]) # rubocop:disable Rails/SkipsModelValidations
+      end
+    end
   end
 end
