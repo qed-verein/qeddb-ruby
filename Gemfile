@@ -103,3 +103,5 @@ gem 'mail', '~> 2.8.1'
 
 # Required because mutex_m is not longer a standard Gem in Ruby 3.4
 gem 'mutex_m'
+# Required because csv is not longer a standard Gem in Ruby 3.4
+gem 'csv'
