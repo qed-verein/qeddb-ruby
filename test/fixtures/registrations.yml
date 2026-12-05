@@ -113,12 +113,20 @@ registration_uqbar4:
   status: 1
   organizer: false
 
+Netzmeistertreffen_heino:
+  event: Netzmeistertreffen
+  person: heino
+  status: 1
+  organizer: false
+  nights_stay: 0
+
 # <% 2012.upto(2027) do |i| %>
 registration_akademie<%= i %>_heino:
   event: akademie_<%= i %>
   person: heino
   status: 1
   organizer: false
+  nights_stay: 0
 
 registration_akademie<%= i %>_tim:
   event: akademie_<%= i %>
