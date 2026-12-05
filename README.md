@@ -127,7 +127,11 @@ Die Häfen können über die Umgebungsvariablen `RAILS_HTTP_PORT` und `MARIADB_P
 
 Wir linten und formatten den rubycode mit rubocop. Das lässt sich mit `docker compose exec qeddb bundler exec rubocop` überprüfen (sofern der docker container läufter). Mit der flag `-A` lassen sich auch Probleme automatisch korrigieren.
 
-Wir formattieren javascript, html, yaml und json mit prettier. Das lässt sich mit `yarn run prettier -c .` überprüfen. Mit `yarn run prettier -w .` werden die Formattierungen automatisch korrigiert.
+Wir formattieren javascript, html, yaml und json mit prettier. Das lässt sich mit `yarnpkg run prettier -c .` überprüfen. Mit `yarnpkg run prettier -w .` werden die Formattierungen automatisch korrigiert.
+
+Diese checks werden auch in einer Github-pipeline ausgeführt (s. `.github/workflows/`). Diese lassen sich lokal bspw. mit [https://github.com/nektos/act](https://github.com/nektos/act) testen.
+
+In `hooks/` ist ein pre-push hook. Diesen kann man nach `.git/hooks/` kopieren um linting und formatting vor dem push zu checken. Der Check ist etwas zu langsam für einen pre-commit hook.
 
 ## Verzeichnisstruktur
 

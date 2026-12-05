@@ -26,8 +26,7 @@ class EventTest < ActiveSupport::TestCase
       deadline: Time.zone.local(2023, 1, 1),
       max_participants: 20,
       cost: 100,
-      mailinglist_slug: 'umlaute23'
-    }
+      mailinglist_slug: 'umlaute23' }
   end
 
   def long_title
@@ -36,8 +35,7 @@ class EventTest < ActiveSupport::TestCase
       end: Time.zone.local(2023, 2, 22),
       deadline: Time.zone.local(2023, 1, 1),
       max_participants: 20,
-      cost: 100,
-    }
+      cost: 100 }
   end
 
   test 'create_event' do
@@ -115,5 +113,4 @@ class EventTest < ActiveSupport::TestCase
     end
     assert_equal('test23', event.mailinglist_slug)
   end
-
 end

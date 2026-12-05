@@ -35,6 +35,7 @@ services:
       - "./Rakefile:/app/Rakefile"
       - "./.rubocop.yml:/app/.rubocop.yml"
       - "./config.ru:/app/config.ru"
+      - "./.gitignore:/app/.gitignore" # helpful for prettier
     depends_on:
       mariadb:
         condition: service_healthy
