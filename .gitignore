@@ -61,6 +61,9 @@ node_modules/
 yarn-debug.log*
 .yarn-integrity
 
+# Ignore cypress artifacts
+/cypress/screenshots
+
 # Ignore uploaded files in development
 /storage/*
 !/storage/.keep

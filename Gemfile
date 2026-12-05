@@ -2,7 +2,10 @@ source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 # Ruby interpreter version
-ruby '>= 3.3.0'
+ruby '>= 4.0.0'
+
+# Keep Bundler aligned with Ruby 4.0's default JSON gem.
+gem 'json', '~> 2.18.3'
 
 # Workaround for https://github.com/ffi/ffi/issues/1105
 gem 'ffi', '~> 1.16.3'
@@ -58,7 +61,7 @@ gem 'bootsnap', '>= 1.4.2', require: false
 gem 'sprockets-rails', require: 'sprockets/railtie'
 
 # Typst for pdf generation
-gem 'typst', '~> 0.13'
+gem 'typst', '~> 0.15'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -88,7 +91,7 @@ group :test do
   gem 'drb', '~> 2.2'
   # Explicitly set version, since Rails 6.1 doesn't support newer versions
   gem 'minitest', '<5.19'
-  gem 'selenium-webdriver', '~> 4.11', '<= 4.32.0'
+  gem 'selenium-webdriver', '~> 4.35.0'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
@@ -103,3 +106,9 @@ gem 'mail', '~> 2.8.1'
 
 # Required because mutex_m is not longer a standard Gem in Ruby 3.4
 gem 'mutex_m'
+
+# Required because benchmark is no longer part of Ruby's default gems in Ruby 4.0.
+gem 'benchmark'
+
+# Required because csv is no longer part of Ruby's default gems.
+gem 'csv'

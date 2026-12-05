@@ -15,7 +15,7 @@ services:
   qeddb:
     build:
       dockerfile_inline: |
-        FROM ruby:3.3
+        FROM ruby:4.0.10
         RUN apt-get update -y && apt-get install -y yarnpkg
         WORKDIR /app
         COPY Gemfile Gemfile.lock package.json yarn.lock ./
