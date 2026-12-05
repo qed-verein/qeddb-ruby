@@ -1,6 +1,4 @@
 # Die Klasse "Event" verwaltet eine Veranstaltung, zu der sich Personen anmelden können.
-require 'general_helpers'
-
 class Event < ApplicationRecord
   include GeneralHelpers
 

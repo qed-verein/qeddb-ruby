@@ -1,5 +1,4 @@
 require 'csv'
-require 'general_helpers'
 
 module BankingStatementImportHelper
   include GeneralHelpers

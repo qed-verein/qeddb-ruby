@@ -4,7 +4,7 @@ class VersionsController < ApplicationController
 
   breadcrumb 'version', :versions_path
 
-  include Pagy::Backend
+  include Pagy::Method
 
   def index
     @pagy, @versions = pagy(PaperTrail::Version.order(created_at: 'DESC', id: 'DESC'),

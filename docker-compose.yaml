@@ -1,6 +1,7 @@
 services:
   mariadb:
     image: "mariadb:10"
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       start_period: 5s
@@ -24,6 +25,7 @@ services:
         RUN bundle install
         RUN yarnpkg install
     working_dir: /app
+    restart: unless-stopped
     entrypoint: /app/bin/docker-entrypoint
     volumes:
       - "./app:/app/app"
@@ -32,6 +34,8 @@ services:
       - "./bin:/app/bin"
       - "./config:/app/config"
       - "./db:/app/db"
+      - "./Gemfile:/app/Gemfile"
+      - "./Gemfile.lock:/app/Gemfile.lock"
       - "./Rakefile:/app/Rakefile"
       - "./.rubocop.yml:/app/.rubocop.yml"
       - "./.erb_lint.yml:/app/.erb_lint.yml"
