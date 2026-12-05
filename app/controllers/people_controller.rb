@@ -96,17 +96,20 @@ class PeopleController < ApplicationController
       comment: nil,
       addresses: [],
       contacts: [],
-      sepa_mandate: nil,
+      sepa_mandate: nil
     )
-    @person.registrations.update_all(
-      arrival: nil,
-      departure: nil,
-      station_arrival: nil,
-      station_departure: nil,
-      railway_discount: nil,
-      meal_preference: nil,
-      comment: nil,
-    )
+
+    @person.registrations.find_each do |registration|
+      registration.update(
+        arrival: nil,
+        departure: nil,
+        station_arrival: '',
+        station_departure: '',
+        railway_discount: '',
+        meal_preference: '',
+        comment: ''
+      )
+    end
     redirect_to @person, notice: t('.success')
   end
 
