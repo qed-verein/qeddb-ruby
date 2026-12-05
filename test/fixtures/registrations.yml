@@ -3,7 +3,7 @@
 registration1:
   event: event_mathematikkonferenz
   person: person1
-  status: 1
+  status: pending
   organizer: true
   payment_complete: false
   arrival: 2002-02-20 20:20:20
@@ -20,7 +20,7 @@ registration1:
 registration2:
   event: event_mathematikkonferenz
   person: person2
-  status: 2
+  status: confirmed
   organizer: false
   arrival: 2002-02-20 20:20:20
   departure: 2112-12-21 21:12:00
@@ -36,7 +36,7 @@ registration2:
 registration3:
   event: event_mathematikkonferenz
   person: person3
-  status: 4
+  status: cancelled
   organizer: false
   arrival: 2002-02-20 20:20:20
   departure: 2112-12-21 21:12:00
@@ -52,7 +52,7 @@ registration3:
 registration4:
   event: event_physikerkonferenz
   person: person1
-  status: 3
+  status: rejected
   organizer: false
   arrival: 2002-02-20 20:20:20
   departure: 2112-12-21 21:12:00
@@ -68,7 +68,7 @@ registration4:
 registration_uqbar1:
   event: uqbar
   person: peterukasiov
-  status: 2
+  status: confirmed
   organizer: true
   arrival: 2015-05-02 05:32:32
   departure: 2015-05-07 05:37:37
@@ -81,7 +81,7 @@ registration_uqbar1:
 registration_uqbar2:
   event: uqbar
   person: belbomenard
-  status: 2
+  status: confirmed
   organizer: false
   arrival: 2015-05-02 05:32:32
   departure: 2015-05-07 05:37:37
@@ -92,7 +92,7 @@ registration_uqbar2:
 registration_uqbar3:
   event: uqbar
   person: fang
-  status: 2
+  status: confirmed
   organizer: false
   arrival: 2015-05-02 05:32:32
   departure: 2015-05-07 05:37:37
@@ -103,19 +103,19 @@ registration_uqbar3:
 registration_uqbar4:
   event: uqbar
   person: heino
-  status: 1
+  status: pending
   organizer: false
 
 # <% 2012.upto(2027) do |i| %>
 registration_akademie<%= i %>_heino:
   event: akademie_<%= i %>
   person: heino
-  status: 1
+  status: pending
   organizer: false
 
 registration_akademie<%= i %>_tim:
   event: akademie_<%= i %>
   person: testmitglied
-  status: 2
+  status: confirmed
   organizer: false
 # <% end %>

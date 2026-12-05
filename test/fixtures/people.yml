@@ -5,7 +5,7 @@ DEFAULTS: &DEFAULTS
   joined: 2000-1-1
   paid_until: 2200-12-31
   member_until: 2202-12-31
-  gender: 1
+  gender: male
   active: true
   salt: <%= salt = "Natriumchlorid" %>
   crypted_password: <%= QEDCryptoProvider.encrypt("mypassword", salt) %>
@@ -26,8 +26,7 @@ testadministratorin:
   joined: 2005-1-1
   email_address: administratorin@example.com
   comment: Adminaccount
-  gender: 2
-
+  gender: female
 testadmin:
   <<: *DEFAULTS
   account_name: Testadmin
@@ -80,8 +79,7 @@ heino:
   member_until: 2025-12-31
   email_address: heino.geld@example.com
   comment: Chronisch pleite und deshalb aktuell kein Mitglied mehr. Hat auch noch eine ausstehende Zahlung für die Historikerkonferenz.
-  gender: 3
-
+  gender: diverse
 testextern:
   <<: *DEFAULTS
   account_name: Testextern
@@ -100,7 +98,7 @@ person1:
   last_name: Euler
   email_address: leonard.euler@example.com
   birthday: 1707-04-15
-  gender: 1
+  gender: male
   railway_station: Basel
   railway_discount: keine Ermäßigungen
   meal_preference: keine Essenswünsche
@@ -114,7 +112,7 @@ person2:
   last_name: Gauß
   email_address: cfg@example.com
   birthday: 1777-04-30
-  gender: 1
+  gender: male
   railway_station: Braunschweig
   railway_discount: Bahncard 50
   meal_preference: vegetarier
@@ -127,7 +125,7 @@ person3:
   last_name: de Fermat
   email_address: pierre@example.com
   birthday: 1607-12-31
-  gender: 1
+  gender: male
   railway_station: Paris
   railway_discount: Interrail
   meal_preference: keine Nüsse

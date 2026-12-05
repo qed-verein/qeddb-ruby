@@ -1,6 +1,6 @@
 payment1:
   registration: registration1
-  payment_type: 1
+  payment_type: transfer
   category: Einkauf
   money_amount: 10
   money_transfer_date: 2024-03-14
@@ -8,14 +8,14 @@ payment1:
 
 payment2:
   registration: registration1
-  payment_type: 2
+  payment_type: expense
   money_amount: -13.37
   money_transfer_date: 2024-06-28
   comment: Auslage
 
 payment3:
   registration: registration2
-  payment_type: 1
+  payment_type: transfer
   category: Kostüm
   money_amount: -3.14
   money_transfer_date: 2024-03-14
@@ -24,7 +24,7 @@ payment3:
 # <% 2012.upto(2026) do |i| %>
 payment_akademie<%= i %>_tim:
   registration: registration_akademie<%= i %>_tim
-  payment_type: 1
+  payment_type: transfer
   money_amount: 300
   money_transfer_date: <%= i %>-9-15
 # <% end %>

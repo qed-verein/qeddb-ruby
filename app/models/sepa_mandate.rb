@@ -7,7 +7,7 @@ class SepaMandate < ApplicationRecord
   # Zu dieser Person gehört der Kontakt
   belongs_to :person
 
-  enum sequence_type: { first_use: 1, recurring_use: 2 }
+  enum sequence_type: { first_use: 'first_use', recurring_use: 'recurring_use' }
   # Validierungen
   validates :mandate_reference, :signature_date, :iban, :bic, :name_account_holder, :sequence_type,
             presence: true
