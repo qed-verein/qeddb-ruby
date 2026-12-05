@@ -1,11 +1,3 @@
-module PaperTrail
-  class Version
-    def self.policy_class
-      VersionPolicy
-    end
-  end
-end
-
 class VersionPolicy < ApplicationPolicy
   include PunditImplications
   include PolicyHelper

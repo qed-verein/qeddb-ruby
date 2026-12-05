@@ -34,8 +34,9 @@ gem 'rails', '~> 8.1.0'
 # Use Puma as the app server
 gem 'puma', '~> 8.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'csv', '~> 3.3'
 gem 'jbuilder', '~> 2.15'
+
+gem 'csv', '~> 3.3'
 
 # Internationalization
 gem 'rails-i18n'
