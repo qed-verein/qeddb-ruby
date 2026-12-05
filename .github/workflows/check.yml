@@ -1,4 +1,4 @@
-name: Format Check
+name: Checks
 
 on:
   push:
@@ -46,5 +46,75 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Set up Yarn
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
       - name: Run Prettier in check mode
-        run: npx prettier --check .
+        run: yarn prettier --check .
+
+  cypress:
+    runs-on: ubuntu-24.04
+    services:
+      mariadb:
+        image: mariadb:10
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=3
+    env:
+      DATABASE_URL: mysql2://root:root@127.0.0.1:3306/qeddb-ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: yarn
+
+      - name: Set up Yarn
+        run: corepack enable
+
+      - name: Install JavaScript dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Prepare database
+        run: bin/rails db:prepare
+
+      - name: Start Rails server
+        run: |
+          bundle exec rails server -b 0.0.0.0 > /tmp/qeddb-rails.log 2>&1 &
+          echo $! > /tmp/qeddb-rails.pid
+
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then
+              echo "Rails server is ready"
+              exit 0
+            fi
+
+            if ! kill -0 "$(cat /tmp/qeddb-rails.pid)" 2>/dev/null; then
+              cat /tmp/qeddb-rails.log
+              exit 1
+            fi
+
+            sleep 2
+          done
+
+          cat /tmp/qeddb-rails.log
+          exit 1
+
+      - name: Run Cypress
+        run: yarn cypress run
