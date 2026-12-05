@@ -7,7 +7,7 @@ class PeopleController < ApplicationController
   before_action :set_person, only: %i[
     show addresses registrations privacy payments sepa_mandate groups
     edit edit_addresses edit_privacy edit_payments edit_sepa_mandate edit_groups update
-    destroy destroy_sepa_mandate
+    archive destroy_sepa_mandate
   ]
   before_action :basic_authorization
 
@@ -76,11 +76,41 @@ class PeopleController < ApplicationController
     end
   end
 
-  def destroy
-    authorize @person, :delete_person?
-    @person.destroy
-    Rails.configuration.qeddb_hooks[:person_deleted].call(@person)
-    redirect_to people_url, notice: t('.success')
+  # Nutzer datenschutzkonform löschen
+  def archive
+    authorize @person, :archive_person?
+    now = Time.current
+    @person.update(
+      archived_at: now,
+      active: false,
+      email_address: nil,
+      newsletter: false,
+      photos_allowed: false,
+      publish_birthday: false,
+      publish_email: false,
+      publish_address: false,
+      publish: false,
+      railway_station: nil,
+      railway_discount: nil,
+      meal_preference: nil,
+      comment: nil,
+      addresses: [],
+      contacts: [],
+      sepa_mandate: nil
+    )
+
+    @person.registrations.find_each do |registration|
+      registration.update(
+        arrival: nil,
+        departure: nil,
+        station_arrival: '',
+        station_departure: '',
+        railway_discount: '',
+        meal_preference: '',
+        comment: ''
+      )
+    end
+    redirect_to @person, notice: t('.success')
   end
 
   def destroy_sepa_mandate
@@ -133,8 +163,8 @@ class PeopleController < ApplicationController
       authorize Person, :edit_other?
     when :index, :index_as_table
       authorize Person, :list_members?
-    when :destroy
-      authorize @person, :delete_person?
+    when :archive
+      authorize @person, :archive_person?
     else
       raise Pundit::NotAuthorizedError({ query: action_name, record: @person })
     end

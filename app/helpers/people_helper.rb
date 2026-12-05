@@ -66,13 +66,17 @@ module PeopleHelper
     end
   end
 
-  def delete_person_link(person)
-    return nil unless policy(person).delete_person?
+  def archive_person_link(person)
+    return nil unless policy(person).archive_person? && person.archived_at.nil?
 
-    link_to person, method: :delete, class: 'button',
-                    data: { confirm: format('Person „%s“ löschen?', person.full_name) } do
-      concat mi.shape(:delete).md_24
-      concat t('actions.person.delete')
+    form_with url: send('archive_person_path', person),
+              data: { confirm: format('Person „%s“ datenschutzkonform löschen?' \
+                                      'Bitte überprüfe, dass die Person keine offenen Rechnungen hat ' \
+                                      '(oder frage einen Kassier).', person.full_name) } do
+      button_tag class: 'button' do
+        concat tag.i(class: 'material-icons md-24') { 'delete' }
+        concat t('actions.person.archive')
+      end
     end
   end
 end

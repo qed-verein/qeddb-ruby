@@ -8,6 +8,7 @@ registration1:
   payment_complete: false
   arrival: 2002-02-20 20:20:20
   departure: 2112-12-21 21:12:00
+  nights_stay: 9999
   station_arrival: von hier komme ich
   station_departure: hierher fahre ich
   railway_discount: Bahncard
@@ -24,6 +25,7 @@ registration2:
   organizer: false
   arrival: 2002-02-20 20:20:20
   departure: 2112-12-21 21:12:00
+  nights_stay: 9999
   station_arrival: von hier komme ich
   station_departure: hierher fahre ich
   railway_discount: Jugend-Bahncard 25
@@ -40,6 +42,7 @@ registration3:
   organizer: false
   arrival: 2002-02-20 20:20:20
   departure: 2112-12-21 21:12:00
+  nights_stay: 9999
   station_arrival: von hier komme ich
   station_departure: hierher fahre ich
   railway_discount: Semesterticket
@@ -56,6 +59,7 @@ registration4:
   organizer: false
   arrival: 2002-02-20 20:20:20
   departure: 2112-12-21 21:12:00
+  nights_stay: 9999
   station_arrival: von hier komme ich
   station_departure: hierher fahre ich
   railway_discount: Monatskarte
@@ -72,6 +76,7 @@ registration_uqbar1:
   organizer: true
   arrival: 2015-05-02 05:32:32
   departure: 2015-05-07 05:37:37
+  nights_stay: 5
   station_arrival: Anreise per Flugzeug
   station_departure: Abreise per Flugzeug
   railway_discount: ein Euro fünfzig Beteilung durch den Verein
@@ -85,6 +90,7 @@ registration_uqbar2:
   organizer: false
   arrival: 2015-05-02 05:32:32
   departure: 2015-05-07 05:37:37
+  nights_stay: 5
   station_arrival: Uqbar
   station_departure: Uqbar
   talks: Transzendentale Algebren - von der Körpererweiterung zur Bewusstseinserweiterung
@@ -96,6 +102,7 @@ registration_uqbar3:
   organizer: false
   arrival: 2015-05-02 05:32:32
   departure: 2015-05-07 05:37:37
+  nights_stay: 5
   station_arrival: Uqbar
   station_departure: Uqbar
   talks: Eine Anwendung von Nash-Isometrien zur Einbettung der Hegelschen Kategorien in beliebig kleine Spekulationsblasen
