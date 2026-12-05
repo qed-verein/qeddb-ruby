@@ -7,6 +7,8 @@ class Mailinglist < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
 
+  enum kind: { manual: 0, organizers: 1, participants: 2, function: 3, bulletin: 4 }
+
   # Liste der manuellen Eintragungen
   has_many :subscriptions, dependent: :destroy
 
@@ -16,6 +18,8 @@ class Mailinglist < ApplicationRecord
   belongs_to :receiver_group, optional: true, class_name: 'Group'
   # Diese Gruppe ist für die Moderation zuständig
   belongs_to :moderator_group, optional: true, class_name: 'Group'
+  # Die Veranstaltung zur Mailingliste
+  belongs_to :event, optional: true
 
   class VirtualSubscription < Subscription
     attribute :mailinglist_id, ActiveRecord::Type::Integer.new
@@ -51,6 +55,6 @@ class Mailinglist < ApplicationRecord
   end
 
   def event_related?
-    !receiver_group.nil? && !receiver_group.event.nil?
+    event.present?
   end
 end
