@@ -6,7 +6,7 @@ Die Implementierung erfolgte mit Ruby on Rails Version 6 (<https://rubyonrails.o
 
 ## Voraussetzungen
 
-- ruby mit Version >= 3.3.0
+- ruby mit Version >= 4.0.0
 - yarn
 - mysql >= 10
 
