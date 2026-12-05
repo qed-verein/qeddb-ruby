@@ -61,8 +61,6 @@ de:
       success: Person wurde erfolgreich eingetragen
     update:
       success: Änderungen an der Person wurden gespeichert
-    destroy:
-      success: Person wurde erfolgreich gelöscht
     destroy_sepa_mandate:
       success: SEPA-Mandat erfolgreich gelöscht
     archive:
@@ -138,7 +136,6 @@ de:
   actions:
     person:
       new: Neue Person eintragen
-      delete: Person löschen
       archive: Person datenschutzkonform löschen
       show: Allgemeines
       edit: Person bearbeiten
