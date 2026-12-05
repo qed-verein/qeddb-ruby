@@ -67,6 +67,7 @@ group :development, :test do
 end
 
 group :development do
+  gem 'erb_lint', require: false
   # Access an interactive console on exception pages or by calling 'console' anywhere in the code.
   gem 'irb', require: false
   gem 'listen', '~> 3.3'

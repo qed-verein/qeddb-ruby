@@ -1,0 +1,9 @@
+---
+exclude:
+  - "db/**/*"
+  - "vendor/**/*"
+linters:
+  Rubocop:
+    enabled: false
+  RequireInputAutocomplete:
+    enabled: false

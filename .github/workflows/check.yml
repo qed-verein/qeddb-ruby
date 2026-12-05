@@ -22,6 +22,9 @@ jobs:
       - name: Run RuboCop checks
         run: bundle exec rubocop --fail-level convention
 
+      - name: Run ErbLint checks
+        run: bundle exec erb_lint --lint-all
+
   prettier:
     runs-on: ubuntu-latest
     steps:
