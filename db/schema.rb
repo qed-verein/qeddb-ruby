@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_05_131319) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_131319) do
   create_table "addresses", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "addressable_type"
     t.integer "addressable_id"
@@ -173,7 +173,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_131319) do
     t.datetime "reset_password_token_expires_at", precision: nil
     t.datetime "reset_password_email_sent_at", precision: nil
     t.integer "access_count_to_reset_password_page", default: 0
-    t.datetime "archived_at"
+    t.datetime "archived_at", precision: nil
     t.index ["account_name"], name: "index_people_on_account_name", unique: true
     t.index ["email_address"], name: "index_people_on_email_address"
     t.index ["reset_password_token"], name: "index_people_on_reset_password_token"
@@ -252,7 +252,6 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_131319) do
     t.datetime "created_at", precision: nil
     t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
   end
-
 
   create_view "active_affiliations", sql_definition: <<-SQL
       select `affiliations`.`group_id` AS `group_id`,`affiliations`.`groupable_type` AS `groupable_type`,`affiliations`.`groupable_id` AS `groupable_id` from `affiliations` where (`affiliations`.`start` is null or `affiliations`.`start` <= current_timestamp()) and (`affiliations`.`end` is null or `affiliations`.`end` >= current_timestamp())

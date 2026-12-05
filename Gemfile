@@ -30,7 +30,7 @@ gem 'material_icons', '~> 4.0.0'
 gem 'jquery-rails', '~> 4.6.1'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 8.0.0'
+gem 'rails', '~> 8.1.0'
 # Use Puma as the app server
 gem 'puma', '~> 8.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
