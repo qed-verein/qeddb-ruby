@@ -22,6 +22,20 @@ jobs:
       - name: Run RuboCop checks
         run: bundle exec rubocop --fail-level convention
 
+  erb_lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Run ErbLint checks
+        run: bundle exec erb_lint --lint-all
+
   prettier:
     runs-on: ubuntu-latest
     steps:

@@ -34,6 +34,7 @@ services:
       - "./db:/app/db"
       - "./Rakefile:/app/Rakefile"
       - "./.rubocop.yml:/app/.rubocop.yml"
+      - "./.erb_lint.yml:/app/.erb_lint.yml"
       - "./config.ru:/app/config.ru"
       - "./.gitignore:/app/.gitignore" # helpful for prettier
     depends_on:

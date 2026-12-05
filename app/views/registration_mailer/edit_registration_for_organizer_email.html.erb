@@ -9,10 +9,10 @@
 <%
     klass = @registration.class
     diffs = @registration.previous_changes.map {|key,vals| [key, vals[0], vals[1]]}
-		.reject {|x| x[0] == 'updated_at'}
+    .reject {|x| x[0] == 'updated_at'}
 %>
-	<ul>
-	<% diffs.each do |k,x,y| %>
-		<li><b><%= klass.human_attribute_name k %>:</b> <%= x.inspect %> -> <%= y.inspect %></li>
-	<% end %>
-	</ul>
+  <ul>
+  <% diffs.each do |k,x,y| %>
+    <li><b><%= klass.human_attribute_name k %>:</b> <%= x.inspect %> -> <%= y.inspect %></li>
+  <% end %>
+  </ul>

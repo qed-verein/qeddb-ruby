@@ -18,7 +18,7 @@
           </dd>
           <dt>Teilnahmebeiträge (geplant)</dt>
           <dd>
-            <%= @event.registrations.count{ |r| (r.effective_money_amount || 0) != 0 }%> für <%= number_to_currency(@event.registrations.sum{ |r| r.effective_money_amount || 0 }) %>
+            <%= @event.registrations.count{ |r| (r.effective_money_amount || 0) != 0 } %> für <%= number_to_currency(@event.registrations.sum{ |r| r.effective_money_amount || 0 }) %>
           </dd>
           <dt>Eingehende Überweisungen</dt>
           <dd>
@@ -46,8 +46,7 @@
                   <%= link_to render_date(payment.money_transfer_date),
                     (payment.instance_of? RegistrationPayment) ?
                     registration_path(payment.registration, anchor: "payment-#{payment.id}"):
-                    event_path(@event, anchor: "payment-#{payment.id}")
-                  %>
+                    event_path(@event, anchor: "payment-#{payment.id}") %>
                 </dt>
                 <dd>
                   <strong>
@@ -60,7 +59,7 @@
                   </strong>,
                   <%= check_unknown(payment.money_amount) {number_to_currency payment.money_amount} %>
                   <% unless payment.comment.blank? %>
-                    <br/><%=  payment.comment %>
+                    <br><%= payment.comment %>
                   <% end %>
                 </dd>
               <% end %>
