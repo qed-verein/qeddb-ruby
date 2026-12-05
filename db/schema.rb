@@ -126,7 +126,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_113216) do
     t.boolean "can_unsubscribe"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "kind", default: 0, null: false
+    t.column "kind", "enum('manual','function','organizers','participants','exchange','bulletin')", default: "manual", null: false
+    t.column "moderation_state", "enum('never','always','unknown_senders')", default: "unknown_senders", null: false
     t.string "sender_display_name"
     t.bigint "event_id"
     t.index ["event_id"], name: "index_mailinglists_on_event_id"

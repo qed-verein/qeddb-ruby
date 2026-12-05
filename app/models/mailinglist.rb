@@ -1,13 +1,17 @@
 # Die Klasse "Mailinglist" verwaltet einen Emailverteiler.
 # Für jeden Emailverteiler kann jeweils eine Gruppe für die Sender, Empfänger und Moderatoren angegeben werden.
-# Darüberhinaus können auch manuelle Emailadressen hinzugefügt werden.
+# Darüber hinaus können auch manuelle Emailadressen hinzugefügt werden.
 # (z.B. für Leute die nicht in der Datenbank stehen)
 
 class Mailinglist < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
 
-  enum kind: { manual: 0, organizers: 1, participants: 2, function: 3, bulletin: 4 }
+  # Art der Mailingliste
+  enum kind: { manual: 'manual', function: 'function', organizers: 'organizers',
+               participants: 'participants', exchange: 'exchange', bulletin: 'bulletin' }
+  # Moderationsstatus (Präfix, damit es z.B. moderated_never? statt never? heißt)
+  enum moderation_state: { never: 'never', always: 'always', unknown_senders: 'unknown_senders' }, _prefix: :moderated
 
   # Liste der manuellen Eintragungen
   has_many :subscriptions, dependent: :destroy
