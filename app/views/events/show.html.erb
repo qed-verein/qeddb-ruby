@@ -31,9 +31,14 @@
               <dd><%= mail_to @event.organizer_email_address %></dd>
             <% end %>
 
-            <% unless @event.participant_email_address.nil? %>
+            <% if @event_policy.by_organizer? && @event.participant_email_address %>
               <dt><%= Event.human_attribute_name :participant_email_address %>:</dt>
               <dd><%= mail_to @event.participant_email_address %></dd>
+            <% end %>
+
+            <% unless @event.exchange_email_address.nil? %>
+              <dt><%= Event.human_attribute_name :exchange_email_address %>:</dt>
+              <dd><%= mail_to @event.exchange_email_address %></dd>
             <% end %>
 
             <dt><%= Event.human_attribute_name :deadline %>:</dt>

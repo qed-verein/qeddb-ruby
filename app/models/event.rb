@@ -25,6 +25,9 @@ class Event < ApplicationRecord
 
   has_many :event_payments, dependent: :destroy
 
+  # Mailinglisten der Veranstaltung (Orgas, Teilis, Austausch)
+  has_many :mailinglists, dependent: nil
+
   # Rechtegruppen für Organisatoren und Teilnehmer
   has_one :organizer_group, lambda {
     where(kind: :organizers)
@@ -109,6 +112,7 @@ class Event < ApplicationRecord
       title: format('%s-orgas', email),
       description: format('Mailingliste für Organisatoren der Veranstaltung „%s“', title),
       kind: 'organizers',
+      event: self,
       moderation_state: 'never',
       receiver_group: organizer_group,
       can_unsubscribe: false
@@ -120,6 +124,7 @@ class Event < ApplicationRecord
       title: format('%s-teilis', email),
       description: format('Mailingliste für Teilnehmer der Veranstaltung „%s“', title),
       kind: 'participants',
+      event: self,
       moderation_state: 'unknown_senders',
       sender_group: participant_group,
       receiver_group: participant_group,
@@ -133,6 +138,7 @@ class Event < ApplicationRecord
       title: format('%s-austausch', email),
       description: format('Mailingliste für Teilnehmer der Veranstaltung „%s“', title),
       kind: 'exchange',
+      event: self,
       moderation_state: 'unknown_senders',
       sender_group: participant_group,
       receiver_group: participant_group,
@@ -190,20 +196,25 @@ class Event < ApplicationRecord
     where('? <= events.end', Rails.configuration.lock_event_after_end.ago.strftime('%F %X'))
   }
 
-  # Die Emailadresse der Teilnehmer
-  def participant_email_address
-    return nil if participant_group.nil?
-
-    mailinglist = Mailinglist.find_by(receiver_group_id: participant_group.id)
+  # Die Emailadresse der Mailingliste dieser Veranstaltung mit der angegebenen Art
+  def mailinglist_email_address(kind)
+    mailinglist = mailinglists.find_by(kind: kind)
     mailinglist && "#{mailinglist.title}@#{Rails.configuration.mailinglist_domain}"
   end
 
   # Die Emailadresse der Organisatoren
   def organizer_email_address
-    return nil if organizer_group.nil?
+    mailinglist_email_address(:organizers)
+  end
 
-    mailinglist = Mailinglist.find_by(receiver_group_id: organizer_group.id)
-    mailinglist && "#{mailinglist.title}@#{Rails.configuration.mailinglist_domain}"
+  # Die Emailadresse für Ankündigungen an die Teilnehmer (-teilis)
+  def participant_email_address
+    mailinglist_email_address(:participants)
+  end
+
+  # Die Emailadresse zum Austausch unter den Teilnehmern (-austausch)
+  def exchange_email_address
+    mailinglist_email_address(:exchange)
   end
 
   def object_name

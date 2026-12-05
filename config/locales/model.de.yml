@@ -108,6 +108,7 @@ de:
         hostel_id: Unterkunft
         organizer_email_address: Email an Orgas
         participant_email_address: Email an Teilnehmer
+        exchange_email_address: Austausch der Teilnehmer
         cost: Kosten
         participants_count: Teilnehmerzahl
         max_participants: Teilnehmerlimit

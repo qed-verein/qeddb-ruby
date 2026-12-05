@@ -11,7 +11,7 @@ class Mailinglist < ApplicationRecord
   enum :kind, { manual: 'manual', function: 'function', organizers: 'organizers',
                participants: 'participants', exchange: 'exchange', bulletin: 'bulletin' }
   # Moderationsstatus (Präfix, damit es z.B. moderated_never? statt never? heißt)
-  enum :moderation_state, { never: 'never', always: 'always', unknown_senders: 'unknown_senders' }, _prefix: :moderated
+  enum :moderation_state, { never: 'never', always: 'always', unknown_senders: 'unknown_senders' }, prefix: :moderated
 
   # Liste der manuellen Eintragungen
   has_many :subscriptions, dependent: :destroy
