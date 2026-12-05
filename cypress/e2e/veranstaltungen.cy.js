@@ -7,7 +7,8 @@ describe("veranstaltungen", () => {
 
   it("should be possible to add and delete a veranstaltung", () => {
     const time = Date.now();
-    const title = `Cypress ${time}`;
+    const year = new Date().getFullYear();
+    const title = `Cypress ${year}`;
     const today = new Date().toISOString().split("T")[0];
     const tomorrow = new Date(Date.now() + 86400000)
       .toISOString()
