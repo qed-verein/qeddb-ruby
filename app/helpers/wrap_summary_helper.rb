@@ -1,9 +1,9 @@
 module WrapSummaryHelper
-  def wrap_summary(condition, summary, &block)
+  def wrap_summary(condition, summary, &)
     if condition
-      tag.details { tag.summary { summary } + capture(&block) }
+      tag.details { tag.summary { summary } + capture(&) }
     else
-      capture(&block)
+      capture(&)
     end
   end
 end
