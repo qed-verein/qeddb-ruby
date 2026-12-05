@@ -48,10 +48,7 @@ gem 'sprockets-rails', require: 'sprockets/railtie'
 # Typst for pdf generation
 gem 'typst', '~> 0.15'
 
-group :development, :test do
-  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-  gem 'byebug', '~> 13.0', platforms: %i[mri windows]
-end
+gem 'sepa_king', '~> 0.14.0'
 
 group :development do
   gem 'erb_lint', require: false
@@ -77,8 +74,3 @@ group :test do
   gem 'minitest', '~> 6.1'
   gem 'selenium-webdriver', '~> 4.54'
 end
-
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: %i[windows jruby]
-
-gem 'sepa_king', '~> 0.14.0'

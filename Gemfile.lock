@@ -97,8 +97,6 @@ GEM
     bootsnap (1.26.2)
       msgpack (~> 1.5)
     builder (3.3.0)
-    byebug (13.0.0)
-      reline (>= 0.6.0)
     capybara (3.40.0)
       addressable
       matrix
@@ -455,7 +453,6 @@ PLATFORMS
 DEPENDENCIES
   awesome_print (~> 1.9.2)
   bootsnap (>= 1.26.2)
-  byebug (~> 13.0)
   capybara (>= 3.40)
   csv (~> 3.3)
   drb (~> 2.2)
@@ -489,7 +486,6 @@ DEPENDENCIES
   spring-watcher-listen (~> 2.1)
   sprockets-rails
   typst (~> 0.15)
-  tzinfo-data
   web-console (>= 4.3.0)
 
 CHECKSUMS
@@ -517,7 +513,6 @@ CHECKSUMS
   bindex (0.8.1) sha256=7b1ecc9dc539ed8bccfc8cb4d2732046227b09d6f37582ff12e50a5047ceb17e
   bootsnap (1.26.2) sha256=f0d749dcda6bf5e3d324bc7e126009b2127d2b83db74273d8ded3b4c8e322bb7
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
-  byebug (13.0.0) sha256=d2263efe751941ca520fa29744b71972d39cbc41839496706f5d9b22e92ae05d
   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
