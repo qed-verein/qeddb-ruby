@@ -3,7 +3,6 @@
 # Pagy initializer file (43.8.9)
 # See https://ddnexus.github.io/pagy/toolbox/configuration/initializer/
 
-
 ############ Global Options ################################################################
 # See https://ddnexus.github.io/pagy/toolbox/configuration/options/ for details.
 # Examples:

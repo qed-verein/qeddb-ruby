@@ -1,5 +1,4 @@
 module VersionsHelper
-
   # Art des Objekts, welches in dieser Version geändert wurde
   def item_type(version)
     klass = version.item_type.constantize

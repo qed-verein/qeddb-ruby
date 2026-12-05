@@ -5,7 +5,7 @@ class SepaExportController < ApplicationController
 
   def extract_parameters
     if params[:event_id]
-      @event = Event.find(params[:event_id])
+      @event = Event.find(params.expect(:event_id))
       breadcrumb Event.model_name.human(count: :other), :events_path
       breadcrumb @event.title, @event
       breadcrumb 'SEPA-Export', sepa_export_path(event_id: @event)

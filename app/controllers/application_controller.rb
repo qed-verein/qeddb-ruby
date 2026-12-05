@@ -1,13 +1,3 @@
-# UserContext um den privilegierten Modus an die Pundit policies durchzureichen
-class UserContext
-  attr_reader :user, :mode
-
-  def initialize(user, mode)
-    @user = user
-    @mode = mode == 'privileged' ? 'privileged' : 'standard'
-  end
-end
-
 class ApplicationController < ActionController::Base
   include Pundit::Authorization
 
@@ -28,6 +18,16 @@ class ApplicationController < ActionController::Base
         redirect_to root_path
       end
       type.all { render nothing: true, status: :forbidden }
+    end
+  end
+
+  # UserContext um den privilegierten Modus an die Pundit policies durchzureichen
+  class UserContext
+    attr_reader :user, :mode
+
+    def initialize(user, mode)
+      @user = user
+      @mode = mode == 'privileged' ? 'privileged' : 'standard'
     end
   end
 

@@ -122,7 +122,7 @@ class PeopleController < ApplicationController
   private
 
   def set_person
-    @person = policy_scope(Person).find(params[:id])
+    @person = policy_scope(Person).find(params.expect(:id))
     @person_policy = policy(@person)
     breadcrumb @person.full_name, @person
     return if action_name == 'show'
