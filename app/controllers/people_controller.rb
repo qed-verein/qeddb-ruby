@@ -7,7 +7,7 @@ class PeopleController < ApplicationController
   before_action :set_person, only: %i[
     show addresses registrations privacy payments sepa_mandate groups
     edit edit_addresses edit_privacy edit_payments edit_sepa_mandate edit_groups update
-    archive destroy destroy_sepa_mandate
+    archive destroy_sepa_mandate
   ]
   before_action :basic_authorization
 
@@ -113,13 +113,6 @@ class PeopleController < ApplicationController
     redirect_to @person, notice: t('.success')
   end
 
-  def destroy
-    authorize @person, :delete_person?
-    @person.destroy
-    Rails.configuration.qeddb_hooks[:person_deleted].call(@person)
-    redirect_to people_url, notice: t('.success')
-  end
-
   def destroy_sepa_mandate
     authorize @person, :edit_payments?
     @person.sepa_mandate = nil
@@ -170,8 +163,6 @@ class PeopleController < ApplicationController
       authorize Person, :edit_other?
     when :index, :index_as_table
       authorize Person, :list_members?
-    when :destroy
-      authorize @person, :delete_person?
     when :archive
       authorize @person, :archive_person?
     else

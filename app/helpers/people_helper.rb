@@ -66,16 +66,6 @@ module PeopleHelper
     end
   end
 
-  def delete_person_link(person)
-    return nil unless policy(person).delete_person?
-
-    link_to person, method: :delete, class: 'button',
-                    data: { confirm: format('Person „%s“ löschen?', person.full_name) } do
-      concat mi.shape(:delete).md_24
-      concat t('actions.person.delete')
-    end
-  end
-
   def archive_person_link(person)
     return nil unless policy(person).archive_person? && person.archived_at.nil?
 
