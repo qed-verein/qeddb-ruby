@@ -105,3 +105,6 @@ gem 'mail', '~> 2.8.1'
 gem 'mutex_m'
 # Required because csv is not longer a standard Gem in Ruby 3.4
 gem 'csv'
+# https://github.com/crisnahine/rails-ai-context/blob/main/docs/COMPATIBILITY.md
+# Newer versions remove quirks_mode option for parsing
+gem 'json', '< 3.0'
