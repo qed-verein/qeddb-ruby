@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_05_015008) do
-
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_131319) do
   create_table "addresses", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "addressable_type"
     t.integer "addressable_id"
@@ -22,8 +21,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "house_number"
     t.string "address_addition"
     t.integer "priority"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["addressable_id"], name: "index_addresses_on_addressable_id"
     t.index ["addressable_type", "addressable_id"], name: "index_addresses_on_addressable_type_and_addressable_id"
   end
@@ -34,8 +33,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.integer "groupable_id"
     t.date "start"
     t.date "end"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["group_id"], name: "index_affiliations_on_group_id"
     t.index ["groupable_type", "groupable_id"], name: "index_affiliations_on_groupable_type_and_groupable_id"
   end
@@ -45,8 +44,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.decimal "money_amount", precision: 10, scale: 2
     t.string "reason"
     t.text "comment"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["registration_id"], name: "index_charge_modifiers_on_registration_id"
   end
 
@@ -55,8 +54,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "protocol"
     t.string "identifier"
     t.integer "priority"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["person_id"], name: "index_contacts_on_person_id"
   end
 
@@ -66,8 +65,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.decimal "money_amount", precision: 10, scale: 2
     t.string "category"
     t.text "comment"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["event_id"], name: "index_event_payments_on_event_id"
   end
 
@@ -81,8 +80,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.decimal "cost", precision: 10, scale: 2
     t.integer "max_participants"
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "reference_line"
     t.index ["hostel_id"], name: "index_events_on_hostel_id"
   end
@@ -93,8 +92,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.decimal "money_amount", precision: 10, scale: 2
     t.string "category"
     t.text "comment"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "groups", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -102,8 +101,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.text "description"
     t.integer "kind", null: false
     t.integer "event_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["event_id"], name: "index_groups_on_event_id"
     t.index ["title"], name: "index_groups_on_title", unique: true
   end
@@ -112,8 +111,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "title"
     t.string "homepage"
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "mailinglists", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -124,8 +123,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.integer "moderator_group_id"
     t.string "public_email_address"
     t.boolean "can_unsubscribe"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["moderator_group_id"], name: "index_mailinglists_on_moderator_group_id"
     t.index ["receiver_group_id"], name: "index_mailinglists_on_receiver_group_id"
     t.index ["sender_group_id"], name: "index_mailinglists_on_sender_group_id"
@@ -138,8 +137,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.date "end"
     t.decimal "amount", precision: 10, scale: 2
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.date "transfer_date"
     t.index ["person_id"], name: "index_payments_on_person_id"
   end
@@ -166,15 +165,15 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "railway_discount"
     t.string "meal_preference"
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "crypted_password"
     t.string "salt"
     t.string "reset_password_token"
-    t.datetime "reset_password_token_expires_at"
-    t.datetime "reset_password_email_sent_at"
+    t.datetime "reset_password_token_expires_at", precision: nil
+    t.datetime "reset_password_email_sent_at", precision: nil
     t.integer "access_count_to_reset_password_page", default: 0
-    t.datetime "archived_at"
+    t.datetime "archived_at", precision: nil
     t.index ["account_name"], name: "index_people_on_account_name", unique: true
     t.index ["email_address"], name: "index_people_on_email_address"
     t.index ["reset_password_token"], name: "index_people_on_reset_password_token"
@@ -185,8 +184,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.date "money_transfer_date"
     t.decimal "money_amount", precision: 10, scale: 2
     t.text "comment"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "payment_type", default: 0
     t.string "category"
     t.index ["registration_id"], name: "index_registration_payments_on_registration_id"
@@ -201,8 +200,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "other_discounts"
     t.date "money_transfer_date"
     t.boolean "payment_complete"
-    t.datetime "arrival"
-    t.datetime "departure"
+    t.datetime "arrival", precision: nil
+    t.datetime "departure", precision: nil
     t.integer "nights_stay"
     t.string "station_arrival"
     t.string "station_departure"
@@ -210,8 +209,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "meal_preference"
     t.text "talks"
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["event_id"], name: "index_registrations_on_event_id"
     t.index ["person_id", "event_id"], name: "index_registrations_on_person_id_and_event_id", unique: true
     t.index ["person_id"], name: "index_registrations_on_person_id"
@@ -225,8 +224,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "name_account_holder"
     t.integer "person_id"
     t.integer "sequence_type"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.decimal "sponsor_membership", precision: 10
     t.boolean "allow_all_payments", default: true
   end
@@ -239,8 +238,8 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.boolean "as_sender"
     t.boolean "as_receiver"
     t.boolean "as_moderator"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["mailinglist_id"], name: "index_subscriptions_on_mailinglist_id"
   end
 
@@ -250,10 +249,9 @@ ActiveRecord::Schema.define(version: 2026_12_05_015008) do
     t.string "event", null: false
     t.string "whodunnit"
     t.text "object", size: :long
-    t.datetime "created_at"
+    t.datetime "created_at", precision: nil
     t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
   end
-
 
   create_view "active_affiliations", sql_definition: <<-SQL
       select `affiliations`.`group_id` AS `group_id`,`affiliations`.`groupable_type` AS `groupable_type`,`affiliations`.`groupable_id` AS `groupable_id` from `affiliations` where (`affiliations`.`start` is null or `affiliations`.`start` <= current_timestamp()) and (`affiliations`.`end` is null or `affiliations`.`end` >= current_timestamp())

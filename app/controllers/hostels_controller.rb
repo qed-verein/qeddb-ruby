@@ -42,7 +42,7 @@ class HostelsController < ApplicationController
   private
 
   def set_hostel
-    @hostel = Hostel.find(params[:id])
+    @hostel = Hostel.find(params.expect(:id))
     @hostel_policy = policy(@hostel)
     breadcrumb @hostel.title, @hostel
   end

@@ -4,7 +4,7 @@
 
 <div class="flexlayout">
 <fieldset>
-    <%= checkbox("unhide_future", "Auch zukünftige Veranstaltungen anzeigen", false) %>
+    <%= hakenkiste("unhide_future", "Auch zukünftige Veranstaltungen anzeigen", false) %>
 <div class="actions">
   <%= download_table_button('#outstanding_payments_table') %>
   <% if policy(:outstanding_payments).export? %>

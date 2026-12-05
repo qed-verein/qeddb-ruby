@@ -26,9 +26,9 @@ class Group < ApplicationRecord
   #   8) participants = Teilnehmer einer Veranstaltung (nicht editierbar)
   #   9) auditors = Kassenprüfer:innen
 
-  enum kind: { manual: 0, board_members: 1, treasurers: 2, admins: 3,
-               members: 4, externals: 5, newsletter_subscribers: 6,
-               organizers: 7, participants: 8, auditors: 9 }
+  enum :kind, { manual: 0, board_members: 1, treasurers: 2, admins: 3,
+                members: 4, externals: 5, newsletter_subscribers: 6,
+                organizers: 7, participants: 8, auditors: 9 }
 
   # Validierungen
   validates :title, length: { maximum: 50 }, presence: true, uniqueness: true

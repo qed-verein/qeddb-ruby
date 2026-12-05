@@ -39,7 +39,7 @@ class GenericPaymentsController < ApplicationController
   private
 
   def set_generic_payment
-    @generic_payment = GenericPayment.find(params[:id])
+    @generic_payment = GenericPayment.find(params.expect(:id))
   end
 
   def basic_authorization

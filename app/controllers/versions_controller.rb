@@ -4,7 +4,7 @@ class VersionsController < ApplicationController
 
   breadcrumb 'version', :versions_path
 
-  include Pagy::Backend
+  include Pagy::Method
 
   def index
     @pagy, @versions = pagy(PaperTrail::Version.order(created_at: 'DESC', id: 'DESC'),
@@ -29,7 +29,7 @@ class VersionsController < ApplicationController
   private
 
   def set_version
-    @version = PaperTrail::Version.find(params[:id])
+    @version = PaperTrail::Version.find(params.expect(:id))
   end
 
   def basic_authorization

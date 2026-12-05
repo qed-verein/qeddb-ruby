@@ -41,7 +41,7 @@ class MailinglistsController < ApplicationController
   private
 
   def set_mailinglist
-    @mailinglist = Mailinglist.find(params[:id])
+    @mailinglist = Mailinglist.find(params.expect(:id))
     @mailinglist_policy = policy(@mailinglist)
     breadcrumb @mailinglist.title, @mailinglist
   end

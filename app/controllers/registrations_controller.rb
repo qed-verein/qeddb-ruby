@@ -154,7 +154,7 @@ class RegistrationsController < ApplicationController
 
   # Lade Anmeldung aus der Datenbank
   def set_registration
-    @registration = Registration.find(params[:id])
+    @registration = Registration.find(params.expect(:id))
     @registration_policy = policy(@registration)
     breadcrumb @registration.event.title, @registration.event
     breadcrumb @registration.person.full_name, @registration
@@ -163,8 +163,8 @@ class RegistrationsController < ApplicationController
   # Lade Veranstaltung und Person aus der Datenbank
   # (falls noch keine Anmeldung erstellt wurde)
   def set_event_and_person
-    @person = Person.find(params[:person_id]) if params[:person_id]
-    @event = Event.find(params[:event_id]) if params[:event_id]
+    @person = Person.find(params.expect(:person_id)) if params[:person_id]
+    @event = Event.find(params.expect(:event_id)) if params[:event_id]
   end
 
   # Grundlegende Zugriffsprüfung für Anmeldungen.

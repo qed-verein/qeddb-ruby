@@ -1,5 +1,5 @@
 module EventTableHelper
-  def checkbox(id, text, checked)
+  def hakenkiste(id, text, checked)
     content_tag :label do
       content_tag :input, { autocomplete: 'off', type: 'checkbox', id: id, checked: checked } do
         concat text
