@@ -177,7 +177,7 @@ de:
         talk_discount: Vortrag gehalten
         course_discount: Kurs gehalten
         external_surcharge: extern
-        organizer_discount: georgat
+        organizer_discount: war Orga
         partial_stay_discount: teilweise abwesend
         event_report_discount: Seminarbericht geschrieben
         main_building_surcharge: Haupthauszuschlag
@@ -291,6 +291,21 @@ de:
         sender_group: Sendergruppe
         receiver_group: Empfängergruppe
         moderator_group: Moderatorengruppe
+        kind: Art
+        moderation_state: Moderation
+        sender_display_name: Absendername
+        event: Veranstaltung
+      mailinglist/kind:
+        manual: Manuell
+        function: Funktionsträger
+        organizers: Orgas
+        participants: Teilis
+        exchange: Austausch
+        bulletin: Rundbrief
+      mailinglist/moderation_state:
+        never: Nie
+        always: Immer
+        unknown_senders: Nur unbekannte Absender
 
       subscription:
         email_address: Emailadresse

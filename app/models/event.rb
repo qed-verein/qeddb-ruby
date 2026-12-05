@@ -106,8 +106,10 @@ class Event < ApplicationRecord
 
   def organizer_mailinglist_data(email)
     {
-      title: email,
+      title: format('%s-orgas', email),
       description: format('Mailingliste für Organisatoren der Veranstaltung „%s“', title),
+      kind: 'organizers',
+      moderation_state: 'never',
       receiver_group: organizer_group,
       can_unsubscribe: false
     }
@@ -115,12 +117,27 @@ class Event < ApplicationRecord
 
   def participant_mailinglist_data(email)
     {
-      title: format('%s-teilnehmer', email),
+      title: format('%s-teilis', email),
       description: format('Mailingliste für Teilnehmer der Veranstaltung „%s“', title),
+      kind: 'participants',
+      moderation_state: 'unknown_senders',
       sender_group: participant_group,
       receiver_group: participant_group,
       moderator_group: organizer_group,
       can_unsubscribe: false
+    }
+  end
+
+  def exchange_mailinglist_data(email)
+    {
+      title: format('%s-austausch', email),
+      description: format('Mailingliste für Teilnehmer der Veranstaltung „%s“', title),
+      kind: 'exchange',
+      moderation_state: 'unknown_senders',
+      sender_group: participant_group,
+      receiver_group: participant_group,
+      moderator_group: organizer_group,
+      can_unsubscribe: true
     }
   end
 
@@ -129,6 +146,7 @@ class Event < ApplicationRecord
 
     Mailinglist.create!(organizer_mailinglist_data(mailinglist_slug))
     Mailinglist.create!(participant_mailinglist_data(mailinglist_slug))
+    Mailinglist.create!(exchange_mailinglist_data(mailinglist_slug))
   end
 
   def update_groups

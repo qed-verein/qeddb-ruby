@@ -11,7 +11,13 @@
     <dt><%= Mailinglist.human_attribute_name :can_unsubscribe %>:</dt>
     <dd><%= render_yes_no(@mailinglist.can_unsubscribe) %></dd>
 
-    <dt><%= Mailinglist.human_attribute_name :public_email_address %>:</dt>
+    <dt><%= Mailinglist.human_attribute_name :kind %>:</dt>
+		<dd><%= Mailinglist.human_enum_value(:kind, @mailinglist.kind) %></dd>
+
+		<dt><%= Mailinglist.human_attribute_name :moderation_state %>:</dt>
+		<dd><%= Mailinglist.human_enum_value(:moderation_state, @mailinglist.moderation_state) %></dd>
+
+		<dt><%= Mailinglist.human_attribute_name :public_email_address %>:</dt>
     <dd><%= check_unknown(@mailinglist.public_email_address) {|x| mail_to(x)} %></dd>
   </dl>
 
