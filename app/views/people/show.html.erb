@@ -50,8 +50,8 @@
             <dt><%= Person.human_attribute_name :active %>:</dt>
             <dd><%= render_yes_no @person.active %></dd>
 
-            <dt><%= Person.human_attribute_name :archived %>:</dt>
-            <dd><%= render_yes_no @person.archived %></dd>
+            <dt><%= Person.human_attribute_name :archived_at %>:</dt>
+            <dd><%= render_date @person.archived_at %></dd>
           </dl>
         </section>
       <% end %>

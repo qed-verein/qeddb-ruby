@@ -147,7 +147,7 @@ class Person < ApplicationRecord
   def member_at_time?(time)
     !joined.nil? && joined.to_time <= time &&
       !member_until.nil? && member_until > time &&
-      !archived
+      archived_at.nil?
   end
 
   # Leute mit Attrbiut active=true können sich einloggen (-> siehe Sorcery)

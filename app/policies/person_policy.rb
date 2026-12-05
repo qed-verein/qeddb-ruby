@@ -123,7 +123,7 @@ class PersonPolicy < ApplicationPolicy
                     :newsletter, :publish_birthday, :publish_email, :publish_address, :publish
     end
     if edit_personal?
-      editable.push :account_name, :first_name, :last_name, :birthday, :gender, :joined, :quitted, :active, :archived
+      editable.push :account_name, :first_name, :last_name, :birthday, :gender, :joined, :quitted, :active, :archived_at
     end
     if edit_payments?
       editable.push({ payments_attributes: %i[id payment_type start end transfer_date amount comment _destroy] })

@@ -79,8 +79,9 @@ class PeopleController < ApplicationController
   # Nutzer datenschutzkonform löschen
   def archive
     authorize @person, :archive_person?
+    now = Time.current
     @person.update(
-      archived: true,
+      archived_at: now,
       active: false,
       email_address: nil,
       newsletter: false,
