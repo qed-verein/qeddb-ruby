@@ -152,7 +152,7 @@ class Person < ApplicationRecord
 
   # Leute mit Attrbiut active=true können sich einloggen (-> siehe Sorcery)
   def active_for_authentication?
-    active && !archived
+    active
   end
 
   # Ist die Person ein Administrator?
