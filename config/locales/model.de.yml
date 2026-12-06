@@ -54,8 +54,8 @@ de:
         one: Allgemeine Zahlung
         other: Allgemeine Zahlungen
       registration_payment:
-        one: Teilnehmerzahlung
-        other: Teilnehmerzahlungen
+        one: Teilizahlung
+        other: Teilizahlungen
       charge_modifier:
         one: Rabatt/Zuschlag
         other: Rabatte/Zuschläge
@@ -97,7 +97,7 @@ de:
       person/gender:
         male: männlich
         female: weiblich
-        other: divers
+        diverse: divers
       event:
         title: Titel
         homepage: Homepage
@@ -107,10 +107,11 @@ de:
         deadline: Anmeldeschluss
         hostel_id: Unterkunft
         organizer_email_address: Email an Orgas
-        participant_email_address: Email an Teilnehmer
+        participant_email_address: Email an Teilis
+        exchange_email_address: Austausch der Teilis
         cost: Kosten
-        participants_count: Teilnehmerzahl
-        max_participants: Teilnehmerlimit
+        participants_count: Teilianzahl
+        max_participants: Teililimit
         comment: Anmerkungen
         reference_line: Verwendungszweck
         mailinglist_slug: Mailinglisten-Titel
@@ -121,7 +122,7 @@ de:
         created_at: Angemeldet am
         updated_at: Letzte Änderung
         status: Anmeldestatus
-        organizer: Organisator
+        organizer: Orga
 
         arrival: Ankunftszeit
         departure: Abfahrtszeit
@@ -177,7 +178,7 @@ de:
         talk_discount: Vortrag gehalten
         course_discount: Kurs gehalten
         external_surcharge: extern
-        organizer_discount: georgat
+        organizer_discount: war Orga
         partial_stay_discount: teilweise abwesend
         event_report_discount: Seminarbericht geschrieben
         main_building_surcharge: Haupthauszuschlag
@@ -271,12 +272,12 @@ de:
         members_and_externals: Alle Mitglieder und Externe werden automatisch zu dieser Gruppe hinzugefügt.
         externals: Alle Externen werden automatisch zu dieser Gruppe hinzugefügt.
         newsletter_subscribers: Alle Personen, die den Newsletter abonnieren möchten, werden in diese Gruppe eingetragen.
-        organizers: Füge alle Organisatoren dieser Veranstaltung automatisch hinzu.
-        participants: Füge alle Teilnehmer dieser Veranstaltung automatisch hinzu.
+        organizers: Füge alle Orgas dieser Veranstaltung automatisch hinzu.
+        participants: Füge alle Teilis dieser Veranstaltung automatisch hinzu.
         board_members: Alle angegebenen Gruppenmitglieder bekommen automatisch Vorstandsrechte.
         treasurers: Alle angegebenen Gruppenmitglieder bekommen automatisch Kassiererrechte.
         auditors: Alle angegebenen Gruppenmitglieder bekommen automatisch Kassenprüfrechte.
-        admins: Alle angegebenen Gruppenmitglieder bekommen automatisch Administratorrechte.
+        admins: Alle angegebenen Gruppenmitglieder bekommen automatisch Adminrechte.
       affiliation:
         person: Person
         group: Gruppe
@@ -291,6 +292,21 @@ de:
         sender_group: Sendergruppe
         receiver_group: Empfängergruppe
         moderator_group: Moderatorengruppe
+        kind: Art
+        moderation_state: Moderation
+        sender_display_name: Absendername
+        event: Veranstaltung
+      mailinglist/kind:
+        manual: Manuell
+        function: Funktionsträger
+        organizers: Orgas
+        participants: Teilis
+        exchange: Austausch
+        bulletin: Rundbrief
+      mailinglist/moderation_state:
+        never: Nie
+        always: Immer
+        unknown_senders: Nur unbekannte Absender
 
       subscription:
         email_address: Emailadresse

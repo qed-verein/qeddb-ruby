@@ -18,7 +18,7 @@ class RegistrationsController < ApplicationController
 
   # *****************************************************************
   # Die Funktionen new, create, edit, update und destroy dienen dazu,
-  # dass Organisatoren einen anderen Benutzer anmelden können.
+  # dass Orgas einen anderen Benutzer anmelden können.
   # *****************************************************************
 
   # Noch keine Personen ausgewählt --> Zeige erst ein Auswahlfeld für Personen an
@@ -31,7 +31,7 @@ class RegistrationsController < ApplicationController
     redirect_to event_register_person_path(@event, @person)
   end
 
-  # Formularanzeige, wenn Organisatoren einen Benutzer anmelden wollen.
+  # Formularanzeige, wenn Orgas einen Benutzer anmelden wollen.
   def new
     @registration = Registration.new(event: @event, person: @person)
     @registration.set_defaults
@@ -41,7 +41,7 @@ class RegistrationsController < ApplicationController
   # Formularanzeige, wenn Organistoren eine Anmeldung ändern wollen.
   def edit; end
 
-  # Die Organisatoren haben eine Anmeldung erstellt. Speichere diese in der Datenbank.
+  # Die Orgas haben eine Anmeldung erstellt. Speichere diese in der Datenbank.
   def create
     @registration = Registration.new(event: @event, person: @person)
     @registration_policy = policy(@registration)
@@ -57,7 +57,7 @@ class RegistrationsController < ApplicationController
     end
   end
 
-  # Änderungen an der Anmeldung durch Organisatoren speichern.
+  # Änderungen an der Anmeldung durch Orgas speichern.
   def update
     if @registration.update(permitted_attributes(@registration))
       redirect_to @registration, notice: t('.success')
@@ -66,7 +66,7 @@ class RegistrationsController < ApplicationController
     end
   end
 
-  # Anmeldung eines Teilnehmer komplett löschen
+  # Anmeldung eines Teilis komplett löschen
   def destroy
     @registration.destroy
     redirect_to event_url(@registration.event), notice: t('.success')
@@ -106,7 +106,7 @@ class RegistrationsController < ApplicationController
     @registration.assign_attributes(permitted_attributes(@registration))
     @registration.set_defaults
     if @registration.save
-      # Verschicke Emails an die angemeldete Person sowie an die Organisatoren
+      # Verschicke Emails an die angemeldete Person sowie an die Orgas
       mailer = RegistrationMailer.with(registration: @registration)
       mailer.new_registration_for_participant_email.deliver_now
       mailer.new_registration_for_organizer_email.deliver_now
@@ -124,7 +124,7 @@ class RegistrationsController < ApplicationController
   # Übernehmen der Änderungen des Benutzers in die Datenbank.
   def update_self
     if @registration.update(permitted_attributes(@registration))
-      # Verschicke Emails an die angemeldete Person sowie an die Organisatoren
+      # Verschicke Emails an die angemeldete Person sowie an die Orgas
       mailer = RegistrationMailer.with(registration: @registration)
       mailer.edit_registration_for_participant_email.deliver_now
       mailer.edit_registration_for_organizer_email.deliver_now

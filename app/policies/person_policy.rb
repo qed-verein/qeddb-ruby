@@ -31,7 +31,7 @@
 # by_member:
 #     Das können andere Vereinsmitglieder tun
 # by_organizer:
-#     Das können Organisatoren an den Teilnehmern einer Veranstaltung tun
+#     Das können Orgas an den Teilis einer Veranstaltung tun
 # by_self:
 #     Das kann ein Mitglied mit seinem eigenen Account tun
 # by_board_member:
@@ -39,9 +39,9 @@
 # by_treasurer:
 #     Das kann der Kassier tun
 # by_auditor:
-#     Das können Kassenprüfer:innen tun
+#     Das können Kassenprüfende tun
 # by_admin
-#     Das können Administratoren tun
+#     Das können Admins tun
 
 class PersonPolicy < ApplicationPolicy
   include PunditImplications

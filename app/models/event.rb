@@ -16,16 +16,19 @@ class Event < ApplicationRecord
   # Die zugehörigen Personen dieser Anmeldungen
   has_many :people, through: :registrations
 
-  # Alle Teilnehmer dieser Veranstaltung (ohne Absagen/Dummy-Anmeldungen usw.)
+  # Alle Teilis dieser Veranstaltung (ohne Absagen/Dummy-Anmeldungen usw.)
   has_many :participants, -> { where(registrations: { status: Registration::PARTICIPANT_STATUS }) },
            source: :person, through: :registrations
-  # Alle Organisatoren dieser Veranstaltung
+  # Alle Orgas dieser Veranstaltung
   has_many :organizers, -> { where(registrations: { organizer: true }) },
            source: :person, through: :registrations
 
   has_many :event_payments, dependent: :destroy
 
-  # Rechtegruppen für Organisatoren und Teilnehmer
+  # Mailinglisten der Veranstaltung (Orgas, Teilis, Austausch)
+  has_many :mailinglists, dependent: nil
+
+  # Rechtegruppen für Orgas und Teilis
   has_one :organizer_group, lambda {
     where(kind: :organizers)
   }, class_name: 'Group', dependent: :destroy, inverse_of: :event
@@ -80,21 +83,21 @@ class Event < ApplicationRecord
     self.mailinglist_slug = create_mailinglist_slug if mailinglist_slug.blank?
   end
 
-  # Zu jeder Veranstaltungen existiert für die Organistatoren sowie die Teilnehmer je eine Gruppe
+  # Zu jeder Veranstaltung existiert für die Orgas sowie die Teilis je eine Gruppe
   # Diese können anschließend in Rechtemanagement oder in den Mailverteilern weiterverwendet werden.
   # (siehe hierzu model/group.rb)
   def organizer_group_data(title)
     {
-      title: format('Organisatoren von „%s“', title),
-      description: format('Alle Organisatoren der Veranstaltung „%s“', title),
+      title: format('Orgas von „%s“', title),
+      description: format('Alle Orgas der Veranstaltung „%s“', title),
       event: self, kind: :organizers
     }
   end
 
   def participant_group_data(title)
     {
-      title: format('Teilnehmer von „%s“', title),
-      description: format('Alle Teilnehmer der Veranstaltung „%s“', title),
+      title: format('Teilis von „%s“', title),
+      description: format('Alle Teilis der Veranstaltung „%s“', title),
       event: self, kind: :participants
     }
   end
@@ -106,8 +109,11 @@ class Event < ApplicationRecord
 
   def organizer_mailinglist_data(email)
     {
-      title: email,
-      description: format('Mailingliste für Organisatoren der Veranstaltung „%s“', title),
+      title: format('%s-orgas', email),
+      description: format('Mailingliste für Orgas der Veranstaltung „%s“', title),
+      kind: 'organizers',
+      event: self,
+      moderation_state: 'never',
       receiver_group: organizer_group,
       can_unsubscribe: false
     }
@@ -115,12 +121,29 @@ class Event < ApplicationRecord
 
   def participant_mailinglist_data(email)
     {
-      title: format('%s-teilnehmer', email),
-      description: format('Mailingliste für Teilnehmer der Veranstaltung „%s“', title),
+      title: format('%s-teilis', email),
+      description: format('Mailingliste für Ankündigungen an Teilis der Veranstaltung „%s“', title),
+      kind: 'participants',
+      event: self,
+      moderation_state: 'unknown_senders',
       sender_group: participant_group,
       receiver_group: participant_group,
       moderator_group: organizer_group,
       can_unsubscribe: false
+    }
+  end
+
+  def exchange_mailinglist_data(email)
+    {
+      title: format('%s-austausch', email),
+      description: format('Mailingliste zum Austausch unter den Teilis der Veranstaltung „%s“', title),
+      kind: 'exchange',
+      event: self,
+      moderation_state: 'unknown_senders',
+      sender_group: participant_group,
+      receiver_group: participant_group,
+      moderator_group: organizer_group,
+      can_unsubscribe: true
     }
   end
 
@@ -129,6 +152,7 @@ class Event < ApplicationRecord
 
     Mailinglist.create!(organizer_mailinglist_data(mailinglist_slug))
     Mailinglist.create!(participant_mailinglist_data(mailinglist_slug))
+    Mailinglist.create!(exchange_mailinglist_data(mailinglist_slug))
   end
 
   def update_groups
@@ -141,9 +165,9 @@ class Event < ApplicationRecord
     !full? && !deadline_missed?
   end
 
-  # Können Anmeldungen von Teilnehmern geändert werden?
+  # Können Anmeldungen von Teilis geändert werden?
   def can_edit_registration?
-    # Teilnehmer dürfen ihre eigenen Daten bis Veranstaltungsende ändern
+    # Teilis dürfen ihre eigenen Daten bis Veranstaltungsende ändern
     !ended?
   end
 
@@ -162,30 +186,35 @@ class Event < ApplicationRecord
     !deadline.nil? && Date.current > deadline
   end
 
-  # Ist die Veranstaltung derzeit noch von Organisatoren bearbeitbar
+  # Ist die Veranstaltung derzeit noch von Orgas bearbeitbar
   def still_organizable?
     Event.still_organizable.exists?(id: id)
   end
 
-  # Ist die Veranstaltung derzeit noch von Organisatoren bearbeitbar
+  # Ist die Veranstaltung derzeit noch von Orgas bearbeitbar
   scope :still_organizable, lambda {
     where('? <= events.end', Rails.configuration.lock_event_after_end.ago.strftime('%F %X'))
   }
 
-  # Die Emailadresse der Teilnehmer
-  def participant_email_address
-    return nil if participant_group.nil?
-
-    mailinglist = Mailinglist.find_by(receiver_group_id: participant_group.id)
+  # Die Emailadresse der Mailingliste dieser Veranstaltung mit der angegebenen Art
+  def mailinglist_email_address(kind)
+    mailinglist = mailinglists.find_by(kind: kind)
     mailinglist && "#{mailinglist.title}@#{Rails.configuration.mailinglist_domain}"
   end
 
-  # Die Emailadresse der Organisatoren
+  # Die Emailadresse der Orgas
   def organizer_email_address
-    return nil if organizer_group.nil?
+    mailinglist_email_address(:organizers)
+  end
 
-    mailinglist = Mailinglist.find_by(receiver_group_id: organizer_group.id)
-    mailinglist && "#{mailinglist.title}@#{Rails.configuration.mailinglist_domain}"
+  # Die Emailadresse für Ankündigungen an die Teilis (-teilis)
+  def participant_email_address
+    mailinglist_email_address(:participants)
+  end
+
+  # Die Emailadresse zum Austausch unter den Teilis (-austausch)
+  def exchange_email_address
+    mailinglist_email_address(:exchange)
   end
 
   def object_name
@@ -227,11 +256,11 @@ class Event < ApplicationRecord
     errors.add(:start, " muss früher als #{Event.human_attribute_name :end} sein")
   end
 
-  # Stellt sicher, dass das Teilnehmerlimit nicht kleiner als Teilnehmeranzahl wird
+  # Stellt sicher, dass das Teililimit nicht kleiner als die Teilianzahl wird
   def max_participants_not_exceeded
     # TODO: evenutell mit confirmed_participants?
     return unless max_participants && participants.count > max_participants
 
-    errors.add(:max_participants, ' darf nicht kleiner als die Anzahl der angemeldeten Teilnehmer sein')
+    errors.add(:max_participants, ' darf nicht kleiner als die Anzahl der angemeldeten Teilis sein')
   end
 end

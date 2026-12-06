@@ -9,7 +9,7 @@ payment1:
   start: 2000-1-1
   end: 2020-1-1
   amount: 5 100
-  payment_type: 1
+  payment_type: regular_member
   comment: Kommentar
   transfer_date: 2000-1-1
 
@@ -18,7 +18,7 @@ payment2:
   start: 2000-1-1
   end: 2001-1-1
   amount: 5
-  payment_type: 1
+  payment_type: regular_member
   comment: Kommentar
   transfer_date: 2000-1-1
 
@@ -29,5 +29,5 @@ payments_testmitglied_<%= i %>:
   end: <%= i %>-12-31
   transfer_date: <%= i-2 %>-1-1
   amount: 5
-  payment_type: 1
+  payment_type: regular_member
 # <% end %>

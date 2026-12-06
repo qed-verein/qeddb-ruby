@@ -15,20 +15,20 @@ class Group < ApplicationRecord
 
   # Welcher Typ von Gruppe liegt vor?
   # Momentan gibt es einige verschiedene Gruppentypen:
-  #   0) manual = Manuell verwaltete Liste
-  #   1) board_members = Liste der Vorstände
-  #   2) treasurers = Liste der Kassenwärte
-  #   3) admins = Liste der Webmaster
-  #   4) members = Alle Mitglieder (nicht editierbar)
-  #   5) externals = Alle Externen (nicht editierbar)
-  #   6) newsletter_subscribers = Alle die den Newsletter haben wollen (nicht editierbar)
-  #   7) organizers = Organisatoren eines Veranstaltung (nicht editierbar)
-  #   8) participants = Teilnehmer einer Veranstaltung (nicht editierbar)
-  #   9) auditors = Kassenprüfer:innen
+  #   manual = Manuell verwaltete Liste
+  #   board_members = Liste der Vorstände
+  #   treasurers = Liste der Kassenwärte
+  #   admins = Liste der Webmaster
+  #   members = Alle Mitglieder (nicht editierbar)
+  #   externals = Alle Externen (nicht editierbar)
+  #   newsletter_subscribers = Alle die den Newsletter haben wollen (nicht editierbar)
+  #   organizers = Orgas einer Veranstaltung (nicht editierbar)
+  #   participants = Teilis einer Veranstaltung (nicht editierbar)
+  #   auditors = Kassenprüfende
 
-  enum :kind, { manual: 0, board_members: 1, treasurers: 2, admins: 3,
-                members: 4, externals: 5, newsletter_subscribers: 6,
-                organizers: 7, participants: 8, auditors: 9 }
+  enum :kind, { manual: 'manual', board_members: 'board_members', treasurers: 'treasurers', admins: 'admins',
+                members: 'members', externals: 'externals', newsletter_subscribers: 'newsletter_subscribers',
+                organizers: 'organizers', participants: 'participants', auditors: 'auditors' }
 
   # Validierungen
   validates :title, length: { maximum: 50 }, presence: true, uniqueness: true

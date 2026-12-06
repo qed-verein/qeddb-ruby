@@ -47,8 +47,8 @@ Group.transaction do
   Group.create!({ id: 6, title: 'Newsletter an', kind: :newsletter_subscribers,
                       description: 'Alle Personen, die Newsletter erhalten möchten' })
 
-  Group.create!({ id: 9, title: 'Kassenprüfer:innen', kind: :auditors,
-                  description: 'Diese Gruppe enthält die Kassenprüfer:innen des QEDs NUR während der Kassenprüfung' })
+  Group.create!({ id: 9, title: 'Kassenprüfende', kind: :auditors,
+                  description: 'Diese Gruppe enthält die Kassenprüfenden des QEDs NUR während der Kassenprüfung' })
 end
 
 puts 'Complete!'

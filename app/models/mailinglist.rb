@@ -1,11 +1,17 @@
 # Die Klasse "Mailinglist" verwaltet einen Emailverteiler.
 # Für jeden Emailverteiler kann jeweils eine Gruppe für die Sender, Empfänger und Moderatoren angegeben werden.
-# Darüberhinaus können auch manuelle Emailadressen hinzugefügt werden.
+# Darüber hinaus können auch manuelle Emailadressen hinzugefügt werden.
 # (z.B. für Leute die nicht in der Datenbank stehen)
 
 class Mailinglist < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
+
+  # Art der Mailingliste
+  enum :kind, { manual: 'manual', function: 'function', organizers: 'organizers',
+                participants: 'participants', exchange: 'exchange', bulletin: 'bulletin' }
+  # Moderationsstatus (Präfix, damit es z.B. moderated_never? statt never? heißt)
+  enum :moderation_state, { never: 'never', always: 'always', unknown_senders: 'unknown_senders' }, prefix: :moderated
 
   # Liste der manuellen Eintragungen
   has_many :subscriptions, dependent: :destroy
@@ -16,6 +22,8 @@ class Mailinglist < ApplicationRecord
   belongs_to :receiver_group, optional: true, class_name: 'Group'
   # Diese Gruppe ist für die Moderation zuständig
   belongs_to :moderator_group, optional: true, class_name: 'Group'
+  # Die Veranstaltung zur Mailingliste
+  belongs_to :event, optional: true
 
   class VirtualSubscription < Subscription
     attribute :mailinglist_id, ActiveRecord::Type::Integer.new
@@ -51,6 +59,6 @@ class Mailinglist < ApplicationRecord
   end
 
   def event_related?
-    !receiver_group.nil? && !receiver_group.event.nil?
+    event.present?
   end
 end

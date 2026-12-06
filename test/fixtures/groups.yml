@@ -1,6 +1,6 @@
 group_admin:
   title: "Admin"
-  description: "Diese Gruppe enthält alle Administratoren"
+  description: "Diese Gruppe enthält alle Admins"
   kind: admins
 
 group_board_members:
@@ -19,13 +19,13 @@ group_member:
   kind: members
 
 group_auditor:
-  title: "Kassenprüfer:in"
-  description: "Diese Gruppe enthält alle Kassenprüfer:innen"
+  title: "Kassenprüfende"
+  description: "Diese Gruppe enthält alle Kassenprüfenden"
   kind: auditors
 
 group_newsletter_subscribers:
   title: "Newsletter"
-  description: "Diese Gruppe enthält alle Abonnent:innen des Newsletters"
+  description: "Diese Gruppe enthält alle Empfangenden des Newsletters"
   kind: newsletter_subscribers
 
 group_gl:
@@ -64,10 +64,10 @@ group_mathematikkonferenz_orgas:
   description: Alle Orgas der Mathematikkonferenz
   kind: organizers
 
-group_mathematikkonferenz_teilnehmer:
-  title: Teilnehmer der Mathematikkonferenz
+group_mathematikkonferenz_teilis:
+  title: Teilis der Mathematikkonferenz
   event: event_mathematikkonferenz
-  description: Alle Teilnehmer der Mathematikkonferenz
+  description: Alle Teilis der Mathematikkonferenz
   kind: participants
 
 group_physikerkonferenz_orgas:
@@ -76,10 +76,10 @@ group_physikerkonferenz_orgas:
   description: Alle Orgas der Physikerkonferenz
   kind: organizers
 
-group_physikerkonferenz_teilnehmer:
-  title: Teilnehmer der Physikerkonferenz
+group_physikerkonferenz_teilis:
+  title: Teilis der Physikerkonferenz
   event: event_physikerkonferenz
-  description: Alle Teilnehmer der Physikerkonferenz
+  description: Alle Teilis der Physikerkonferenz
   kind: participants
 
 group_historikerkonferenz_orgas:
@@ -88,10 +88,10 @@ group_historikerkonferenz_orgas:
   description: Alle Orgas der Historikerkonferenz
   kind: organizers
 
-group_historikerkonferenz_teilnehmer:
-  title: Teilnehmer der Historikerkonferenz
+group_historikerkonferenz_teilis:
+  title: Teilis der Historikerkonferenz
   event: event_historikerkonferenz
-  description: Alle Teilnehmer der Historikerkonferenz
+  description: Alle Teilis der Historikerkonferenz
   kind: participants
 
 # <% 2012.upto(2027) do |i| %>
@@ -101,10 +101,10 @@ group_akademie_<%= i %>_orgas:
   description: Alle Orgas der Akademie <%= i %>
   kind: organizers
 
-group_akademie_<%= i %>_teilnehmer:
-  title: Teilnehmer der Akademie <%= i %>
+group_akademie_<%= i %>_teilis:
+  title: Teilis der Akademie <%= i %>
   event: akademie_<%= i %>
-  description: Alle Teilnehmer der Akademie <%= i %>
+  description: Alle Teilis der Akademie <%= i %>
   kind: participants
 # <% end %>
 
@@ -115,21 +115,21 @@ group_fruehaka_<%= i %>_orgas:
   description: Alle Orgas der Frühakademie <%= i %>
   kind: organizers
 
-group_fruehaka_<%= i %>_teilnehmer:
-  title: Teilnehmer der Frühakademie <%= i %>
+group_fruehaka_<%= i %>_teilis:
+  title: Teilis der Frühakademie <%= i %>
   event: fruehaka_<%= i %>
-  description: Alle Teilnehmer der Frühakademie <%= i %>
+  description: Alle Teilis der Frühakademie <%= i %>
   kind: participants
 # <% end %>
 
 group_uqbar_orgas:
-  title: Orgas der Uqbar-Seminar
+  title: Orgas des Uqbar-Seminars
   event: uqbar
-  description: Alle Orgas der Uqbar-Seminar
+  description: Alle Orgas des Uqbar-Seminars
   kind: organizers
 
-group_uqbar_teilnehmer:
-  title: Teilnehmer der Uqbar-Seminar
+group_uqbar_teilis:
+  title: Teilis des Uqbar-Seminars
   event: uqbar
-  description: Alle Teilnehmer der Uqbar-Seminar
+  description: Alle Teilis des Uqbar-Seminars
   kind: participants

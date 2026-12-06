@@ -45,7 +45,7 @@ class Person < ApplicationRecord
   accepts_nested_attributes_for :payments, allow_destroy: true, reject_if: proc { |a| reject_blank_entries? a }
   accepts_nested_attributes_for :sepa_mandate, allow_destroy: true, reject_if: proc { |a| reject_blank_entries? a }
 
-  enum :gender, { male: 1, female: 2, other: 3 }
+  enum :gender, { male: 'male', female: 'female', diverse: 'diverse' }
 
   # Validierungen
   validates :first_name, :last_name, presence: true, length: { maximum: 50 }
@@ -155,7 +155,7 @@ class Person < ApplicationRecord
     active
   end
 
-  # Ist die Person ein Administrator?
+  # Ist die Person ein Admin?
   def admin?
     @is_admin = Group.find_by(kind: :admins).member?(self) if @is_admin.nil?
     @is_admin
@@ -173,24 +173,24 @@ class Person < ApplicationRecord
     @is_board_member
   end
 
-  # Ist diese Person Kassenprüfer:in
+  # Gehört diese Person zu den Kassenprüfenden?
   def auditor?
     @is_auditor = Group.find_by(kind: :auditors).member?(self) if @is_auditor.nil?
     @is_auditor
   end
 
-  # Ist die Person ein Organisator der Veranstaltung?
+  # Ist die Person ein Orga der Veranstaltung?
   def organizer?(event)
     organized_events.exists?(event.id)
   end
 
-  # Ist die Person ein Organisator für eine andere Person auf einer
+  # Ist die Person ein Orga für eine andere Person auf einer
   # derzeit aktiven Veranstaltung
   def organizer_of_person_now?(person)
     organized_events.still_organizable.ids.intersect?(person.events.ids)
   end
 
-  # Ist die Person ein momentan tätiger Organistator für eine aktive Veranstaltung
+  # Ist die Person ein momentan tätiger Orga für eine aktive Veranstaltung
   def organizing_now?
     organized_events.still_organizable.exists?
   end

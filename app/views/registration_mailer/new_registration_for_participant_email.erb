@@ -11,7 +11,7 @@ Die Kontoinformationen findest du unter folgendem Link:
  <b><%= link_to "Kontodaten anzeigen", Rails.configuration.banking_link %></b></p>
 
 <% unless @event.organizer_email_address.nil? %>
-<p>Bei Fragen zu deiner Anmeldung kannst du dich unter folgender E-Mail an die Organisatoren wenden:
+<p>Bei Fragen zu deiner Anmeldung kannst du dich unter folgender E-Mail an die Orgas wenden:
   <b><%= mail_to @event.organizer_email_address %></b></p>
 <% end %>
 

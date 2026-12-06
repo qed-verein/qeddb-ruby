@@ -8,7 +8,7 @@
 # register_self
 #   Die Person kann nur sich selber anmelden
 # list_participants:
-#	 Liste der Teilnehmer anzeigen
+#	 Liste der Teilis anzeigen
 # list_dummy:
 #	 Liste der dummy-Teilis anzeigen
 # by_other, by_member, by_participant, by_organizer, by_board_member etc.

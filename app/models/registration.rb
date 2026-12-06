@@ -18,14 +18,15 @@ class Registration < ApplicationRecord
   }
   accepts_nested_attributes_for :charge_modifiers, allow_destroy: true, reject_if: proc { |a| reject_blank_entries? a }
 
-  # Der Anmeldestatus des Teilnehmers
+  # Der Anmeldestatus des Teilis
   #  pending:   Die Person hat sich gerade erst angemeldet
   #  confirmed: Die Person hat eine Platzzusage zur Veranstaltung
   #  rejected:  Die Person wurde abgelehnt
   #  cancelled: Die Person hat von sich aus abgesagt
   #  dummy:     Die Person ist ausschließlich aus technischen Gründen angemeldet
   #             (bspw. um eine zugehörige Zahlung einzutragen)
-  enum :status, { pending: 1, confirmed: 2, rejected: 3, cancelled: 4, dummy: 5 }
+  enum :status, { pending: 'pending', confirmed: 'confirmed', rejected: 'rejected', cancelled: 'cancelled',
+                  dummy: 'dummy' }
 
   PARTICIPANT_STATUS = %i[pending confirmed].freeze
   scope :participant_scope, -> { where(status: PARTICIPANT_STATUS) }
@@ -50,7 +51,7 @@ class Registration < ApplicationRecord
   validates :station_arrival, :station_departure, :railway_discount, length: { maximum: 200 }
   validates :meal_preference, :talks, :comment, length: { maximum: 1000 }
 
-  # Teilnehmer muss Teilnahmebedingungen akzepteren
+  # Teili muss Teilnahmebedingungen akzeptieren
   attr_accessor :terms_of_service
 
   validates :terms_of_service, acceptance: { message: I18n.t('validations.registration.must_accept_terms_of_service') }
@@ -148,6 +149,6 @@ class Registration < ApplicationRecord
 
     return if count <= event.max_participants
 
-    errors.add :base, 'Die Anzahl der angemeldeten Teilnehmer darf das Teilnehmerlimit nicht übersteigen'
+    errors.add :base, 'Die Anzahl der angemeldeten Teilis darf das Teililimit nicht übersteigen'
   end
 end
