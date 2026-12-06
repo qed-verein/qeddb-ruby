@@ -279,6 +279,15 @@ dd {
   .aligned > textarea {
     grid-column: span 2;
   }
+
+  /* Textfeld neben statt unter dem Label, z.B. für Beschreibungen */
+  .aligned > textarea.beside-label {
+    grid-column: 2;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    resize: vertical;
+  }
 }
 
 /* Überschriften */

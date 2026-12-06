@@ -8,8 +8,10 @@
   <div class="aligned">
     <%= form.label :title %>
     <%= form.text_field :title %>
+    <%= form.label :sender_display_name %>
+    <%= form.text_field :sender_display_name %>
     <%= form.label :description %>
-    <%= form.text_area :description, rows: 3, cols: 30 %>
+    <%= form.text_area :description, rows: 3, class: "beside-label" %>
     <%= form.label :can_unsubscribe %>
       <%= form.check_box :can_unsubscribe %>
     <%= form.label :public_email_address %>
@@ -20,6 +22,9 @@
 <fieldset>
 <legend>Automatisch hinzugefügte Personen</legend>
 <p>Zur einfacheren Verwaltung lassen sich große Personenkreise automatisch zum Emailverteiler hinzufügen.</p>
+
+  <div class="form-columns">
+    <fieldset>
 
 <label>
   <%= Mailinglist.human_attribute_name(:sender_group) %>
@@ -41,6 +46,24 @@
   <%= form.collection_select(:moderator_group_id, Group.all, :id, :title,
       include_blank: "Keine Gruppe gewählt") %>
 </label>
+
+    </fieldset>
+
+    <fieldset>
+      <label>
+        <%= Mailinglist.human_attribute_name(:kind) %>
+        <i>Art der Mailingliste:</i>
+        <%= form.select(:kind, Mailinglist.human_enum_options(:kinds)) %>
+      </label>
+
+      <label>
+        <%= Mailinglist.human_attribute_name(:moderation_state) %>
+        <i>Wann die E-Mail moderiert werden soll:</i>
+        <%= form.select(:moderation_state, Mailinglist.human_enum_options(:moderation_states)) %>
+      </label>
+
+    </fieldset>
+    </div>
 </fieldset>
 <hr>
 <fieldset>

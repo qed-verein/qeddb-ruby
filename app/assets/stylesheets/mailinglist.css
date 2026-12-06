@@ -12,3 +12,10 @@
   column-gap: 1em;
   list-style-type: none;
 }
+
+/* Optionen im Formular in zwei Spalten, auf schmalen Bildschirmen untereinander */
+.form-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
+  gap: 0 2em;
+}
