@@ -5,7 +5,7 @@
   "packageManager": "yarn@1.22.22",
   "dependencies": {
     "@rails/actioncable": "^6.0.0",
-    "@rails/activestorage": "^6.0.0",
+    "@rails/activestorage": "^8.1.401",
     "@rails/ujs": "^6.0.0",
     "slim-select": "^3.4.0",
     "stupid-table-plugin": "^1.1.3",
