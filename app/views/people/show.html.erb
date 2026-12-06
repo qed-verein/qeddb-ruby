@@ -58,7 +58,7 @@
 
       <% if @person_policy.view_additional? %>
         <section id="person_additional_information">
-          <h3><%= t "sections.person.additional_information" %></h3>
+          <h3><%= t "sections.additional_information.title" %></h3>
           <dl class="aligned">
             <dt><%= Person.human_attribute_name :railway_station %>:</dt>
             <dd><%= render_string @person.railway_station %></dd>
