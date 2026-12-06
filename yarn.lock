@@ -727,10 +727,10 @@ isstream@~0.1.2:
   resolved "https://registry.yarnpkg.com/isstream/-/isstream-0.1.2.tgz#47e63f7af55afa6f92e1500e690eb8b8529c099a"
   integrity sha512-Yljz7ffyPbrLpLngrMtZ7NduUgVvi6wG9RJ9IUcyCd59YQ911PBJphODUcbOVbqYfxe1wuYf/LJ8PauMRwsM/g==
 
-jquery@^3.3.1:
-  version "3.5.1"
-  resolved "https://registry.npmjs.org/jquery/-/jquery-3.5.1.tgz"
-  integrity sha512-XwIBPqcMn57FxfT+Go5pzySnm4KWkT1Tv7gjrpT1srtf8Weynl6R273VJ5GjkRb51IzMp5nbaPjJXMWeju2MKg==
+jquery@^3.4.1:
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/jquery/-/jquery-3.8.0.tgz#3bf83324052cc9e7148718e9d6ea3cde1b2b9f5a"
+  integrity sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==
 
 jsbn@~0.1.0:
   version "0.1.1"
@@ -1120,12 +1120,12 @@ systeminformation@^5.27.14:
   resolved "https://registry.yarnpkg.com/systeminformation/-/systeminformation-5.31.1.tgz#5f88aa1db7470af87b6288baf1738603cafd1c4a"
   integrity sha512-6pRwxoGeV/roJYpsfcP6tN9mep6pPeCtXbUOCdVa0nme05Brwcwdge/fVNhIZn2wuUitAKZm4IYa7QjnRIa9zA==
 
-table2csv@^1.1.4:
-  version "1.1.4"
-  resolved "https://registry.npmjs.org/table2csv/-/table2csv-1.1.4.tgz"
-  integrity sha512-HDfSMbqg7OhuqZHbZKA87V7gN0KfjKAHPa42CglTv4DlRn+KPM7Qt35UVN05XH5+xjWs4/YNEGmsJAi7Zn7AZg==
+table2csv@^1.1.6:
+  version "1.1.6"
+  resolved "https://registry.yarnpkg.com/table2csv/-/table2csv-1.1.6.tgz#9192dfe96a13ae7382d7c615e995f624599dc124"
+  integrity sha512-tGhqZx9Zx0Wv5MiZ2ifT3hHqHcvgAparxOrl8mjjEerFnCYtqjNxpCcZbkTGCdi2cNnVv063e2gUl3Jx4Y2EUg==
   dependencies:
-    jquery "^3.3.1"
+    jquery "^3.4.1"
 
 throttleit@^1.0.0:
   version "1.0.1"
