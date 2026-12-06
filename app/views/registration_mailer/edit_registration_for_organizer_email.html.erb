@@ -1,6 +1,6 @@
-<p>Liebe Organisatoren!</p>
+<p>Liebe Orgas!</p>
 
-<p>Für die Veranstaltung <b><%= link_to(@registration.event.title, @registration.event) %></b> hat der Teilnehmer <b><%= link_to(@registration.person.full_name, @registration.person) %></b> seine Anmeldedaten abgeändert.</p>
+<p>Für die Veranstaltung <b><%= link_to(@registration.event.title, @registration.event) %></b> hat <b><%= link_to(@registration.person.full_name, @registration.person) %></b> die Anmeldedaten abgeändert.</p>
 
 <p>Unter folgendem Link könnt ihr die aktuellen Anmeldedaten der Person einsehen und gegebenfalls noch ergänzen:
  <b><%= link_to("Anmeldedaten anzeigen", @registration) %></b></p>

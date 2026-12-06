@@ -24,20 +24,20 @@ Hier kanst du deine eigenen Daten ändern und dich zu Veranstaltungen anmelden.
 <li>Du bist als externe Person angemeldet.</li>
 <% end %>
 <% if current_user.organizing_now? %>
-<li>Als Organisator kannst du deine Veranstaltung bearbeiten und die Daten der Teilnehmer einsehen.</li>
+<li>Als Orga kannst du deine Veranstaltung bearbeiten und die Daten der Teilis einsehen.</li>
 <% end %>
 <% if current_user.board_member? %>
 <li>Als Vorstand hast du die Möglichkeit<% if not active_board_member?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %>  sämtliche Daten zu Personen und Veranstaltungen
 (außer Zahlungen) zu bearbeiten.</li>
 <% end %>
 <% if current_user.treasurer? %>
-<li>Als Kassier kannst du<% if not active_treasurer?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %>  die Zahlungsinformationen der einzelnen Teilnehmer aktualisieren.</li>
+<li>Als Kassier kannst du<% if not active_treasurer?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %> die Zahlungsinformationen der einzelnen Teilis aktualisieren.</li>
 <% end %>
 <% if current_user.auditor? %>
-<li>Als Kassenprüfer:in kannst du die Zahlungsinformationen der einzelnen Teilnehmer einsehen.</li>
+<li>Als Mitglied der Kassenprüfung kannst du die Zahlungsinformationen der einzelnen Teilis einsehen.</li>
 <% end %>
 <% if current_user.admin? %>
-<li>Als Administrator kannst du<% if not active_admin?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %> sämtliche Daten ändern sowie alle technische Informationen einsehen.</li>
+<li>Als Admin kannst du<% if not active_admin?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %> sämtliche Daten ändern sowie alle technische Informationen einsehen.</li>
 <% end %>
 
 <p><b>Hinweis:</b>

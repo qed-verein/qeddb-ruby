@@ -5,13 +5,13 @@ mailinglist_mathematikkonferenz_orgas:
   event: event_mathematikkonferenz
   receiver_group: group_mathematikkonferenz_orgas
 
-mailinglist_mathematikkonferenz_teilnehmer:
-  title: mathematikkonferenz-teilnehmer
+mailinglist_mathematikkonferenz_teilis:
+  title: mathematikkonferenz-teilis
   kind: participants
   moderation_state: unknown_senders
   event: event_mathematikkonferenz
   sender_group: group_mathematikkonferenz_orgas
-  receiver_group: group_mathematikkonferenz_teilnehmer
+  receiver_group: group_mathematikkonferenz_teilis
 
 # <% 2012.upto(2027) do |i| %>
 mailinglist_akademie_<%= i %>_orgas:
@@ -22,14 +22,14 @@ mailinglist_akademie_<%= i %>_orgas:
   receiver_group: group_akademie_<%= i %>_orgas
   can_unsubscribe: false
 
-mailinglist_akademie_<%= i %>_teilnehmer:
-  title: aka-<%= i %>-teilnehmer
+mailinglist_akademie_<%= i %>_teilis:
+  title: aka-<%= i %>-teilis
   kind: participants
   moderation_state: unknown_senders
   event: akademie_<%= i %>
   moderator_group: group_akademie_<%= i %>_orgas
-  receiver_group: group_akademie_<%= i %>_teilnehmer
-  sender_group: group_akademie_<%= i %>_teilnehmer
+  receiver_group: group_akademie_<%= i %>_teilis
+  sender_group: group_akademie_<%= i %>_teilis
   can_unsubscribe: false
 # <% end %>
 
@@ -42,14 +42,14 @@ mailinglist_fruehaka_<%= i %>_orgas:
   receiver_group: group_fruehaka_<%= i %>_orgas
   can_unsubscribe: false
 
-mailinglist_fruehaka_<%= i %>_teilnehmer:
-  title: fruehaka-<%= i %>-teilnehmer
+mailinglist_fruehaka_<%= i %>_teilis:
+  title: fruehaka-<%= i %>-teilis
   kind: participants
   moderation_state: unknown_senders
   event: fruehaka_<%= i %>
   moderator_group: group_fruehaka_<%= i %>_orgas
-  receiver_group: group_fruehaka_<%= i %>_teilnehmer
-  sender_group: group_fruehaka_<%= i %>_teilnehmer
+  receiver_group: group_fruehaka_<%= i %>_teilis
+  sender_group: group_fruehaka_<%= i %>_teilis
   can_unsubscribe: false
 # <% end %>
 
@@ -62,8 +62,8 @@ mailinglist_akademie_<%= i %>_austausch:
   moderation_state: unknown_senders
   event: akademie_<%= i %>
   moderator_group: group_akademie_<%= i %>_orgas
-  receiver_group: group_akademie_<%= i %>_teilnehmer
-  sender_group: group_akademie_<%= i %>_teilnehmer
+  receiver_group: group_akademie_<%= i %>_teilis
+  sender_group: group_akademie_<%= i %>_teilis
   can_unsubscribe: true
 
 mailinglist_fruehaka_<%= i %>_austausch:
@@ -72,7 +72,7 @@ mailinglist_fruehaka_<%= i %>_austausch:
   moderation_state: unknown_senders
   event: fruehaka_<%= i %>
   moderator_group: group_fruehaka_<%= i %>_orgas
-  receiver_group: group_fruehaka_<%= i %>_teilnehmer
-  sender_group: group_fruehaka_<%= i %>_teilnehmer
+  receiver_group: group_fruehaka_<%= i %>_teilis
+  sender_group: group_fruehaka_<%= i %>_teilis
   can_unsubscribe: true
 # <% end %>

@@ -277,7 +277,7 @@ de:
         board_members: Alle angegebenen Gruppenmitglieder bekommen automatisch Vorstandsrechte.
         treasurers: Alle angegebenen Gruppenmitglieder bekommen automatisch Kassiererrechte.
         auditors: Alle angegebenen Gruppenmitglieder bekommen automatisch Kassenprüfrechte.
-        admins: Alle angegebenen Gruppenmitglieder bekommen automatisch Administratorrechte.
+        admins: Alle angegebenen Gruppenmitglieder bekommen automatisch Adminrechte.
       affiliation:
         person: Person
         group: Gruppe

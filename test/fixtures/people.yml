@@ -49,7 +49,7 @@ testkassenprüfer:
   first_name: Nessie
   last_name: Urkarpfen
   email_address: testkassenpruefer@example.com
-  comment: "Kassenprüfer:inaccount zum Testen"
+  comment: "Kassenprüfungsaccount zum Testen"
   <<: *DEFAULTS
 
 testvorstand:

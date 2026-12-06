@@ -4,9 +4,9 @@
 # view_additional, edit_additional:
 #	 Zusätzliche Daten wie Essenswünsche und Vorträge
 # view_payments, edit_payments:
-#	 Seminarbeiträge des Teilnehmer
+#	 Seminarbeiträge des Teilis
 # view_private:
-#	 Anzeige von privaten Daten des Teilnehmer (wie Geburtstag)
+#	 Anzeige von privaten Daten des Teilis (wie Geburtstag)
 # view_dummy:
 #	 Anzeige von dummy-Anmeldungen
 # delete_registration
@@ -16,19 +16,19 @@
 # by_member:
 #	 Das können andere Vereinsmitglieder tun
 # by_participant:
-#	 Das können andere Teilnehmer der Veranstaltung tun
+#	 Das können andere Teilis der Veranstaltung tun
 # by_self:
 #	 Das kann eine Person mit seiner eigenen Anmeldung tun
 # by_organizer:
-#	 Das können Organisatoren mit den Anmeldungen der Teilnehmer tun
+#	 Das können Orgas mit den Anmeldungen der Teilis tun
 # by_board_member:
 #	 Das können alle Vereinsvorstände tun
 # by_treasurer:
 #	 Das kann der Kassier tun
 # by_auditor:
-#	 Das dürfen Kassenprüfer:innen tun
+#	 Das dürfen Kassenprüfende tun
 # by_admin
-#   Das dürfen Administratoren tun
+#   Das dürfen Admins tun
 
 class RegistrationPolicy < ApplicationPolicy
   include PunditImplications
