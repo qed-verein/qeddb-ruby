@@ -118,7 +118,7 @@ de:
     create:
       success: Emailverteiler wurde erfolgreich eingetragen.
     update:
-      success: Änderungen an der Emailverteiler wurden gespeichert.
+      success: Änderungen am Emailverteiler wurden gespeichert.
     destroy:
       success: Emailverteiler wurde erfolgreich gelöscht.
 
