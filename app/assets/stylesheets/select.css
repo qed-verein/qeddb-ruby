@@ -3,10 +3,14 @@
 */
 
 :root {
-  --ss-main-height: 1rem;
+  --ss-main-height: 2.5rem;
   --ss-font-color: var(--text-color-1);
   --ss-animation-timing: 0; /* Keine Animationen */
   --ss-primary-color: var(--meta-color-3);
+}
+
+label:has(+ .slim-select) {
+  line-height: var(--ss-main-height);
 }
 
 .ss-content {
