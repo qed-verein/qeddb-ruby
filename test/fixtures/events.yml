@@ -64,3 +64,12 @@ uqbar:
   max_participants: 35
   comment: Inklusive Besuch im nationalen Tlon-Museum und der Lula-Chamberlain-Retrospektive der Forsberg Gallery. Eigentlicher Zeitraum 32. bis 37. Mai.
   cost: 99999
+
+Netzmeistertreffen:
+  hostel: Sultanspalast
+  title: Netzmeistertreffen
+  start: <%= 1.day.ago.to_date %>
+  end: <%= 1.day.from_now.to_date %>
+  deadline: <%= 2.days.ago.to_date %>
+  cost: 100
+  max_participants: 120

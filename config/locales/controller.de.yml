@@ -22,33 +22,33 @@ de:
       account_name: Benutzername
       reset_password: Passwort zurücksetzen
     create:
-      success: Eine Email zum Neusetzen des Passworts wurde verschickt
+      success: Eine Email zum Neusetzen des Passworts wurde verschickt.
     edit:
       title: Neues Passwort angeben
       submit: Passwort ändern
     update:
-      success: Passwort wurde erfolgreich geändert
+      success: Passwort wurde erfolgreich geändert.
 
   events:
     create:
-      success: Veranstaltung wurde erfolgreich angelegt
+      success: Veranstaltung wurde erfolgreich angelegt.
     update:
-      success: Änderungen an der Veranstaltung wurden gespeichert
+      success: Änderungen an der Veranstaltung wurden gespeichert.
     destroy:
-      success: Veranstaltung wurde erfolgreich gelöscht
+      success: Veranstaltung wurde erfolgreich gelöscht.
     show:
       unpaid: unbezahlt
       overpaid: überbezahlt
     edit_payments:
       submit: Zahlungen speichern
-    already_registered: Du bist bereits zu dieser Veranstaltung angemeldet. Leite zur bestehenden Anmeldung weiter
+    already_registered: Du bist bereits zu dieser Veranstaltung angemeldet. Leite zur bestehenden Anmeldung weiter.
     not_registered: Anmeldung nicht gefunden.
 
   generic_payments:
     create:
-      success: Zahlung wurde erfolgreich angelegt
+      success: Zahlung wurde erfolgreich angelegt.
     update:
-      success: Zahlung erfolgreich angelegt
+      success: Zahlung erfolgreich angelegt.
     edit:
       title: Zahlung bearbeiten
       submit: Zahlung speichern
@@ -58,9 +58,9 @@ de:
 
   people:
     create:
-      success: Person wurde erfolgreich eingetragen
+      success: Person wurde erfolgreich eingetragen.
     update:
-      success: Änderungen an der Person wurden gespeichert
+      success: Änderungen an der Person wurden gespeichert. Anmeldedaten zu Veranstaltungen wurden aktualisiert.
     destroy_sepa_mandate:
       success: SEPA-Mandat erfolgreich gelöscht
     archive:
@@ -84,43 +84,43 @@ de:
     deadline_missed: Der Anmeldeschluss ist bereits vorbei. Eine Anmeldung zu dieser Veranstaltung ist leider nicht mehr möglich.
     event_has_ended: Die Veranstaltung ist bereits vorbei. Änderungen an der Anmeldung sind leider nicht mehr möglich.
     create:
-      success: Anmeldung wurde erfolgreich eingetragen
+      success: Anmeldung wurde erfolgreich eingetragen.
     create_self:
-      success: Du wurdest erfolgreich zur Veranstaltung angemeldet
+      success: Du wurdest erfolgreich zur Veranstaltung angemeldet.
     update:
-      success: Änderungen an der Anmeldung wurden gespeichert
+      success: Änderungen an der Anmeldung wurden gespeichert.
     update_self:
-      success: Die Änderungen an deiner Anmeldung wurden erfolgreich gespeichert
+      success: Die Änderungen an deiner Anmeldung wurden erfolgreich gespeichert.
     destroy:
-      success: Anmeldung wurde erfolgreich gelöscht
+      success: Anmeldung wurde erfolgreich gelöscht.
     pay_rest:
-      invalid_date: Das Ausführungsdatum ist kein valides Datum
-      no_rest_to_be_paid: Die Anmeldung war bereits vollständig bezahlt
-      success: Zahlung erfolgreich hinzugefügt
+      invalid_date: Das Ausführungsdatum ist kein valides Datum.
+      no_rest_to_be_paid: Die Anmeldung war bereits vollständig bezahlt.
+      success: Zahlung erfolgreich hinzugefügt.
 
   hostels:
     create:
-      success: Herberge wurde erfolgreich eingetragen
+      success: Herberge wurde erfolgreich eingetragen.
     update:
-      success: Änderungen an der Herberge wurden gespeichert
+      success: Änderungen an der Herberge wurden gespeichert.
     destroy:
-      success: Herberge wurde erfolgreich gelöscht
+      success: Herberge wurde erfolgreich gelöscht.
 
   groups:
     create:
-      success: Gruppe wurde erfolgreich eingetragen
+      success: Gruppe wurde erfolgreich eingetragen.
     update:
-      success: Änderungen an der Gruppe wurden gespeichert
+      success: Änderungen an der Gruppe wurden gespeichert.
     destroy:
-      success: Gruppe wurde erfolgreich gelöscht
+      success: Gruppe wurde erfolgreich gelöscht.
 
   mailinglists:
     create:
-      success: Emailverteiler wurde erfolgreich eingetragen
+      success: Emailverteiler wurde erfolgreich eingetragen.
     update:
-      success: Änderungen am Emailverteiler wurden gespeichert
+      success: Änderungen am Emailverteiler wurden gespeichert.
     destroy:
-      success: Emailverteiler wurde erfolgreich gelöscht
+      success: Emailverteiler wurde erfolgreich gelöscht.
 
   finance_review:
     show:
@@ -193,7 +193,7 @@ de:
     import_banking_statements:
       prepare: Kontoauszug importieren
       submit: Kontoauszug importieren
-      reading_failed: Datei konnte nicht gelesen werden
+      reading_failed: Datei konnte nicht gelesen werden.
     export:
       prepare: Export
       submit: Daten exportieren
@@ -203,8 +203,8 @@ de:
       mail: Ankündigungsmails verschicken
       set_used: Benutzte SEPA-Mandate kennzeichnen
       execution_date: Ausführen am
-      export_failed: Export ist fehlgeschlagen, wahrscheinlich ist ein Mandat ungültig
-      no_transactions: Es wurden keine Transaktionen ausgewählt
+      export_failed: Export ist fehlgeschlagen, wahrscheinlich ist ein Mandat ungültig.
+      no_transactions: Es wurden keine Transaktionen ausgewählt.
     generic_payment:
       new: Neue Zahlung eintragen
       edit: Bearbeiten
@@ -218,7 +218,7 @@ de:
     reset_password_email:
       subject: Passwort zurücksetzen
     account_created_email:
-      subject: Benutzerkonto wurde angelegt
+      subject: Benutzerkonto wurde angelegt.
 
   sepa_mailer:
     sepa_direct_debit_announce_email:
