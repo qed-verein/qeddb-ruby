@@ -9,24 +9,24 @@
   </div>
   <div class="overview">
     <dl>
-    <% @mailinglists.each do |mailinglist| %>
-      <% unless mailinglist.event_related? %>
-        <dt><%= mailinglist_link(mailinglist) %></dt>
-        <dd><%= mailinglist.description %></dd>
+      <% @mailinglists.each do |mailinglist| %>
+        <% unless mailinglist.event_related? %>
+          <dt><%= mailinglist_link(mailinglist) %></dt>
+          <dd><%= mailinglist.description %></dd>
+        <% end %>
       <% end %>
-    <% end %>
     </dl>
   </div>
 
   <h2>Veranstaltungsverteiler</h2>
   <div class="overview">
     <dl>
-    <% @mailinglists.each do |mailinglist| %>
-      <% if mailinglist.event_related? %>
-        <dt><%= mailinglist_link(mailinglist) %></dt>
-        <dd><%= mailinglist.description %></dd>
+      <% @mailinglists.each do |mailinglist| %>
+        <% if mailinglist.event_related? %>
+          <dt><%= mailinglist_link(mailinglist) %></dt>
+          <dd><%= mailinglist.description %></dd>
+        <% end %>
       <% end %>
-    <% end %>
     </dl>
   </div>
 </article>

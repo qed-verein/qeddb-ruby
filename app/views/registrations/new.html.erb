@@ -1,6 +1,6 @@
 <% provide :title, sprintf("Teili zu %s hinzufügen", @registration.event.title) %>
 
 <article class="flexlayout" id="registration">
-<h2><%= yield :title %></h2>
-<%= render 'form', mode: :new %>
+  <h2><%= yield :title %></h2>
+  <%= render 'form', mode: :new %>
 </article>

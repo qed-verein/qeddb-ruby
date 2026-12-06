@@ -1,34 +1,34 @@
 <fieldset id="person_privacy_fieldset">
-    An dieser Stelle könnt ihr einstellen, welche Informationen von euch in der Mitgliederliste veröffentlicht werden.<br/>
-    Für die vereinsinterne Vernetzung ist es hilfreich, wenn zumindest einige eurer Kontaktdaten einsehbar sind.
+  An dieser Stelle könnt ihr einstellen, welche Informationen von euch in der Mitgliederliste veröffentlicht werden.<br/>
+  Für die vereinsinterne Vernetzung ist es hilfreich, wenn zumindest einige eurer Kontaktdaten einsehbar sind.
 
-	<label>
-		<%= form.check_box :newsletter, id: :person_newsletter %>
-		<%= Person.human_attribute_name :newsletter %>
-		<i>Verschicke regelmäßige Newsletter an meine Emailadresse.</i>
-	</label>
+  <label>
+    <%= form.check_box :newsletter, id: :person_newsletter %>
+    <%= Person.human_attribute_name :newsletter %>
+    <i>Verschicke regelmäßige Newsletter an meine Emailadresse.</i>
+  </label>
 
-	<label>
-		<%= form.check_box :publish, id: :person_publish %>
-		<%= Person.human_attribute_name :publish %>
-		<i>Mache mein Profil in der Mitgliederliste öffentlich.</i>
-	</label>
+  <label>
+    <%= form.check_box :publish, id: :person_publish %>
+    <%= Person.human_attribute_name :publish %>
+    <i>Mache mein Profil in der Mitgliederliste öffentlich.</i>
+  </label>
 
-	<label>
-		<%= form.check_box :publish_birthday, id: :person_publish_birthday %>
-		<%= Person.human_attribute_name :publish_birthday %>
-		<i>Zeige Geburtstag anderen Mitgliedern an.</i>
-	</label>
+  <label>
+    <%= form.check_box :publish_birthday, id: :person_publish_birthday %>
+    <%= Person.human_attribute_name :publish_birthday %>
+    <i>Zeige Geburtstag anderen Mitgliedern an.</i>
+  </label>
 
-	<label>
-		<%= form.check_box :publish_email, id: :person_publish_email %>
-		<%= Person.human_attribute_name :publish_email %>
-		<i>Zeige Emailadresse anderen Mitgliedern an.</i>
-	</label>
+  <label>
+    <%= form.check_box :publish_email, id: :person_publish_email %>
+    <%= Person.human_attribute_name :publish_email %>
+    <i>Zeige Emailadresse anderen Mitgliedern an.</i>
+  </label>
 
-	<label>
-		<%= form.check_box :publish_address, id: :person_publish_address %>
-		<%= Person.human_attribute_name :publish_address %>
-		<i>Zeige Adress- und Kontaktdaten anderen Mitgliedern an.</i>
-	</label>
+  <label>
+    <%= form.check_box :publish_address, id: :person_publish_address %>
+    <%= Person.human_attribute_name :publish_address %>
+    <i>Zeige Adress- und Kontaktdaten anderen Mitgliedern an.</i>
+  </label>
 </fieldset>
