@@ -5,7 +5,7 @@ class PeopleController < ApplicationController
 
   before_action :set_all_people, only: %i[index index_as_table]
   before_action :set_person, only: %i[
-    show addresses registrations privacy payments sepa_mandate groups
+    show addresses registrations privacy payments sepa_mandate groups vcard
     edit edit_addresses edit_privacy edit_payments edit_sepa_mandate edit_groups update
     archive destroy_sepa_mandate
   ]
@@ -49,6 +49,11 @@ class PeopleController < ApplicationController
   def registrations; end
 
   def sepa_mandate; end
+
+  def vcard
+    vcard = PersonVcard.new(@person, @person_policy)
+    send_data vcard.to_s, filename: vcard.filename, type: PersonVcard::MIME_TYPE, disposition: 'attachment'
+  end
 
   def create
     @person = Person.new(permitted_attributes(Person))
@@ -139,7 +144,7 @@ class PeopleController < ApplicationController
 
   def basic_authorization
     case action_name.to_sym
-    when :show, :registrations
+    when :show, :registrations, :vcard
       authorize @person, :view_public?
     when :privacy, :groups
       authorize @person, :view_settings?

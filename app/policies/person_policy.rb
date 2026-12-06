@@ -107,6 +107,14 @@ class PersonPolicy < ApplicationPolicy
     grant :by_other
   end
 
+  def show_email?
+    view_private? || (view_public? && record.publish_email)
+  end
+
+  def show_birthday?
+    view_private? || (view_public? && record.publish_birthday)
+  end
+
   # Hier werden die änderbaren Attribute für die verschiedenen Rechtestufen angegeben
   def permitted_attributes
     editable = []
