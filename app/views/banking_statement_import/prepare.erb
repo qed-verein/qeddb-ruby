@@ -19,17 +19,17 @@
       <div class="actions">
         <%= submit_tag t('actions.import_banking_statements.submit') %><br>
       </div>
+    </fieldset>
   <% end %>
-  </fieldset>
 
   <h2>Resultate</h2>
   <table>
     <thead>
-    <tr>
-      <th>Verwendungszweck</th>
-      <th>Betrag</th>
-      <th>Resultat</th>
-    </tr>
+      <tr>
+        <th>Verwendungszweck</th>
+        <th>Betrag</th>
+        <th>Resultat</th>
+      </tr>
     </thead>
     <% @results.each do |result| %>
       <tr>

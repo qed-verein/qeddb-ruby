@@ -3,7 +3,7 @@
 <p>Für die Veranstaltung <b><%= link_to(@registration.event.title, @registration.event) %></b> hat <b><%= link_to(@registration.person.full_name, @registration.person) %></b> die Anmeldedaten abgeändert.</p>
 
 <p>Unter folgendem Link könnt ihr die aktuellen Anmeldedaten der Person einsehen und gegebenenfalls noch ergänzen:
- <b><%= link_to("Anmeldedaten anzeigen", @registration) %></b></p>
+  <b><%= link_to("Anmeldedaten anzeigen", @registration) %></b></p>
 
 <p>Änderungen:</p>
 <%
@@ -11,8 +11,8 @@
     diffs = @registration.previous_changes.map {|key,vals| [key, vals[0], vals[1]]}
     .reject {|x| x[0] == 'updated_at'}
 %>
-  <ul>
+<ul>
   <% diffs.each do |k,x,y| %>
     <li><b><%= klass.human_attribute_name k %>:</b> <%= x.inspect %> -> <%= y.inspect %></li>
   <% end %>
-  </ul>
+</ul>

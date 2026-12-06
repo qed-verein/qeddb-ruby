@@ -7,28 +7,28 @@
       <div class="flexlayout">
         <h2>Zusammenfassung</h2>
         <section>
-        <dl>
-          <dt>Forderungen</dt>
-          <dd>
-            <%= @open[:positive].length %> offen für <%= number_to_currency(@open[:positive].sum) %>
-          </dd>
-          <dt>Verbindlichkeiten</dt>
-          <dd>
-            <%= @open[:negative].length %> offen für <%= number_to_currency(-@open[:negative].sum) %>
-          </dd>
-          <dt>Teilnahmebeiträge (geplant)</dt>
-          <dd>
-            <%= @event.registrations.count{ |r| (r.effective_money_amount || 0) != 0 } %> für <%= number_to_currency(@event.registrations.sum{ |r| r.effective_money_amount || 0 }) %>
-          </dd>
-          <dt>Eingehende Überweisungen</dt>
-          <dd>
-            <%= @transfers[:positive].length %> für <%= number_to_currency(@transfers[:positive].sum) %>
-          </dd>
-          <dt>Ausgehende Überweisungen</dt>
-          <dd>
-            <%= @transfers[:negative].length %> für <%= number_to_currency(@transfers[:negative].sum) %>
-          </dd>
-        </dl>
+          <dl>
+            <dt>Forderungen</dt>
+            <dd>
+              <%= @open[:positive].length %> offen für <%= number_to_currency(@open[:positive].sum) %>
+            </dd>
+            <dt>Verbindlichkeiten</dt>
+            <dd>
+              <%= @open[:negative].length %> offen für <%= number_to_currency(-@open[:negative].sum) %>
+            </dd>
+            <dt>Teilnahmebeiträge (geplant)</dt>
+            <dd>
+              <%= @event.registrations.count{ |r| (r.effective_money_amount || 0) != 0 } %> für <%= number_to_currency(@event.registrations.sum{ |r| r.effective_money_amount || 0 }) %>
+            </dd>
+            <dt>Eingehende Überweisungen</dt>
+            <dd>
+              <%= @transfers[:positive].length %> für <%= number_to_currency(@transfers[:positive].sum) %>
+            </dd>
+            <dt>Ausgehende Überweisungen</dt>
+            <dd>
+              <%= @transfers[:negative].length %> für <%= number_to_currency(@transfers[:negative].sum) %>
+            </dd>
+          </dl>
         </section>
 
       </div>
