@@ -9,7 +9,7 @@ class RegistrationMailer < ApplicationMailer
 
   def new_registration_for_participant_email
     mail(to: @person.email_address,	subject: format(
-      'Anmeldung zur Veranstaltung %s erfolgeich', @event.title
+      'Anmeldung zur Veranstaltung %s erfolgreich', @event.title
     ))
   end
 
@@ -21,7 +21,7 @@ class RegistrationMailer < ApplicationMailer
 
   def edit_registration_for_participant_email
     mail(to: @person.email_address,	subject: format(
-      'Anmeldedaten zur Veranstaltung %s erfolgeich geändert', @event.title
+      'Anmeldedaten zur Veranstaltung %s erfolgreich geändert', @event.title
     ))
   end
 

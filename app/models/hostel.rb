@@ -4,7 +4,7 @@ class Hostel < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
 
-  # Dies Adresse der Unterkunft
+  # Die Adresse der Unterkunft
   has_one :address, as: :addressable, dependent: :destroy, inverse_of: :addressable
   # Zu diesen Veranstaltungen gehört die Unterkunft
   has_many :events, dependent: :nullify

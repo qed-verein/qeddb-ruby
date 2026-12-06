@@ -1,5 +1,5 @@
-# Das allgemiene Berechtigungskonzept für verschiedene Adminbereichte
-# Wird zum Konfigurieren von Gruppen, Emailverteiler und Versionsständen hergenommen
+# Das allgemeine Berechtigungskonzept für verschiedene Adminbereiche
+# Wird zum Konfigurieren von Gruppen, Emailverteilern und Versionsständen hergenommen
 
 class AdminPolicy < ApplicationPolicy
   include PunditImplications

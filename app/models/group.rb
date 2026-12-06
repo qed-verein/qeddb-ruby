@@ -4,9 +4,9 @@
 #
 # Für editierbare Gruppen muss eine Liste von Zugehörigkeiten (Affiliations)
 # erstellt werden. Als Einträge dieser Liste können Personen sowie weitere Untergruppen
-# angegeben werden. Jeder Eintrag enthält zudem einen Zeitraum, in welcher dieser gültig ist.
+# angegeben werden. Jeder Eintrag enthält zudem einen Zeitraum, in welchem dieser gültig ist.
 #
-# Möchte man alle Untergruppen oder Mitglieder oder einer Gruppe wissen,
+# Möchte man alle Untergruppen oder Mitglieder einer Gruppe wissen,
 # so stehen hierfür die SQL-Views recursive_subgroups, recursive_members zur Verfügung.
 
 class Group < ApplicationRecord
@@ -21,7 +21,7 @@ class Group < ApplicationRecord
   #   admins = Liste der Webmaster
   #   members = Alle Mitglieder (nicht editierbar)
   #   externals = Alle Externen (nicht editierbar)
-  #   newsletter_subscribers = Alle die den Newsletter haben wollen (nicht editierbar)
+  #   newsletter_subscribers = Alle, die den Newsletter haben wollen (nicht editierbar)
   #   organizers = Orgas einer Veranstaltung (nicht editierbar)
   #   participants = Teilis einer Veranstaltung (nicht editierbar)
   #   auditors = Kassenprüfende
@@ -42,17 +42,17 @@ class Group < ApplicationRecord
   #  (einschließlich der vergangenen und zukünftigen, noch ohne Rekursion)
   has_many :timeless_entries, class_name: 'Affiliation', dependent: :destroy
 
-  # Alle Mitglieder einer Gruppe (auch mehrfach verschachelt)
+  # Alle Mitglieder einer Gruppe (auch mehrfach verschachtelt)
   def members
     Person.joins('INNER JOIN recursive_members AS r ON r.person_id = people.id').where('r.group_id' => id)
   end
 
-  # Alle Untergruppen, welche dieser Gruppe hinzugefügt wurden (auch mehrfach verschachelt)
+  # Alle Untergruppen, welche dieser Gruppe hinzugefügt wurden (auch mehrfach verschachtelt)
   def subgroups
     Group.joins('INNER JOIN recursive_subgroups AS r ON r.descendant_id = groups.id').where('r.group_id' => id)
   end
 
-  # Alle Obergruppen, zu welcher diese Gruppe hinzugefügt wurde (auch mehrfach verschachelt)
+  # Alle Obergruppen, zu welchen diese Gruppe hinzugefügt wurde (auch mehrfach verschachtelt)
   def supergroups
     Group.joins('INNER JOIN recursive_subgroups AS r ON r.group_id = groups.id').where('r.descendant_id' => id)
   end

@@ -21,7 +21,7 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  # UserContext um den privilegierten Modus an die Pundit policies durchzureichen
+  # UserContext, um den privilegierten Modus an die Pundit policies durchzureichen
   class UserContext
     attr_reader :user, :mode
 

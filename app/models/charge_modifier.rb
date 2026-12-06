@@ -1,9 +1,9 @@
-# Klasse um Kosten von Veranstaltungen anzupassen
+# Klasse, um Kosten von Veranstaltungen anzupassen
 class ChargeModifier < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
 
-  # Zu dieser Person gehört der Kontakt
+  # Zu dieser Anmeldung gehört der Rabatt bzw. Zuschlag
   belongs_to :registration
 
   # Validierungen

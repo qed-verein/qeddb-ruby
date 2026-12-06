@@ -3,7 +3,7 @@ module LinksHelper
     base.extend(ClassMethods)
   end
 
-  # Dieses Hilfsmodul definiert automatisch Links für standardmäßige CRUD-Operation
+  # Dieses Hilfsmodul definiert automatisch Links für standardmäßige CRUD-Operationen
   # bei Personen, Veranstaltungen. Diese werden nur angezeigt, wenn die Rechte vorliegen
   module ClassMethods
     def default_crud_links(name, options = {})

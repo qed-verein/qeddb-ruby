@@ -18,7 +18,7 @@
 # by_participant:
 #	 Das können andere Teilis der Veranstaltung tun
 # by_self:
-#	 Das kann eine Person mit seiner eigenen Anmeldung tun
+#	 Das kann eine Person mit ihrer eigenen Anmeldung tun
 # by_organizer:
 #	 Das können Orgas mit den Anmeldungen der Teilis tun
 # by_board_member:

@@ -1,5 +1,5 @@
 # Diese Klasse "Person" verwaltet alle Personen in der Mitgliederdatenbank.
-# Dazu zählen nicht nur Vereinsmitglieder, sondern auch auch Externe.
+# Dazu zählen nicht nur Vereinsmitglieder, sondern auch Externe.
 # Daneben ist die Klasse "Person" auch für das Loginmanagement zuständig.
 # Dies tun wir jedoch nicht selber, sondern benutzen hierfür das Paket "Sorcery".
 
@@ -12,7 +12,7 @@ class Person < ApplicationRecord
   # Diese Klasse ist für das Loginmanagement zuständig. Hierzu benutzen wir das Paket "Sorcery".
   authenticates_with_sorcery!
 
-  # Alle Adressen, Kontakte und Zahlungen, welcher zu einer Person gehören
+  # Alle Adressen, Kontakte und Zahlungen, welche zu einer Person gehören
   has_many :addresses, as: :addressable, inverse_of: :addressable, dependent: :destroy
   has_many :contacts, dependent: :destroy
   has_many :payments, dependent: :destroy
@@ -27,7 +27,7 @@ class Person < ApplicationRecord
   # Diese Veranstaltungen werden von der Person organisiert
   has_many :organized_events, -> { where(registrations: { organizer: true }) },
            source: :event, through: :registrations, inverse_of: :organizers
-  # An dieser Veranstaltungen hat die Person teilgenommen oder nimmt voraussichtlich teil
+  # An diesen Veranstaltungen hat die Person teilgenommen oder nimmt voraussichtlich teil
   has_many :participated_events, -> { where(registrations: { status: %i[pending confirmed] }) },
            source: :event, through: :registrations, inverse_of: :participants
 
@@ -39,7 +39,7 @@ class Person < ApplicationRecord
     Group.joins('INNER JOIN recursive_members AS r ON r.group_id = groups.id').where('r.person_id' => id)
   end
 
-  # Daten zu Adressen, Kontakte und Zahlungen werden ebenfalls mit Person gespeichert
+  # Daten zu Adressen, Kontakten und Zahlungen werden ebenfalls mit Person gespeichert
   accepts_nested_attributes_for :addresses, allow_destroy: true, reject_if: proc { |a| reject_blank_entries? a }
   accepts_nested_attributes_for :contacts, allow_destroy: true, reject_if: proc { |a| reject_blank_entries? a }
   accepts_nested_attributes_for :payments, allow_destroy: true, reject_if: proc { |a| reject_blank_entries? a }
@@ -63,7 +63,7 @@ class Person < ApplicationRecord
   validates :comment, length: { maximum: 1000 }
   validate :time_ordering
 
-  # Validiere Eintritt vor Austritt, falls eine der Werte angegeben
+  # Validiere Eintritt vor Austritt, falls einer der Werte angegeben ist
   def time_ordering
     return if joined.blank? || quitted.blank? || joined <= quitted
 
@@ -119,7 +119,7 @@ class Person < ApplicationRecord
     account_name
   end
 
-  # Hack weil Gallery usw. bislang nur den Benutzernamen zum Salzen benutzen
+  # Hack, weil Gallery usw. bislang nur den Benutzernamen zum Salzen benutzen
   def encrypt_password
     config = sorcery_config
     send(:"#{config.salt_attribute_name}=", account_name) unless config.salt_attribute_name.nil?
@@ -150,7 +150,7 @@ class Person < ApplicationRecord
       (archived_at.nil? || archived_at > time)
   end
 
-  # Leute mit Attrbiut active=true können sich einloggen (-> siehe Sorcery)
+  # Leute mit Attribut active=true können sich einloggen (-> siehe Sorcery)
   def active_for_authentication?
     active
   end
@@ -216,7 +216,7 @@ class Person < ApplicationRecord
     asciify full_name
   end
 
-  # Liefert die Hauptaddresse mit der höchsten Priorität
+  # Liefert die Hauptadresse mit der höchsten Priorität
   def main_address
     addresses.min_by(&:priority)
   end

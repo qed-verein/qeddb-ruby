@@ -1,10 +1,10 @@
-# Klasse um Sepa-Lastschriftmandate zu speichern und Personen zuzuordnen.
+# Klasse, um Sepa-Lastschriftmandate zu speichern und Personen zuzuordnen.
 
 class SepaMandate < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
 
-  # Zu dieser Person gehört der Kontakt
+  # Zu dieser Person gehört das SEPA-Mandat
   belongs_to :person
 
   enum :sequence_type, { first_use: 'first_use', recurring_use: 'recurring_use' }

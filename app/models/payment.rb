@@ -30,7 +30,7 @@ class Payment < ApplicationRecord
   validates :transfer_date, presence: true, on: :create
   validates :amount, presence: true
 
-  # Aktualisiere den Mitgliedsstatus einer Person, wenn eine Zahlung eintragen wird
+  # Aktualisiere den Mitgliedsstatus einer Person, wenn eine Zahlung eingetragen wird
   after_save :update_membership_status
 
   def membership_payment?

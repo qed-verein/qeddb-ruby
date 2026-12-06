@@ -2,7 +2,7 @@
 
 Die QEDDB-RUBY ist die neue Mitgliederverwaltung für den Quod Erat Demonstrandum e.V. (<https://www.qed-verein.de>)
 
-Die Implementierung erfolgte mit Ruby on Rails Version 6 (<https://rubyonrails.org/>)
+Die Implementierung erfolgte mit Ruby on Rails Version 8 (<https://rubyonrails.org/>)
 
 ## Voraussetzungen
 
@@ -12,9 +12,9 @@ Die Implementierung erfolgte mit Ruby on Rails Version 6 (<https://rubyonrails.o
 
 ## Ruby Environment einrichten (optional)
 
-Es wird empfohlen eine separates Ruby Environment für die QEDDB einzurichten (Pakete `rbenv` und `ruby-build`).
-So gibt es keine Versionskonflikte mit dem im System vorinstallieren Ruby-Versionen.
-Das Ruby Environment wird mit folgenden Befehl eingerichtet:
+Es wird empfohlen, ein separates Ruby Environment für die QEDDB einzurichten (Pakete `rbenv` und `ruby-build`).
+So gibt es keine Versionskonflikte mit den im System vorinstallierten Ruby-Versionen.
+Das Ruby Environment wird mit folgendem Befehl eingerichtet:
 
 ```
 rbenv install $(cat .ruby-version)
@@ -111,9 +111,9 @@ rails db:migrate
 
 ## Mit Docker
 
-Stattdessen lässt sich das auch mit docker machen. Es existiert ein `docker-compose.yaml`. Um schnelles neu starten zu erlauben, sind verschiedene Schritte getrennt:
+Stattdessen lässt sich das auch mit docker machen. Es existiert ein `docker-compose.yaml`. Um schnelles Neustarten zu erlauben, sind verschiedene Schritte getrennt:
 
-- Abhängigkeiten werden ins image gebacken -> Wenn sich das was ändert, einmal `docker compose build` aufrufen.
+- Abhängigkeiten werden ins image gebacken -> Wenn sich daran etwas ändert, einmal `docker compose build` aufrufen.
 - Der Container wird mit `docker compose up` gestartet. Beim Starten werden die Datenbank-Migrationen automatisch ausgeführt.
 - Die Testdaten können bei laufendem Container mit `docker compose exec qeddb /app/bin/rails db:fixtures:load` geladen werden.
 
@@ -125,13 +125,13 @@ Die Häfen können über die Umgebungsvariablen `RAILS_HTTP_PORT` und `MARIADB_P
 
 ## Linting/Formatting
 
-Wir linten und formatten den rubycode mit rubocop. Das lässt sich mit `docker compose exec qeddb bundler exec rubocop` überprüfen (sofern der docker container läufter). Mit der flag `-A` lassen sich auch Probleme automatisch korrigieren.
+Wir linten und formatten den rubycode mit rubocop. Das lässt sich mit `docker compose exec qeddb bundler exec rubocop` überprüfen (sofern der docker container läuft). Mit der flag `-A` lassen sich auch Probleme automatisch korrigieren.
 
-Wir formattieren javascript, html, yaml und json mit prettier. Das lässt sich mit `yarnpkg run prettier -c .` überprüfen. Mit `yarnpkg run prettier -w .` werden die Formattierungen automatisch korrigiert.
+Wir formatieren javascript, html, yaml und json mit prettier. Das lässt sich mit `yarnpkg run prettier -c .` überprüfen. Mit `yarnpkg run prettier -w .` werden die Formatierungen automatisch korrigiert.
 
 Diese checks werden auch in einer Github-pipeline ausgeführt (s. `.github/workflows/`). Diese lassen sich lokal bspw. mit [https://github.com/nektos/act](https://github.com/nektos/act) testen.
 
-In `hooks/` ist ein pre-push hook. Diesen kann man nach `.git/hooks/` kopieren um linting und formatting vor dem push zu checken. Der Check ist etwas zu langsam für einen pre-commit hook.
+In `hooks/` ist ein pre-push hook. Diesen kann man nach `.git/hooks/` kopieren, um linting und formatting vor dem push zu checken. Der Check ist etwas zu langsam für einen pre-commit hook.
 
 ## Verzeichnisstruktur
 

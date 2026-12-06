@@ -105,7 +105,7 @@
     <i>Falls du vegetarisch essen möchtest oder wenn du bestimmte Allergien hast.</i>
     <%= form.text_area :meal_preference, id: :registration_meal_preference, disabled: ro_additional %></label>
   <label><%= Registration.human_attribute_name :talks %>
-    <i>Wenn du planst einen Vortrag zu halten, so trage hier dein Vortragsthema ein.<br>
+    <i>Wenn du planst, einen Vortrag zu halten, trage hier dein Vortragsthema ein.<br>
     Schreibe bitte auch die Dauer und Zielgruppe des Vortrags dazu.</i>
     <%= form.text_area :talks, id: :registration_talks, disabled: ro_additional %></label>
   <label><%= Registration.human_attribute_name :comment %>
@@ -115,7 +115,7 @@
   <% if mode == :new %>
     <%= form.label :terms_of_service, style: "display: block; max-width: 50em" do %>
       <%= form.check_box :terms_of_service %><%= Registration.human_attribute_name :terms_of_service %>
-      <i>Ich bin mir bewusst, dass meine Anmeldung erst gültig ist, wenn ich meinen Teilibeitrag überwiesen habe und mein Platz von den Orgas bestätigt wurde. Ich stimme zu, dass meine personenbezogenen Daten an die Orgas und Teilis dieser Veranstaltung weitergegeben werden. Weiterhin erlaube ich, dass auf der Veranstaltung Bilder von mir aufgenommen werden dürfen.</i>
+      <i>Ich bin mir bewusst, dass meine Anmeldung erst gültig ist, wenn ich meinen Teilnahmebeitrag überwiesen habe und mein Platz von den Orgas bestätigt wurde. Ich stimme zu, dass meine personenbezogenen Daten an die Orgas und Teilis dieser Veranstaltung weitergegeben werden. Weiterhin erlaube ich, dass auf der Veranstaltung Bilder von mir aufgenommen werden dürfen.</i>
     <% end %>
   <% end %>
 </fieldset>

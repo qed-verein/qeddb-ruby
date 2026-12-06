@@ -7,10 +7,10 @@ class Event < ApplicationRecord
 
   include EventsHelper
 
-  # Standmäßig Veranstaltung absteigend nach Datum ordnen
+  # Standardmäßig Veranstaltungen absteigend nach Datum ordnen
   default_scope { order(start: :desc) }
 
-  # Alle Anmeldungen für dieser Veranstaltung
+  # Alle Anmeldungen für diese Veranstaltung
   has_many :registrations, -> { includes(:person).order('people.last_name') },
            dependent: :destroy, inverse_of: :event
   # Die zugehörigen Personen dieser Anmeldungen
@@ -84,7 +84,7 @@ class Event < ApplicationRecord
   end
 
   # Zu jeder Veranstaltung existiert für die Orgas sowie die Teilis je eine Gruppe
-  # Diese können anschließend in Rechtemanagement oder in den Mailverteilern weiterverwendet werden.
+  # Diese können anschließend im Rechtemanagement oder in den Mailverteilern weiterverwendet werden.
   # (siehe hierzu model/group.rb)
   def organizer_group_data(title)
     {
@@ -175,9 +175,8 @@ class Event < ApplicationRecord
     !self.end.nil? && Date.current > self.end
   end
 
-  # Prüft ob die Veranstaltung schon ausgebucht ist
+  # Prüft, ob die Veranstaltung schon ausgebucht ist
   def full?
-    # TODO: evenutell nur Teilehnmer mit Status = confirmed?
     max_participants.nil? || participants.count >= max_participants
   end
 
@@ -249,7 +248,7 @@ class Event < ApplicationRecord
 
   def check_reference_line; end
 
-  # Überprüft ob die angegeben Zeiten für Anfang und Ende in der korrekten Reihenfolge sind.
+  # Überprüft, ob die angegebenen Zeiten für Anfang und Ende in der korrekten Reihenfolge sind.
   def time_ordering
     return if start.present? && self.end.present? && start <= self.end
 
@@ -258,7 +257,6 @@ class Event < ApplicationRecord
 
   # Stellt sicher, dass das Teililimit nicht kleiner als die Teilianzahl wird
   def max_participants_not_exceeded
-    # TODO: evenutell mit confirmed_participants?
     return unless max_participants && participants.count > max_participants
 
     errors.add(:max_participants, ' darf nicht kleiner als die Anzahl der angemeldeten Teilis sein')

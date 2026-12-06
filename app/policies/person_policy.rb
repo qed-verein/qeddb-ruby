@@ -14,7 +14,7 @@
 # edit_personal:
 #     Persönliche Daten wie Name, Geburtstag etc. bearbeiten
 # edit_basic:
-#     Mindestens ein Attribute der Person lässt sich ändern (intern für Auth benötigt)
+#     Mindestens ein Attribut der Person lässt sich ändern (intern für Auth benötigt)
 # edit_other:
 #     Bearbeiten anderer Nutzer durch Vorstandsmitglieder (inklusive persönlicher Daten, aber nicht Zahlungen)
 # archive_person:
@@ -47,8 +47,8 @@ class PersonPolicy < ApplicationPolicy
   include PunditImplications
   include PolicyHelper
 
-  # Baut einen Abhängigkeitsgraph für die verschieden Rechtestufen
-  # Die Rechte auf linken Seite implizieren die Rechte auf rechten Seite
+  # Baut einen Abhängigkeitsgraph für die verschiedenen Rechtestufen
+  # Die Rechte auf der linken Seite implizieren die Rechte auf der rechten Seite
   #   :edit => [:view]  heißt z.B., was bearbeitet werden kann, kann auch angezeigt werden
   # Transitive Beziehungen werden erkannt.
 
@@ -78,7 +78,7 @@ class PersonPolicy < ApplicationPolicy
                         by_admin: [:by_board_member]
                       })
 
-  # Vergibt die Rechtestufen, je nachdem ob der Benutzer ein Mitglieder, Admin etc. ist
+  # Vergibt die Rechtestufen, je nachdem, ob der Benutzer ein Mitglied, Admin etc. ist
   # Dabei werden obige Implikationen automatisch berücksichtigt.
   def initialize(user, person)
     super

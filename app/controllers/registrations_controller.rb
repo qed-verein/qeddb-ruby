@@ -21,7 +21,7 @@ class RegistrationsController < ApplicationController
   # dass Orgas einen anderen Benutzer anmelden können.
   # *****************************************************************
 
-  # Noch keine Personen ausgewählt --> Zeige erst ein Auswahlfeld für Personen an
+  # Noch keine Person ausgewählt --> Zeige erst ein Auswahlfeld für Personen an
   def select_person
     @registration = Registration.new(event: @event)
   end
@@ -38,7 +38,7 @@ class RegistrationsController < ApplicationController
     @registration_policy = policy(@registration)
   end
 
-  # Formularanzeige, wenn Organistoren eine Anmeldung ändern wollen.
+  # Formularanzeige, wenn Orgas eine Anmeldung ändern wollen.
   def edit; end
 
   # Die Orgas haben eine Anmeldung erstellt. Speichere diese in der Datenbank.
@@ -89,7 +89,7 @@ class RegistrationsController < ApplicationController
 
   # ****************************************************************************
   # Die Funktionen new_self, create_self, edit_self und update_self dienen dazu,
-  # dass sich ein Benutzer sich selber selbständig anmelden kann.
+  # dass sich ein Benutzer selbständig anmelden kann.
   # ****************************************************************************
 
   # Formularanzeige, wenn sich der Benutzer selber anmeldet.
@@ -191,7 +191,7 @@ class RegistrationsController < ApplicationController
     end
   end
 
-  # Prüfe ob der Anmeldeschluss schon vorbei ist
+  # Prüfe, ob der Anmeldeschluss schon vorbei ist
   def deadline_check
     @event ||= @registration.event
     return unless @event.deadline_missed?
@@ -199,7 +199,7 @@ class RegistrationsController < ApplicationController
     redirect_to event_path(@event), alert: t('registrations.deadline_missed')
   end
 
-  # Prüfe ob die Deadline für die Bearbeitung der Anmeldedaten schon vorbei ist
+  # Prüfe, ob die Deadline für die Bearbeitung der Anmeldedaten schon vorbei ist
   # (aktuell = Ende der Veranstaltung)
   def edit_deadline_check
     @event ||= @registration.event
@@ -208,7 +208,7 @@ class RegistrationsController < ApplicationController
     redirect_to event_path(@event), alert: t('registrations.event_has_ended')
   end
 
-  # Prüfe ob noch freie Plätze da sind
+  # Prüfe, ob noch freie Plätze da sind
   def capacity_check
     return unless @event.full? && !current_user.registered?(@event)
 

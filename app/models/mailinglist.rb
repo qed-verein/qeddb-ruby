@@ -1,7 +1,7 @@
 # Die Klasse "Mailinglist" verwaltet einen Emailverteiler.
 # Für jeden Emailverteiler kann jeweils eine Gruppe für die Sender, Empfänger und Moderatoren angegeben werden.
 # Darüber hinaus können auch manuelle Emailadressen hinzugefügt werden.
-# (z.B. für Leute die nicht in der Datenbank stehen)
+# (z.B. für Leute, die nicht in der Datenbank stehen)
 
 class Mailinglist < ApplicationRecord
   # Versionskontrolle
@@ -40,7 +40,7 @@ class Mailinglist < ApplicationRecord
   validates :title, length: { maximum: 50 }, presence: true
   validates :description, length: { maximum: 1000 }
 
-  # Nötig, da das Formular für Unterkünfte auch eine Liste von Eintragungen mitschickt
+  # Nötig, da das Formular für Emailverteiler auch eine Liste von Eintragungen mitschickt
   accepts_nested_attributes_for(
     :subscriptions,
     allow_destroy: true,

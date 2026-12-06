@@ -97,7 +97,7 @@ module ImportHelper
         end
       end
 
-      # Importierte alle Emailverteiler
+      # Importiere alle Emailverteiler
       # Importiere alle Abonnements eines Emailverteilers
       input[:mailinglists]&.each do |mailinglist|
         errors.push import_object(mailinglist, Mailinglist)
