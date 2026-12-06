@@ -13,9 +13,18 @@
   list-style-type: none;
 }
 
-/* Optionen im Formular in zwei Spalten, auf schmalen Bildschirmen untereinander */
-.form-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
-  gap: 0 2em;
+/* Optionen im Formular: auf breiten Bildschirmen in zwei Spalten, sonst untereinander.
+   Abhängig von der Fensterbreite statt von der Breite des Formulars, denn die Tabelle
+   weiter unten macht das Formular immer mindestens so breit wie die beiden Spalten. */
+.form-columns > div > label {
+  padding: 0.2em 0;
+  display: block;
+}
+
+@media (min-width: 50em) {
+  .form-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2em;
+  }
 }

@@ -24,8 +24,7 @@
       <p>Zur einfacheren Verwaltung lassen sich große Personenkreise automatisch zum Emailverteiler hinzufügen.</p>
 
       <div class="form-columns">
-        <fieldset>
-
+        <div>
           <label>
             <%= Mailinglist.human_attribute_name(:sender_group) %>
             <i>Folgende Leute können Emails an diesen Verteiler senden:</i>
@@ -46,10 +45,9 @@
             <%= form.collection_select(:moderator_group_id, Group.all, :id, :title,
                 include_blank: "Keine Gruppe gewählt") %>
           </label>
+        </div>
 
-        </fieldset>
-
-        <fieldset>
+        <div>
           <label>
             <%= Mailinglist.human_attribute_name(:kind) %>
             <i>Art der Mailingliste:</i>
@@ -61,8 +59,7 @@
             <i>Wann die E-Mail moderiert werden soll:</i>
             <%= form.select(:moderation_state, Mailinglist.human_enum_options(:moderation_states)) %>
           </label>
-
-        </fieldset>
+        </div>
       </div>
     </fieldset>
     <hr>
