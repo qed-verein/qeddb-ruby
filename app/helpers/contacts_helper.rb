@@ -21,10 +21,9 @@ module ContactsHelper
   end
 
   def contact_html(contact)
-    protocol = contact.protocol.split.first.strip.downcase
-    case protocol.strip.downcase
-    when 'telefon', 'mobil', 'handy'
-      mobile_phone_html(contact.identifier)
+    return mobile_phone_html(contact.identifier) if contact.phone?
+
+    case contact.protocol_key
     when 'email'
       email_address_html(contact.identifier)
     when 'jabber', 'xmpp'

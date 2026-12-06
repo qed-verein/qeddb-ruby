@@ -66,6 +66,12 @@ module PeopleHelper
     end
   end
 
+  def vcard_person_link(person)
+    return nil unless policy(person).view_public?
+
+    icon_button 'vCard exportieren', 'download', vcard_person_path(person)
+  end
+
   def archive_person_link(person)
     return nil unless policy(person).archive_person? && person.archived_at.nil?
 

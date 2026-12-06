@@ -17,12 +17,12 @@
             <dt><%= Person.human_attribute_name :last_name %>:</dt>
             <dd><%= @person.last_name %></dd>
 
-            <% if @person_policy.view_private? || @person.publish_email %>
+            <% if @person_policy.show_email? %>
               <dt><%= Person.human_attribute_name :email_address %>:</dt>
               <dd><%= check_unknown(@person.email_address) {|a|mail_to a} %></dd>
             <% end %>
 
-            <% if @person_policy.view_private? || @person.publish_birthday %>
+            <% if @person_policy.show_birthday? %>
               <dt><%= Person.human_attribute_name :birthday %>:</dt>
               <dd><%= render_date @person.birthday %></dd>
             <% end %>
@@ -78,6 +78,7 @@
 
     <div class="actions">
       <%= edit_general_person_link(@person) %>
+      <%= vcard_person_link(@person) %>
     </div>
 
     <hr>
