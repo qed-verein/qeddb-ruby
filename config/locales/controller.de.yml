@@ -41,7 +41,7 @@ de:
       overpaid: überbezahlt
     edit_payments:
       submit: Zahlungen speichern
-    already_registered: Du bist bereits zu dieser Veranstaltung angemeldet. Leite zur bestehender Anmeldung weiter.
+    already_registered: Du bist bereits zu dieser Veranstaltung angemeldet. Leite zur bestehenden Anmeldung weiter.
     not_registered: Anmeldung nicht gefunden.
 
   generic_payments:
