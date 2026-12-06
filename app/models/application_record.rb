@@ -2,7 +2,7 @@ class ApplicationRecord < ActiveRecord::Base
   self.abstract_class = true
 
   # Diese Helferfunktion ignoriert bei der Formulareingabe eines assoziierten Models
-  # alle leeren Felder und löscht diese auch gegebenfalls aus der Datenbank
+  # alle leeren Felder und löscht diese auch gegebenenfalls aus der Datenbank
   def self.reject_blank_entries?(attributes, keys = nil)
     keys ||= attributes.keys - %w[id _destroy]
     keys = [keys] unless keys.is_a?(Array)

@@ -1,4 +1,4 @@
-# Die Klasse "Addresse" verwaltet eine Adresse.
+# Die Klasse "Address" verwaltet eine Adresse.
 
 class Address < ApplicationRecord
   # Versionskontrolle

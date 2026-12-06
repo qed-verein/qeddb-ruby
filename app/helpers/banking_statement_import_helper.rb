@@ -52,7 +52,7 @@ module BankingStatementImportHelper
     when 'Multiple'
       raise "Mehrere Personen mit Namen #{name} gefunden."
     else
-      raise "Unbekannter Fehler, bei Personensuche: #{e.message}"
+      raise "Unbekannter Fehler bei der Personensuche: #{e.message}"
     end
   end
 
@@ -68,7 +68,7 @@ module BankingStatementImportHelper
       when 'Multiple'
         raise "Mehrere Veranstaltungen mit Namen #{event_str} gefunden."
       else
-        raise "Unbekannter Fehler, bei Veranstaltungssuche: #{e.message}"
+        raise "Unbekannter Fehler bei der Veranstaltungssuche: #{e.message}"
       end
     end
   end
@@ -120,14 +120,14 @@ module BankingStatementImportHelper
     person = payment[:person]
     if payment[:type] == :membership
       unless Rails.configuration.membership_fee == amount
-        raise "Mitgliedsbeitrag ist #{Rails.configuration.membership_fee} nicht #{amount}."
+        raise "Mitgliedsbeitrag ist #{Rails.configuration.membership_fee}, nicht #{amount}."
       end
       if person.paid_until.to_time.end_of_day >= Time.zone.local(payment[:year]).end_of_year
         raise "Person #{person.full_name} hat schon für das Jahr #{payment[:year]} gezahlt."
       end
     elsif payment[:type] == :sponsor_membership
       unless person.sepa_mandate.sponsor_membership == amount
-        raise "Fördermitgliedsbeitrag ist #{person.sepa_mandate.sponsor_membership} nicht #{amount}."
+        raise "Fördermitgliedsbeitrag ist #{person.sepa_mandate.sponsor_membership}, nicht #{amount}."
       end
       if person.paid_until >= DateTime.new(payment[:year]).end_of_year.yesterday
         raise "Person #{person.full_name} hat schon für das Jahr #{payment[:year]} gezahlt."
@@ -135,9 +135,9 @@ module BankingStatementImportHelper
     else
       event = payment[:event]
       registration = payment[:registration]
-      raise "Person #{person.full_name} nicht für die Veranstaltung #{event.title} angemeldet." if registration.nil?
+      raise "Person #{person.full_name} ist nicht für die Veranstaltung #{event.title} angemeldet." if registration.nil?
       if registration.payment_complete
-        raise "Person #{person.full_name} schon für die Veranstaltung #{event.title} bezahlt."
+        raise "Person #{person.full_name} hat schon für die Veranstaltung #{event.title} bezahlt."
       end
 
       unless registration.to_be_paid == amount

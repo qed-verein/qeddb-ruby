@@ -4,7 +4,7 @@ class PasswordResetsController < ApplicationController
   # Der Benutzer möchte ein neues Passwort anfordern und muss hierzu seinen Benutzernamen angeben
   def new; end
 
-  # Der Benutzer bekommt die Möglichkeit ein neues Passwort anzugeben
+  # Der Benutzer bekommt die Möglichkeit, ein neues Passwort anzugeben
   def edit
     @token = params[:id]
     @person = Person.load_from_reset_password_token(params[:id])

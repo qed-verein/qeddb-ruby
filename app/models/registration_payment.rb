@@ -1,9 +1,9 @@
-# Klasse um Zahlungen in Bezug auf Veranstaltungen zu speichern
+# Klasse, um Zahlungen in Bezug auf Veranstaltungen zu speichern
 class RegistrationPayment < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
 
-  # Zu dieser Person gehört der Kontakt
+  # Zu dieser Anmeldung gehört die Zahlung
   belongs_to :registration
 
   enum :payment_type, { transfer: 'transfer', expense: 'expense' }

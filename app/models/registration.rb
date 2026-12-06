@@ -65,7 +65,7 @@ class Registration < ApplicationRecord
 
     self.payment_complete = false if payment_complete.nil?
 
-    # Übernehme Standardeinstellungen zu Anreise ect. aus dem Veranstaltungsprofil
+    # Übernehme Standardeinstellungen zu Anreise etc. aus dem Veranstaltungsprofil
     unless event.nil?
       self.arrival = event.start if arrival.blank?
       self.departure = event.end if departure.blank?
@@ -131,16 +131,16 @@ class Registration < ApplicationRecord
 
   private
 
-  # Prüft ob die zeitliche Reihenfolge von Anreise und Abreise korrekt ist.
+  # Prüft, ob die zeitliche Reihenfolge von Anreise und Abreise korrekt ist.
   def time_ordering
     return unless arrival.present? && departure.present? && arrival >= departure
 
     errors.add :arrival, " muss früher als #{Registration.human_attribute_name :departure} sein"
   end
 
-  # Prüft ob noch Plätze für Anmeldung verfügbar sind.
+  # Prüft, ob noch Plätze für Anmeldung verfügbar sind.
   def max_participants_not_exceeded
-    # Zähle wie viele Plätze vorher benötigt wurden
+    # Zähle, wie viele Plätze vorher benötigt wurden
     count = event.participants.count
     # Bei einer Zusage brauchen wir einen Platz mehr
     count += 1 if active? && !Registration.status_active?(status_was)

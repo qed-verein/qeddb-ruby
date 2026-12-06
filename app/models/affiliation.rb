@@ -1,6 +1,6 @@
 # Die Klasse "Affiliation" dient zur Verwaltung einer einzelnen Gruppenzugehörigkeit.
 #
-# Eine Gruppenzugehörigkeit besteht einer Eintrag, welcher über einen Zeitraum
+# Eine Gruppenzugehörigkeit besteht aus einem Eintrag, welcher über einen Zeitraum
 # einer Gruppe hinzugefügt wird. Dieser Eintrag kann entweder eine Person sein oder
 # eine weitere Gruppe.
 
@@ -8,7 +8,7 @@ class Affiliation < ApplicationRecord
   # Versionskontrolle
   has_paper_trail
 
-  # Gibt die Gruppen an, zu welcher dieser Eintrag hinzugefügt werden.
+  # Gibt die Gruppe an, zu welcher dieser Eintrag hinzugefügt wird.
   belongs_to :group
   # Die eingetragene Person oder Gruppe (-> polymorphes Attribut "groupable")
   belongs_to :groupable, polymorphic: true

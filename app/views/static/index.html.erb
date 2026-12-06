@@ -16,10 +16,10 @@
   </div>
 <% end %>
 
-Hier kanst du deine eigenen Daten ändern und dich zu Veranstaltungen anmelden.
+Hier kannst du deine eigenen Daten ändern und dich zu Veranstaltungen anmelden.
 
 <% if current_user.member? %>
-<li>Als Mitglied hast du die Möglichkeit eine Mitgliederliste des Vereins einzusehen.</li>
+<li>Als Mitglied hast du die Möglichkeit, eine Mitgliederliste des Vereins einzusehen.</li>
 <% else %>
 <li>Du bist als externe Person angemeldet.</li>
 <% end %>
@@ -27,7 +27,7 @@ Hier kanst du deine eigenen Daten ändern und dich zu Veranstaltungen anmelden.
 <li>Als Orga kannst du deine Veranstaltung bearbeiten und die Daten der Teilis einsehen.</li>
 <% end %>
 <% if current_user.board_member? %>
-<li>Als Vorstand hast du die Möglichkeit<% if not active_board_member?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %>  sämtliche Daten zu Personen und Veranstaltungen
+<li>Als Vorstand hast du die Möglichkeit,<% if not active_board_member?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %>  sämtliche Daten zu Personen und Veranstaltungen
 (außer Zahlungen) zu bearbeiten.</li>
 <% end %>
 <% if current_user.treasurer? %>
@@ -37,13 +37,13 @@ Hier kanst du deine eigenen Daten ändern und dich zu Veranstaltungen anmelden.
 <li>Als Mitglied der Kassenprüfung kannst du die Zahlungsinformationen der einzelnen Teilis einsehen.</li>
 <% end %>
 <% if current_user.admin? %>
-<li>Als Admin kannst du<% if not active_admin?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %> sämtliche Daten ändern sowie alle technische Informationen einsehen.</li>
+<li>Als Admin kannst du<% if not active_admin?(current_user, session[:mode] == 'privileged' ? 'privileged' : 'standard') %> im privilegierten Modus<% end %> sämtliche Daten ändern sowie alle technischen Informationen einsehen.</li>
 <% end %>
 
 <p><b>Hinweis:</b>
 Alle Daten dürfen nur für den privaten Gebrauch verwendet werden! <br>
-Desweiteren ist jegliche Weitergabe von Informationen oder Logindaten untersagt.</p>
+Des Weiteren ist jegliche Weitergabe von Informationen oder Logindaten untersagt.</p>
 
-<p>Im Falle von Fragen und Problemen, könnt ihr das Webmasterteam unter <%= admin_email_link %> erreichen.</p>
+<p>Im Falle von Fragen und Problemen könnt ihr das Webmasterteam unter <%= admin_email_link %> erreichen.</p>
 </article>
 </div>
