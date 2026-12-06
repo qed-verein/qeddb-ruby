@@ -8,8 +8,7 @@ on:
 
 jobs:
   rubocop:
-    # Unsere ruby version ist potentiell zu alt für ubuntu-latest...
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +22,7 @@ jobs:
         run: bundle exec rubocop --fail-level convention
 
   erb_lint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +55,7 @@ jobs:
         run: yarn prettier --check .
 
   cypress:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     services:
       mariadb:
         image: mariadb:10
