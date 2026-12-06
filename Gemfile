@@ -59,7 +59,7 @@ group :development do
   gem 'rdoc', require: false
   gem 'rubocop', '~> 1.93', require: false
   gem 'rubocop-capybara', '~> 3.1', require: false
-  gem 'rubocop-discourse', '~> 3.12', require: false
+  gem 'rubocop-discourse', '~> 4.1', require: false
   gem 'rubocop-rails', '~> 2.38', require: false
   gem 'web-console', '>= 4.3.0'
 
