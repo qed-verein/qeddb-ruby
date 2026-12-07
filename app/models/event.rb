@@ -111,6 +111,7 @@ class Event < ApplicationRecord
     {
       title: format('%s-orgas', email),
       description: format('Mailingliste für Orgas der Veranstaltung „%s“', title),
+      sender_display_name: format('Orgas %s', title),
       kind: 'organizers',
       event: self,
       moderation_state: 'never',
@@ -123,10 +124,11 @@ class Event < ApplicationRecord
     {
       title: format('%s-teilis', email),
       description: format('Mailingliste für Ankündigungen an Teilis der Veranstaltung „%s“', title),
+      sender_display_name: format('Teilis %s', title),
       kind: 'participants',
       event: self,
       moderation_state: 'unknown_senders',
-      sender_group: participant_group,
+      sender_group: organizer_group,
       receiver_group: participant_group,
       moderator_group: organizer_group,
       can_unsubscribe: false
@@ -137,6 +139,7 @@ class Event < ApplicationRecord
     {
       title: format('%s-austausch', email),
       description: format('Mailingliste zum Austausch unter den Teilis der Veranstaltung „%s“', title),
+      sender_display_name: format('Austausch %s', title),
       kind: 'exchange',
       event: self,
       moderation_state: 'unknown_senders',
