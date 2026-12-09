@@ -326,6 +326,13 @@ de:
         destroy: Löschen
         update: Ändern
 
+    errors:
+      models:
+        registration:
+          attributes:
+            terms_of_service:
+              format: "%{message}"
+
   validations:
     event:
       title:

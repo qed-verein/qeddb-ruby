@@ -24,6 +24,11 @@ module QeddbRuby
     config.active_record.default_timezone = :utc
     config.time_zone = 'Europe/Berlin'
 
+    # Allow us to override the validation message via the translations. By
+    # default ruby will always include the attribute name. This doesn't make
+    # sense in a few corner cases (e.g. terms of service)
+    config.active_model.i18n_customize_full_message = true
+
     default_url_options = {
       host: ENV['RAILS_HTTP_HOST'] || 'localhost',
       port: ENV['RAILS_HTTP_PORT'] || 3000,
