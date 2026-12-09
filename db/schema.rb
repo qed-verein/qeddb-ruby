@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_165250) do
   create_table "addresses", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "addressable_type"
     t.integer "addressable_id"
@@ -216,6 +216,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_150000) do
     t.text "comment"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
+    t.decimal "accepted_cost", precision: 10, scale: 2
     t.index ["event_id"], name: "index_registrations_on_event_id"
     t.index ["person_id", "event_id"], name: "index_registrations_on_person_id_and_event_id", unique: true
     t.index ["person_id"], name: "index_registrations_on_person_id"

@@ -58,6 +58,8 @@ class Registration < ApplicationRecord
 
   validate :max_participants_not_exceeded
 
+  validate :accepted_cost_is_current_cost, if: -> { new_record? }
+
   # Standardwerte für die Anmeldung (z.B. für Essenswünsche)
   def set_defaults
     self.status ||= :pending
@@ -150,5 +152,11 @@ class Registration < ApplicationRecord
     return if count <= event.max_participants
 
     errors.add :base, 'Die Anzahl der angemeldeten Teilis darf das Teililimit nicht übersteigen'
+  end
+
+  def accepted_cost_is_current_cost
+    return unless accepted_cost != event.cost
+
+    errors.add :base, I18n.t('validations.registration.accepted_cost_must_match_event_cost')
   end
 end

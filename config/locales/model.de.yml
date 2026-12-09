@@ -146,6 +146,7 @@ de:
         talks: Vorträge
         comment: Anmerkungen
         terms_of_service: Teilnahmebedingungen akzeptieren
+        accepted_cost: Bestätigter Teilnahmebeitrag
       registration/status:
         pending: angemeldet
         confirmed: bestätigt
@@ -346,6 +347,7 @@ de:
         format: sollte zum Titel passen und das Jahr zweistellig enthalten
     registration:
       must_accept_terms_of_service: Die Teilnahmebedingungen müssen akzeptiert werden
+      accepted_cost_must_match_event_cost: Der Teilnahmebeitrag hat sich gerade noch geändert. Bitte überprüfe ihn nochmal, bevor du dich anmeldest.
 
   time:
     formats:

@@ -5,6 +5,8 @@
 #	 Zusätzliche Daten wie Essenswünsche und Vorträge
 # view_payments, edit_payments:
 #	 Seminarbeiträge des Teilis
+# edit_self:
+#        Daten, die man nur selbst bearbeiten kann (akzeptierte Kosten)
 # view_private:
 #	 Anzeige von privaten Daten des Teilis (wie Geburtstag)
 # view_dummy:
@@ -44,7 +46,7 @@ class RegistrationPolicy < ApplicationPolicy
       by_other: [],
       by_member: [:view_general],
       by_participant: %i[by_other view_general view_additional],
-      by_self: %i[by_participant view_private edit_additional view_payments],
+      by_self: %i[by_participant view_private edit_additional view_payments edit_self],
       by_organizer: %i[by_participant view_private edit_additional edit_general export],
       by_board_member: %i[by_organizer delete_registration],
       by_treasurer: %i[by_board_member view_payments edit_payments],
@@ -80,6 +82,7 @@ class RegistrationPolicy < ApplicationPolicy
                     :station_arrival, :station_departure, :railway_discount,
                     :meal_preference, :talks, :comment, :terms_of_service
     end
+    editable.push :accepted_cost if edit_self?
     if edit_payments?
       editable.push :payment_complete, :money_transfer_date, :other_discounts
       editable.push({ registration_payments_attributes:

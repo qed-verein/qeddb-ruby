@@ -15,7 +15,6 @@
     <% elsif mode ==  :edit %>
       Auf dieser Seite kannst du deine Anmeldedaten für die Veranstaltung <%= event_link @registration.event %> bearbeiten.
     <% end %>
-    <p>Bitte beachte, dass deine Anmeldung erst mit der Überweisung des Teilnahmebeitrags gültig ist.</p>
     <p>Minderjährige müssen sich das <%= link_to "Minderjährigenformular", Rails.configuration.underage_formular %>
       von den Eltern unterschreiben lassen und zum Seminar mitbringen.</p>
 
@@ -113,9 +112,10 @@
       <%= form.text_area :comment, id: :registration_comment,	disabled: ro_additional %></label>
 
     <% if mode == :new %>
+      <%= form.hidden_field :accepted_cost, value: @registration.event.cost %>
       <%= form.label :terms_of_service, style: "display: block; max-width: 50em" do %>
         <%= form.check_box :terms_of_service %><%= Registration.human_attribute_name :terms_of_service %>
-        <i>Ich bin mir bewusst, dass meine Anmeldung erst gültig ist, wenn ich meinen Teilnahmebeitrag überwiesen habe und mein Platz von den Orgas bestätigt wurde. Ich stimme zu, dass meine personenbezogenen Daten an die Orgas und Teilis dieser Veranstaltung weitergegeben werden. Weiterhin erlaube ich, dass auf der Veranstaltung Bilder von mir aufgenommen werden dürfen.</i>
+        <i><% if @registration.event.cost %>Ich bin mir bewusst, dass bei einer Absage nach Anmeldeschluss möglicherweise trotzdem der gesamte Teilnahmebeitrag fällig werden kann.<% end %> Ich stimme zu, dass meine personenbezogenen Daten an die Orgas und Teilis dieser Veranstaltung weitergegeben werden. Weiterhin erlaube ich, dass auf der Veranstaltung Bilder von mir aufgenommen werden dürfen.</i>
       <% end %>
     <% end %>
   </fieldset>
