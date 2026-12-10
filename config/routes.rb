@@ -33,6 +33,9 @@ Rails.application.routes.draw do
 
   resources :password_resets # TODO: only
 
+  get '/unsubscribe/:token', to: 'unsubscribe#show', as: :unsubscribe
+  post '/unsubscribe/:token', to: 'unsubscribe#create'
+
   get '/people_as_table', to: 'people#index_as_table'
   get '/events_as_table', to: 'events#index_as_table'
 
