@@ -1,17 +1,27 @@
-<p>Hallo <%= @person.full_name %>!</p>
+<p>Hallo
+  <%= @person.full_name %>!</p>
 
 <p>Du wurdest für die Veranstaltung
-  <b><%= link_to(@event.title, @event) %></b> angemeldet. Falls du das nicht wolltest, melde dich bei uns.</p>
+  <b><%= link_to(@event.title, @event) %></b>
+  angemeldet. Falls du das nicht wolltest, melde dich bei uns.</p>
 
-<p>Unter folgendem Link kannst du deine Anmeldedaten einsehen und bis zum Anmeldeschluss noch abändern:
+<p>Unter folgendem Link kannst du deine Anmeldedaten einsehen und bis zum
+  Anmeldeschluss noch abändern:
   <b><%= link_to("Anmeldedaten anzeigen", @registration) %></b></p>
 
-<p>Beachte bitte, dass deine Anmeldung erst gültig ist, wenn du ein SEPA-Lastschriftmandat hinterlegt hast oder dein Teilnahmebeitrag mit dem Verwendungszweck "<%= @registration.reference_line %>" auf unserem Konto angekommen ist.
-  Die Kontoinformationen findest du unter folgendem Link:
-  <b><%= link_to "Kontodaten anzeigen", Rails.configuration.banking_link %></b></p>
+<p><% if @person.sepa_mandate %>
+    Der Teilnahmebeitrag wird im Anschluss an das Seminar von deinem
+    SEPA-Mandat mit der Referenz "<%= @person.sepa_mandate.mandate_reference %>" abgebucht.
+  <% else %>
+    Bitte überweise deinen Teilnahmebeitrag mit dem Verwendungszweck "<%= @registration.reference_line %>" auf unser Konto. Die Kontoinformationen findest du unter folgendem Link:
+    <b><%= link_to "Kontodaten anzeigen", Rails.configuration.banking_link %></b><% end %></p>
+
+<p>Beachte bitte, dass bei einer Abmeldung nach Anmeldeschluss möglicherweise
+  trotzdem der gesamte Teilnahmebeitrag fällig werden kann.</p>
 
 <% unless @event.organizer_email_address.nil? %>
-  <p>Bei Fragen zu deiner Anmeldung kannst du dich unter folgender E-Mail an die Orgas wenden:
+  <p>Bei Fragen zu deiner Anmeldung kannst du dich unter folgender E-Mail an die
+    Orgas wenden:
     <b><%= mail_to @event.organizer_email_address %></b></p>
 <% end %>
 

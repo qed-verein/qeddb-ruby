@@ -47,6 +47,10 @@ class RegistrationsController < ApplicationController
     @registration_policy = policy(@registration)
     @registration.assign_attributes(permitted_attributes(@registration))
     @registration.set_defaults
+    # Wir gehen davon aus, dass Orgas Teilis nur anmelden, wenn diese dem Teilnahmebeitrag
+    # zugestimmt haben. Absichtlich nicht unter set_defaults, damit es nicht versehentlich
+    # automatisch im self-Fall gesetzt wird, dort soll es explizit sein.
+    @registration.accepted_cost = @event.cost
     if @registration.save
       # Verschicke Emails an die angemeldete Person
       mailer = RegistrationMailer.with(registration: @registration)

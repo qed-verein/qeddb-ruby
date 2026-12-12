@@ -113,4 +113,10 @@ class EventTest < ActiveSupport::TestCase
     end
     assert_equal('test23', event.mailinglist_slug)
   end
+
+  test 'all event fixtures are valid' do
+    Event.find_each do |event|
+      assert_predicate event, :valid?, "#{event.title}: #{event.errors.full_messages.join('; ')}"
+    end
+  end
 end
