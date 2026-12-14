@@ -1,7 +1,7 @@
 services:
   mariadb:
-    image: "mariadb:10"
-    restart: unless-stopped
+    # Wie in Produktion (Debian bookworm)
+    image: "mariadb:10.11.19"
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       # Am Anfang mehr Pollen für schnelleren Start von qeddb
@@ -15,13 +15,15 @@ services:
     ports:
       # Nur lokal erreichbar, nicht aus dem Netzwerk
       - "127.0.0.1:${MARIADB_PORT:-3306}:3306"
+    volumes:
+      # Dadurch überleben Daten ein down/up
+      - "mariadb-data:/var/lib/mysql"
 
   qeddb:
     build:
       context: .
       dockerfile: Dockerfile
     working_dir: /app
-    restart: unless-stopped
     entrypoint: /app/bin/docker-entrypoint
     volumes:
       - ".:/app"
@@ -93,4 +95,5 @@ services:
       - "./package.json:/e2e/package.json:ro"
 
 volumes:
+  mariadb-data:
   qeddb-tmp:
