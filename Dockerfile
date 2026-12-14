@@ -28,5 +28,7 @@ ENV BUNDLE_GLOBAL_GEM_CACHE=true BUNDLE_USER_CACHE=/bundle-cache
 COPY Gemfile Gemfile.lock ./
 RUN --mount=type=cache,target=/bundle-cache \
     bundle install --jobs "$(nproc)"
-# sprockets nimmt relevanten Teil der node_modules und serviert den
-COPY --from=yarn /app/node_modules ./node_modules
+# sprockets nimmt relevanten Teil der node_modules und serviert den.
+# Außerhalb von /app, da dort das Projekt gemountet wird (s. config/initializers/assets.rb)
+COPY --from=yarn /app/node_modules /node_modules
+ENV NODE_MODULES_PATH=/node_modules

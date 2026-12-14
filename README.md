@@ -120,13 +120,17 @@ Stattdessen lässt sich das auch mit docker machen. Es existiert ein `docker-com
 - Der Container wird mit `docker compose up` gestartet. Beim Starten werden die Datenbank-Migrationen automatisch ausgeführt.
 - Die Testdaten können bei laufendem Container mit `docker compose exec qeddb /app/bin/rails db:fixtures:load` geladen werden.
 - Yarn-Befehle laufen in einem eigenen Container: `docker compose run --rm yarn <befehl>`, z.B. `docker compose run --rm yarn prettier -c .`.
+- Die Unit Tests laufen mit `docker compose exec qeddb bin/rails test` (eigene Datenbank `qeddb-test`, die Entwicklungsdaten in `qeddb-development` bleiben unberührt).
 - Die E2E-Tests laufen mit `docker compose run --rm cypress` in einem eigenen Container (startet bei Bedarf auch Datenbank und Server). Einzelne Tests: `docker compose run --rm cypress --spec cypress/e2e/login.cy.js`. Die Cypress-UI (`cypress open`) funktioniert so nicht, dafür weiterhin `yarn cypress open` lokal verwenden.
 
 Änderungen an der Datenbank bleiben zwischen Neustarts erhalten (nicht aber nach `docker compose down`), können aber überschrieben werden, wenn man die fixtures lädt.
-Änderungen an `.erb` Dateien sollten ohne Neustart sichtbar werden (beim nächsten Laden der entsprechenden Seite), Änderungen an `.rb` Dateien nur mit Neustart.
+Änderungen am Code in `app/` und `lib/` (`.rb`, `.erb`, CSS/JS) werden ohne Neustart beim nächsten Laden der Seite sichtbar. Änderungen in `config/` (außer `routes.rb`) brauchen einen Neustart mit `docker compose restart qeddb`, Änderungen an `Gemfile` oder `package.json` einen neuen Build.
 
-Der Diener bindet sich standardmäßig an Hafen 3000; die Datenbank an Hafen 3306.
+Das ganze Projektverzeichnis wird in den Container gemountet; nur `tmp/` und `log/` bleiben im Container.
+
+Der Diener bindet sich standardmäßig an Hafen 3000; die Datenbank an Hafen 3306. Beide sind nur lokal (`127.0.0.1`) erreichbar.
 Die Häfen können über die Umgebungsvariablen `RAILS_HTTP_PORT` und `MARIADB_PORT` überschrieben werden.
+Um den Diener im Netzwerk erreichbar zu machen (z.B. zum Testen am Handy), `RAILS_HTTP_HOST` auf die eigene IP im Netzwerk setzen; diese wird dann auch für generierte Links verwendet.
 
 ## Linting/Formatting
 

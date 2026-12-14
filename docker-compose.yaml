@@ -13,7 +13,8 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: root
     ports:
-      - "${MARIADB_PORT:-3306}:3306"
+      # Nur lokal erreichbar, nicht aus dem Netzwerk
+      - "127.0.0.1:${MARIADB_PORT:-3306}:3306"
 
   qeddb:
     build:
@@ -23,30 +24,28 @@ services:
     restart: unless-stopped
     entrypoint: /app/bin/docker-entrypoint
     volumes:
-      - "./app:/app/app"
-      - "./test:/app/test"
-      - "./public:/app/public"
-      - "./bin:/app/bin"
-      - "./config:/app/config"
-      - "./db:/app/db"
-      - "./Gemfile:/app/Gemfile"
-      - "./Gemfile.lock:/app/Gemfile.lock"
-      - "./Rakefile:/app/Rakefile"
-      - "./.rubocop.yml:/app/.rubocop.yml"
-      - "./.erb_lint.yml:/app/.erb_lint.yml"
-      - "./config.ru:/app/config.ru"
-      - "qeddb-cache:/app/tmp/cache" # bootsnap / sprockets caches
+      - ".:/app"
+      # tmp und log im Container lassen, damit keine root-Dateien im Projekt
+      # landen. tmp bleibt erhalten (bootsnap / sprockets caches).
+      - "qeddb-tmp:/app/tmp"
+      - "/app/log"
     depends_on:
       mariadb:
         condition: service_healthy
     environment:
-      DATABASE_URL: mysql2://root:root@mariadb:3306/qeddb
+      DB_HOST: mariadb
+      # Für generierte Links (z.B. in E-Mails), s. config/application.rb
+      RAILS_HTTP_HOST: ${RAILS_HTTP_HOST:-localhost}
+      RAILS_HTTP_PORT: ${RAILS_HTTP_PORT:-3000}
     env_file:
       - path: .env
         required: false
     ports:
-      - "${RAILS_HTTP_PORT:-3000}:3000"
-    command: ./bin/rails server -b ${RAILS_HTTP_HOST:-0.0.0.0}
+      # Standardmäßig nur lokal; run-non-local setzt RAILS_HTTP_HOST auf die
+      # IP im Netzwerk
+      - "${RAILS_HTTP_HOST:-127.0.0.1}:${RAILS_HTTP_PORT:-3000}:3000"
+    # Im Container immer auf allen Interfaces, sonst ist der Port nicht erreichbar
+    command: ./bin/rails server -b 0.0.0.0
     healthcheck:
       test:
         [
@@ -94,4 +93,4 @@ services:
       - "./package.json:/e2e/package.json:ro"
 
 volumes:
-  qeddb-cache:
+  qeddb-tmp:
