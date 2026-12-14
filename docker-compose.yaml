@@ -4,7 +4,9 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      start_period: 5s
+      # Am Anfang mehr Pollen für schnelleren Start von qeddb
+      start_period: 30s
+      start_interval: 1s
       interval: 5s
       timeout: 5s
       retries: 3
@@ -15,15 +17,8 @@ services:
 
   qeddb:
     build:
-      dockerfile_inline: |
-        FROM ruby:4.0.10
-        RUN apt-get update -y && apt-get install -y yarnpkg
-        WORKDIR /app
-        COPY Gemfile Gemfile.lock package.json yarn.lock ./
-        RUN gem install bundle
-        RUN bundle config set --local path 'vendor/bundle'
-        RUN bundle install
-        RUN yarnpkg install
+      context: .
+      dockerfile: Dockerfile
     working_dir: /app
     restart: unless-stopped
     entrypoint: /app/bin/docker-entrypoint
@@ -40,7 +35,7 @@ services:
       - "./.rubocop.yml:/app/.rubocop.yml"
       - "./.erb_lint.yml:/app/.erb_lint.yml"
       - "./config.ru:/app/config.ru"
-      - "./.gitignore:/app/.gitignore" # helpful for prettier
+      - "qeddb-cache:/app/tmp/cache" # bootsnap / sprockets caches
     depends_on:
       mariadb:
         condition: service_healthy
@@ -52,3 +47,51 @@ services:
     ports:
       - "${RAILS_HTTP_PORT:-3000}:3000"
     command: ./bin/rails server -b ${RAILS_HTTP_HOST:-0.0.0.0}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "--output",
+          "/dev/null",
+          "http://localhost:3000/",
+        ]
+      start_period: 120s
+      start_interval: 2s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Yarn-Befehle, z.B. `docker compose run --rm yarn prettier -c .`
+  yarn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: yarn
+    profiles: ["tools"]
+    entrypoint: ["yarn"]
+    working_dir: /app
+    volumes:
+      - ".:/app"
+      # node_modules aus dem Image statt dem vom Host
+      - "/app/node_modules"
+
+  cypress:
+    # Muss mit der Version in package.json gleich gehalten werden
+    image: "cypress/included:15.10.0"
+    profiles: ["test"]
+    # Damit Zugriffe auf localhost:3000 funktionieren
+    network_mode: "service:qeddb"
+    depends_on:
+      qeddb:
+        condition: service_healthy
+    working_dir: /e2e
+    volumes:
+      - "./cypress:/e2e/cypress"
+      - "./cypress.config.js:/e2e/cypress.config.js:ro"
+      - "./package.json:/e2e/package.json:ro"
+
+volumes:
+  qeddb-cache:

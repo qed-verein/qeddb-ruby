@@ -7,8 +7,10 @@ Die Implementierung erfolgte mit Ruby on Rails Version 8 (<https://rubyonrails.o
 ## Voraussetzungen
 
 - ruby mit Version >= 4.0.0
-- yarn
+- node mit corepack (für yarn)
 - mysql >= 10
+
+Alternativ reicht docker mit docker compose, siehe [Mit Docker](#mit-docker).
 
 ## Ruby Environment einrichten (optional)
 
@@ -37,10 +39,11 @@ ins Verzeichnis vendor/bundle nachinstalliert werden. Zur Installation muss das 
 bundle config --local build.mysql2 "--with-opt-dir=$(brew --prefix openssl) --with-ldflags=-L/opt/homebrew/opt/zstd/lib --with-cflags='-Wno-incompatible-function-pointer-types -Wno-error=implicit-function-declaration'"
 ```
 
-Anschließend müssen die JavaScript-Abhängigkeiten mit yarn installiert werden:
+Anschließend müssen die JavaScript-Abhängigkeiten mit yarn installiert werden. Die Yarn-Version ist in `package.json` festgelegt und wird von corepack automatisch geladen (ab Node 25 muss corepack mit `npm install -g corepack` nachinstalliert werden):
 
 ```
-yarnpkg install
+corepack enable
+yarn install
 ```
 
 ## Datenbanksetup
@@ -113,11 +116,13 @@ rails db:migrate
 
 Stattdessen lässt sich das auch mit docker machen. Es existiert ein `docker-compose.yaml`. Um schnelles Neustarten zu erlauben, sind verschiedene Schritte getrennt:
 
-- Abhängigkeiten werden ins image gebacken -> Wenn sich daran etwas ändert, einmal `docker compose build` aufrufen.
+- Abhängigkeiten werden ins image gebacken -> Wenn sich daran etwas ändert, einmal `docker compose --profile tools build` aufrufen.
 - Der Container wird mit `docker compose up` gestartet. Beim Starten werden die Datenbank-Migrationen automatisch ausgeführt.
 - Die Testdaten können bei laufendem Container mit `docker compose exec qeddb /app/bin/rails db:fixtures:load` geladen werden.
+- Yarn-Befehle laufen in einem eigenen Container: `docker compose run --rm yarn <befehl>`, z.B. `docker compose run --rm yarn prettier -c .`.
+- Die E2E-Tests laufen mit `docker compose run --rm cypress` in einem eigenen Container (startet bei Bedarf auch Datenbank und Server). Einzelne Tests: `docker compose run --rm cypress --spec cypress/e2e/login.cy.js`. Die Cypress-UI (`cypress open`) funktioniert so nicht, dafür weiterhin `yarn cypress open` lokal verwenden.
 
-Änderungen an der Datenbank bleiben zwischen Neustarts erhalten, können aber überschrieben werden, wenn man die fixtures lädt.
+Änderungen an der Datenbank bleiben zwischen Neustarts erhalten (nicht aber nach `docker compose down`), können aber überschrieben werden, wenn man die fixtures lädt.
 Änderungen an `.erb` Dateien sollten ohne Neustart sichtbar werden (beim nächsten Laden der entsprechenden Seite), Änderungen an `.rb` Dateien nur mit Neustart.
 
 Der Diener bindet sich standardmäßig an Hafen 3000; die Datenbank an Hafen 3306.
@@ -127,7 +132,7 @@ Die Häfen können über die Umgebungsvariablen `RAILS_HTTP_PORT` und `MARIADB_P
 
 Wir linten und formatten den rubycode mit rubocop. Das lässt sich mit `docker compose exec qeddb bundler exec rubocop` überprüfen (sofern der docker container läuft). Mit der flag `-A` lassen sich auch Probleme automatisch korrigieren.
 
-Wir formatieren javascript, html, yaml und json mit prettier. Das lässt sich mit `yarnpkg run prettier -c .` überprüfen. Mit `yarnpkg run prettier -w .` werden die Formatierungen automatisch korrigiert.
+Wir formatieren javascript, html, yaml und json mit prettier. Das lässt sich mit `yarn prettier -c .` überprüfen. Mit `yarn prettier -w .` werden die Formatierungen automatisch korrigiert. Mit docker: `docker compose run --rm yarn prettier -c .`.
 
 Diese checks werden auch in einer Github-pipeline ausgeführt (s. `.github/workflows/`). Diese lassen sich lokal bspw. mit [https://github.com/nektos/act](https://github.com/nektos/act) testen.
 
@@ -150,5 +155,5 @@ In `hooks/` ist ein pre-push hook. Diesen kann man nach `.git/hooks/` kopieren, 
 - `public` - Diese Dateien können aus dem Internet abgerufen werden.
 - `test` - Für das automatische Abarbeiten von Testcases
 - `tmp` - Temporäre Dateien
-  - `mail` - Hier landen die Emails, wenn man im Developmentmode ist.
+  - `mails` - Hier landen die Emails, wenn man im Developmentmode ist (mit docker im Container, z.B. `docker compose exec qeddb ls tmp/mails`).
 - `vendor` - Abhängigkeiten für die QEDDB und Ruby-on-Rails
