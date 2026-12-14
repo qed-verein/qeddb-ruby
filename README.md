@@ -123,7 +123,7 @@ Stattdessen lässt sich das auch mit docker machen. Es existiert ein `docker-com
 - Die Unit Tests laufen mit `docker compose exec qeddb bin/rails test` (eigene Datenbank `qeddb-test`, die Entwicklungsdaten in `qeddb-development` bleiben unberührt).
 - Die E2E-Tests laufen mit `docker compose run --rm cypress` in einem eigenen Container (startet bei Bedarf auch Datenbank und Server). Einzelne Tests: `docker compose run --rm cypress --spec cypress/e2e/login.cy.js`. Die Cypress-UI (`cypress open`) funktioniert so nicht, dafür weiterhin `yarn cypress open` lokal verwenden.
 
-Änderungen an der Datenbank bleiben zwischen Neustarts erhalten (nicht aber nach `docker compose down`), können aber überschrieben werden, wenn man die fixtures lädt.
+Änderungen an der Datenbank bleiben erhalten (Volume `mariadb-data`), können aber überschrieben werden, wenn man die fixtures lädt. Eine leere Datenbank gibt es mit `docker compose down -v`.
 Änderungen am Code in `app/` und `lib/` (`.rb`, `.erb`, CSS/JS) werden ohne Neustart beim nächsten Laden der Seite sichtbar. Änderungen in `config/` (außer `routes.rb`) brauchen einen Neustart mit `docker compose restart qeddb`, Änderungen an `Gemfile` oder `package.json` einen neuen Build.
 
 Das ganze Projektverzeichnis wird in den Container gemountet; nur `tmp/` und `log/` bleiben im Container.
