@@ -73,5 +73,5 @@ group :test do
   gem 'capybara', '>= 3.40'
   gem 'drb', '~> 2.2'
   gem 'minitest', '~> 6.1'
-  gem 'selenium-webdriver', '~> 4.54'
+  gem 'selenium-webdriver', '~> 4.55'
 end
