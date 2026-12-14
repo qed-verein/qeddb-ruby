@@ -8,6 +8,14 @@
 # Change this in your copy if you want.
 RUN_IN_DOCKER=1
 
+if [ "$RUN_IN_DOCKER" -eq 1 ]; then
+  # The checks run in a temporary worktree. Without a fixed project name,
+  # compose would name the project after that directory and build (and leave
+  # behind) new images on every push. Reuse the images of this checkout instead.
+  COMPOSE_PROJECT_NAME=$(docker compose config 2>/dev/null | sed -n 's/^name: //p')
+  export COMPOSE_PROJECT_NAME
+fi
+
 # Usage: run-cmd <compose service> <command> [args...]
 run-cmd() {
   local service="$1"
