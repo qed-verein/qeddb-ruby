@@ -14,7 +14,7 @@ gem 'pundit', '~> 2.5.2'
 # Pundit Implications to handle permission implications
 gem 'pundit_implications', '~> 0.1.1'
 # Sorcery for Authentification
-gem 'sorcery', '~> 0.18.0'
+gem 'sorcery', '~> 0.19.0'
 # awesome_print for Object Rendering
 gem 'awesome_print', '~> 1.9.2'
 # pagy for Paging
