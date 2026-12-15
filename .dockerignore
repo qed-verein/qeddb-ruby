@@ -1,0 +1,7 @@
+# Das Image braucht nur die Dependency-Manifeste, der Code wird bind-mounted.
+# Wird im Dockerfile eine neue Datei per COPY verwendet, muss sie hier freigegeben werden.
+*
+!Gemfile
+!Gemfile.lock
+!package.json
+!yarn.lock

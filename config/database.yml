@@ -1,6 +1,7 @@
 default: &default
   adapter: mysql2
-  host: localhost
+  # In docker compose "mariadb"
+  host: <%= ENV.fetch('DB_HOST', 'localhost') %>
   username: root
   password: root
   timeout: 5000

@@ -3,17 +3,28 @@
 # Copy this to .git/hooks, keeping the name. This will be run for a git push.
 # If you really want to avoid running it, pass --no-verify to git push.
 
-# Whether to run rubocop and prettier inside the docker container.
+# Whether to run rubocop and prettier inside the docker containers (qeddb and yarn).
 # That is more portable but may be a bit slower.
 # Change this in your copy if you want.
 RUN_IN_DOCKER=1
 
+if [ "$RUN_IN_DOCKER" -eq 1 ]; then
+  # The checks run in a temporary worktree. Without a fixed project name,
+  # compose would name the project after that directory and build (and leave
+  # behind) new images on every push. Reuse the images of this checkout instead.
+  COMPOSE_PROJECT_NAME=$(docker compose config 2>/dev/null | sed -n 's/^name: //p')
+  export COMPOSE_PROJECT_NAME
+fi
+
+# Usage: run-cmd <compose service> <command> [args...]
 run-cmd() {
+  local service="$1"
+  shift
   # it is important that the commands are the last run commands in the function.
   # That way the function returns with their exit code.
   if [ "$RUN_IN_DOCKER" -eq 1 ]; then
     # --no-deps: We don't need the sql container
-    docker compose run --rm --no-deps qeddb "$@"
+    docker compose run --rm --no-deps --entrypoint "$1" "$service" "${@:2}"
   else
     "$@"
   fi
@@ -33,14 +44,14 @@ check-branch() {
 
   cd "$wt" || exit 1
 
-  if ! run-cmd bundle exec rubocop --fail-level convention; then
+  if ! run-cmd qeddb bundle exec rubocop --fail-level convention; then
     echo "RuboCop failed for $local_ref @ $local_sha when pushing to $remote_ref @ $remote_sha"
     echo "Try running: docker compose exec qeddb bundle exec rubocop -A"
     failed=1
   fi
-  if ! run-cmd yarnpkg run prettier -c .; then
+  if ! run-cmd yarn yarn prettier -c .; then
     echo "Prettier failed for $local_ref @ $local_sha when pushing to $remote_ref @ $remote_sha"
-    echo "Try running: docker compose exec qeddb yarn run prettier -w ."
+    echo "Try running: docker compose run --rm yarn prettier -w ."
     failed=1
   fi
 

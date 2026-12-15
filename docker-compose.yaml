@@ -1,54 +1,99 @@
 services:
   mariadb:
-    image: "mariadb:10"
-    restart: unless-stopped
+    # Wie in Produktion (Debian bookworm)
+    image: "mariadb:10.11.19"
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      start_period: 5s
+      # Am Anfang mehr Pollen für schnelleren Start von qeddb
+      start_period: 30s
+      start_interval: 1s
       interval: 5s
       timeout: 5s
       retries: 3
     environment:
       MARIADB_ROOT_PASSWORD: root
     ports:
-      - "${MARIADB_PORT:-3306}:3306"
+      # Nur lokal erreichbar, nicht aus dem Netzwerk
+      - "127.0.0.1:${MARIADB_PORT:-3306}:3306"
+    volumes:
+      # Dadurch überleben Daten ein down/up
+      - "mariadb-data:/var/lib/mysql"
 
   qeddb:
     build:
-      dockerfile_inline: |
-        FROM ruby:4.0.10
-        RUN apt-get update -y && apt-get install -y yarnpkg
-        WORKDIR /app
-        COPY Gemfile Gemfile.lock package.json yarn.lock ./
-        RUN gem install bundle
-        RUN bundle config set --local path 'vendor/bundle'
-        RUN bundle install
-        RUN yarnpkg install
+      context: .
+      dockerfile: Dockerfile
     working_dir: /app
-    restart: unless-stopped
     entrypoint: /app/bin/docker-entrypoint
     volumes:
-      - "./app:/app/app"
-      - "./test:/app/test"
-      - "./public:/app/public"
-      - "./bin:/app/bin"
-      - "./config:/app/config"
-      - "./db:/app/db"
-      - "./Gemfile:/app/Gemfile"
-      - "./Gemfile.lock:/app/Gemfile.lock"
-      - "./Rakefile:/app/Rakefile"
-      - "./.rubocop.yml:/app/.rubocop.yml"
-      - "./.erb_lint.yml:/app/.erb_lint.yml"
-      - "./config.ru:/app/config.ru"
-      - "./.gitignore:/app/.gitignore" # helpful for prettier
+      - ".:/app"
+      # tmp und log im Container lassen, damit keine root-Dateien im Projekt
+      # landen. tmp bleibt erhalten (bootsnap / sprockets caches).
+      - "qeddb-tmp:/app/tmp"
+      - "/app/log"
     depends_on:
       mariadb:
         condition: service_healthy
     environment:
-      DATABASE_URL: mysql2://root:root@mariadb:3306/qeddb
+      DB_HOST: mariadb
+      # Für generierte Links (z.B. in E-Mails), s. config/application.rb
+      RAILS_HTTP_HOST: ${RAILS_HTTP_HOST:-localhost}
+      RAILS_HTTP_PORT: ${RAILS_HTTP_PORT:-3000}
     env_file:
       - path: .env
         required: false
     ports:
-      - "${RAILS_HTTP_PORT:-3000}:3000"
-    command: ./bin/rails server -b ${RAILS_HTTP_HOST:-0.0.0.0}
+      # Standardmäßig nur lokal; run-non-local setzt RAILS_HTTP_HOST auf die
+      # IP im Netzwerk
+      - "${RAILS_HTTP_HOST:-127.0.0.1}:${RAILS_HTTP_PORT:-3000}:3000"
+    # Im Container immer auf allen Interfaces, sonst ist der Port nicht erreichbar
+    command: ./bin/rails server -b 0.0.0.0
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "--output",
+          "/dev/null",
+          "http://localhost:3000/",
+        ]
+      start_period: 120s
+      start_interval: 2s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Yarn-Befehle, z.B. `docker compose run --rm yarn prettier -c .`
+  yarn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: yarn
+    profiles: ["tools"]
+    entrypoint: ["yarn"]
+    working_dir: /app
+    volumes:
+      - ".:/app"
+      # node_modules aus dem Image statt dem vom Host
+      - "/app/node_modules"
+
+  cypress:
+    # Muss mit der Version in package.json gleich gehalten werden
+    image: "cypress/included:15.10.0"
+    profiles: ["test"]
+    # Damit Zugriffe auf localhost:3000 funktionieren
+    network_mode: "service:qeddb"
+    depends_on:
+      qeddb:
+        condition: service_healthy
+    working_dir: /e2e
+    volumes:
+      - "./cypress:/e2e/cypress"
+      - "./cypress.config.js:/e2e/cypress.config.js:ro"
+      - "./package.json:/e2e/package.json:ro"
+
+volumes:
+  mariadb-data:
+  qeddb-tmp:
