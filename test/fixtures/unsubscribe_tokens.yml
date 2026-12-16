@@ -1,0 +1,29 @@
+unsubscribe_akademie_2026_austausch:
+  token: fixture-valid-akademie-2026-austausch
+  address: testmitglied@example.com
+  expires: <%= 30.days.from_now.to_fs(:db) %>
+  mailinglist: mailinglist_akademie_2026_austausch
+
+unsubscribe_akademie_2026_austausch_second:
+  token: fixture-valid-akademie-2026-austausch-second
+  address: testmitglied@example.com
+  expires: <%= 60.days.from_now.to_fs(:db) %>
+  mailinglist: mailinglist_akademie_2026_austausch
+
+unsubscribe_fruehaka_2026_austausch:
+  token: fixture-valid-fruehaka-2026-austausch
+  address: testmitglied@example.com
+  expires: <%= 30.days.from_now.to_fs(:db) %>
+  mailinglist: mailinglist_fruehaka_2026_austausch
+
+unsubscribe_expired:
+  token: fixture-expired-akademie-2027-austausch
+  address: leonard.euler@example.com
+  expires: <%= 1.day.ago.to_fs(:db) %>
+  mailinglist: mailinglist_akademie_2027_austausch
+
+unsubscribe_not_allowed:
+  token: fixture-not-allowed-akademie-2026-teilis
+  address: testmitglied@example.com
+  expires: <%= 30.days.from_now.to_fs(:db) %>
+  mailinglist: mailinglist_akademie_2026_teilis

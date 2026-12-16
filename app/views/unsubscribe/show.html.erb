@@ -1,0 +1,18 @@
+<% provide(:title, t(".title")) %>
+<% names = { address: @token.address, mailinglist: @token.mailinglist.title } %>
+
+<div class="login">
+  <%= form_tag unsubscribe_path(@token.token), method: :post do %>
+    <fieldset>
+      <legend><%= t(".title") %></legend>
+      <% if @token.subscribed? %>
+        <p><%= t(".question", **names) %></p>
+        <div class="actions">
+          <%= submit_tag t(".submit") %>
+        </div>
+      <% else %>
+        <p><%= t(".already", **names) %></p>
+      <% end %>
+    </fieldset>
+  <% end %>
+</div>

@@ -16,6 +16,21 @@ de:
       complete: Ausgeloggt
     access_denied: Zugriff verweigert
     login_required: Bitte einloggen.
+  unsubscribe:
+    show:
+      title: Vom Emailverteiler abmelden
+      question: Möchtest du %{address} vom Emailverteiler %{mailinglist} abmelden?
+      already: "%{address} erhält bereits keine Emails mehr über %{mailinglist}."
+      submit: Abmelden
+    done:
+      title: Abgemeldet
+      text: "%{address} wurde vom Emailverteiler %{mailinglist} abgemeldet."
+    invalid:
+      title: Ungültiger Link
+      text: Der Link zum Abmelden ist ungültig oder abgelaufen.
+    not_allowed:
+      title: Abmeldung nicht möglich
+      text: Vom Emailverteiler %{mailinglist} kann man sich nicht selbst abmelden.
   password_resets:
     new:
       title: Passwort vergessen

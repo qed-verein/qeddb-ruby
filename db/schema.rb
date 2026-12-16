@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_165250) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_171657) do
   create_table "addresses", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "addressable_type"
     t.integer "addressable_id"
@@ -249,6 +249,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_165250) do
     t.index ["mailinglist_id"], name: "index_subscriptions_on_mailinglist_id"
   end
 
+  create_table "unsubscribe_tokens", primary_key: "token", id: :string, charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "address", null: false
+    t.datetime "expires", null: false
+    t.bigint "mailinglist_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["mailinglist_id"], name: "index_unsubscribe_tokens_on_mailinglist_id"
+  end
+
   create_table "versions", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "item_type", null: false
     t.integer "item_id", null: false
@@ -258,6 +267,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_165250) do
     t.datetime "created_at", precision: nil
     t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
   end
+
+  add_foreign_key "unsubscribe_tokens", "mailinglists"
 
   create_view "active_affiliations", sql_definition: <<-SQL
       select `affiliations`.`group_id` AS `group_id`,`affiliations`.`groupable_type` AS `groupable_type`,`affiliations`.`groupable_id` AS `groupable_id` from `affiliations` where (`affiliations`.`start` is null or `affiliations`.`start` <= current_timestamp()) and (`affiliations`.`end` is null or `affiliations`.`end` >= current_timestamp())
