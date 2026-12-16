@@ -65,8 +65,8 @@ services:
       timeout: 5s
       retries: 3
 
-  # Yarn-Befehle, z.B. `docker compose run --rm yarn prettier -c .`
-  yarn:
+  # Yarn-Befehle, z.B. `docker compose run --rm yarn-dev prettier -c .`
+  yarn-dev:
     build:
       context: .
       dockerfile: Dockerfile
