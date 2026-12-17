@@ -49,9 +49,9 @@ check-branch() {
     echo "Try running: docker compose exec qeddb bundle exec rubocop -A"
     failed=1
   fi
-  if ! run-cmd yarn yarn prettier -c .; then
+  if ! run-cmd yarn-dev yarn prettier -c .; then
     echo "Prettier failed for $local_ref @ $local_sha when pushing to $remote_ref @ $remote_sha"
-    echo "Try running: docker compose run --rm yarn prettier -w ."
+    echo "Try running: docker compose run --rm yarn-dev prettier -w ."
     failed=1
   fi
 

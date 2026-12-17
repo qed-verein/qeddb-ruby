@@ -119,7 +119,7 @@ Stattdessen lässt sich das auch mit docker machen. Es existiert ein `docker-com
 - Abhängigkeiten werden ins image gebacken -> Wenn sich daran etwas ändert, einmal `docker compose --profile tools build` aufrufen.
 - Der Container wird mit `docker compose up` gestartet. Beim Starten werden die Datenbank-Migrationen automatisch ausgeführt.
 - Die Testdaten können bei laufendem Container mit `docker compose exec qeddb /app/bin/rails db:fixtures:load` geladen werden.
-- Yarn-Befehle laufen in einem eigenen Container: `docker compose run --rm yarn <befehl>`, z.B. `docker compose run --rm yarn prettier -c .`.
+- Yarn-Befehle laufen in einem eigenen Container: `docker compose run --rm yarn-dev <befehl>`, z.B. `docker compose run --rm yarn-dev prettier -c .`.
 - Die Unit Tests laufen mit `docker compose exec qeddb bin/rails test` (eigene Datenbank `qeddb-test`, die Entwicklungsdaten in `qeddb-development` bleiben unberührt).
 - Die E2E-Tests laufen mit `docker compose run --rm cypress` in einem eigenen Container (startet bei Bedarf auch Datenbank und Server). Einzelne Tests: `docker compose run --rm cypress --spec cypress/e2e/login.cy.js`. Die Cypress-UI (`cypress open`) funktioniert so nicht, dafür weiterhin `yarn cypress open` lokal verwenden.
 

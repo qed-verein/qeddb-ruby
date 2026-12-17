@@ -65,8 +65,8 @@ services:
       timeout: 5s
       retries: 3
 
-  # Yarn-Befehle, z.B. `docker compose run --rm yarn prettier -c .`
-  yarn:
+  # Yarn-Befehle, z.B. `docker compose run --rm yarn-dev prettier -c .`
+  yarn-dev:
     build:
       context: .
       dockerfile: Dockerfile
@@ -81,7 +81,7 @@ services:
 
   cypress:
     # Muss mit der Version in package.json gleich gehalten werden
-    image: "cypress/included:15.10.0"
+    image: "cypress/included:16.5.1"
     profiles: ["test"]
     # Damit Zugriffe auf localhost:3000 funktionieren
     network_mode: "service:qeddb"
