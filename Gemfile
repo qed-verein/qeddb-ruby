@@ -32,7 +32,7 @@ gem 'jquery-rails', '~> 4.6.1'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 8.1.0'
 # Use Puma as the app server
-gem 'puma', '~> 8.1'
+gem 'puma', '~> 8.2'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.15'
 
