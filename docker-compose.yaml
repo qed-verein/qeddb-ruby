@@ -27,10 +27,12 @@ services:
     entrypoint: /app/bin/docker-entrypoint
     volumes:
       - ".:/app"
-      # tmp und log im Container lassen, damit keine root-Dateien im Projekt
-      # landen. tmp bleibt erhalten (bootsnap / sprockets caches).
-      - "qeddb-tmp:/app/tmp"
+      # log im Container lassen, damit keine root-Dateien im Projekt landen
       - "/app/log"
+    # Dieser cache kann probleme nach rebuild + recreate auslösen, wenn er
+    # in einem volume lebt.
+    tmpfs:
+      - "/app/tmp"
     depends_on:
       mariadb:
         condition: service_healthy
@@ -96,4 +98,3 @@ services:
 
 volumes:
   mariadb-data:
-  qeddb-tmp:

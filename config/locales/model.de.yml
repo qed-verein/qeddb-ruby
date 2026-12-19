@@ -304,6 +304,7 @@ de:
         participants: Teilis
         exchange: Austausch
         bulletin: Rundbrief
+        participants_legacy: Teilis (Legacy)
       mailinglist/moderation_state:
         never: Nie
         always: Immer

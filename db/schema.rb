@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_165250) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_120000) do
   create_table "addresses", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "addressable_type"
     t.integer "addressable_id"
@@ -125,7 +125,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_165250) do
     t.boolean "can_unsubscribe"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.column "kind", "enum('manual','function','organizers','participants','exchange','bulletin')", default: "manual", null: false
+    t.column "kind", "enum('manual','function','organizers','participants','exchange','bulletin','participants_legacy')", default: "manual", null: false
     t.column "moderation_state", "enum('never','always','unknown_senders')", default: "unknown_senders", null: false
     t.string "sender_display_name"
     t.bigint "event_id"
