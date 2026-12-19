@@ -30,7 +30,7 @@ services:
       # log im Container lassen, damit keine root-Dateien im Projekt landen
       - "/app/log"
     # Dieser cache kann probleme nach rebuild + recreate auslösen, wenn er
-    # in einem volum lebt.
+    # in einem volume lebt.
     tmpfs:
       - "/app/tmp"
     depends_on:
