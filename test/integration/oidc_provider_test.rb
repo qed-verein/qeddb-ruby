@@ -1,0 +1,365 @@
+require 'test_helper'
+
+# Login anderer Anwendungen über die QEDDB per OpenID Connect
+# (config/initializers/doorkeeper.rb und doorkeeper_openid_connect.rb)
+class OidcProviderTest < ActionDispatch::IntegrationTest
+  REDIRECT_URI = 'https://wiki.qed-verein.de/oidc/callback'.freeze
+  ALL_SCOPES = 'openid profile membership roles events'.freeze
+
+  setup do
+    # Wie in default_url_options, sonst sind Redirects mit *_url (z.B. beim Logout) "fremde" Hosts
+    host! 'localhost:3000'
+    @client = OauthApplication.create!(
+      name: 'Wiki', redirect_uri: REDIRECT_URI, scopes: ALL_SCOPES, confidential: true
+    )
+    # Wird nur gehasht gespeichert und ist nur direkt nach dem Anlegen verfügbar
+    @client_secret = @client.plaintext_secret
+    @person = people(:testmitglied)
+    @code_verifier = SecureRandom.urlsafe_base64(48)
+  end
+
+  test 'discovery document advertises only the hardened configuration' do
+    get '/.well-known/openid-configuration'
+
+    assert_response :success
+    config = response.parsed_body
+
+    assert_equal Rails.application.config.oidc_issuer, config['issuer']
+    assert_equal %w[code], config['response_types_supported']
+    assert_equal %w[authorization_code], config['grant_types_supported']
+    assert_equal %w[S256], config['code_challenge_methods_supported']
+    assert_equal ALL_SCOPES.split, config['scopes_supported']
+  end
+
+  test 'complete authorization code flow with id token and userinfo' do
+    get '/oauth/authorize', params: authorize_params(nonce: 'n-0S6_WzA2Mj')
+
+    assert_redirected_to login_path
+
+    login(@person)
+    events = @person.participated_events.sort_by(&:start).map{ |ev| {"id" => ev.id, "title" => ev.title} }
+
+    assert_redirected_to %r{/oauth/authorize\?}
+    follow_redirect!
+
+    tokens = exchange_code(code_from_redirect)
+    claims = decode_id_token(tokens['id_token'])
+
+    assert_equal Rails.application.config.oidc_issuer, claims['iss']
+    assert_equal @client.uid, claims['aud']
+    assert_equal @person.id.to_s, claims['sub']
+    assert_equal 'n-0S6_WzA2Mj', claims['nonce']
+    assert_equal 'Testmitglied', claims['preferred_username']
+    assert_equal 'Tim Geidl', claims['name']
+    assert claims['qed_member']
+    assert_equal %w[members], claims['roles']
+    assert_predicate @person.participated_events, :exists?
+    assert_equal events, claims['events']
+
+    get '/oauth/userinfo', headers: { 'Authorization' => "Bearer #{tokens['access_token']}" }
+
+    assert_response :success
+    userinfo = response.parsed_body
+
+    assert_equal @person.id.to_s, userinfo['sub']
+    assert_equal 'Testmitglied', userinfo['preferred_username']
+    assert userinfo['qed_member']
+    assert_equal %w[members], userinfo['roles']
+    assert_equal events, userinfo['events']
+  end
+
+  test 'non-members get their pending and confirmed events' do
+    person = people(:person1)
+    person.update_columns(member_until: 1.day.ago) # rubocop:disable Rails/SkipsModelValidations
+    login(person)
+    get '/oauth/authorize', params: authorize_params
+    claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
+
+    assert_not claims['qed_member']
+    assert_equal %w[externals], claims['roles']
+    # Ausstehend bei der Mathematikkonferenz zählt, abgelehnt bei der Physikerkonferenz nicht
+    event = events(:event_mathematikkonferenz)
+
+    assert_equal [{ 'id' => event.id, 'title' => 'Mathematikkonferenz 2002' }], claims['events']
+  end
+
+  test 'each scope sends exactly its claims' do
+    standard_claims = %w[iss sub aud exp iat nonce auth_time]
+    {
+      'openid' => [],
+      'openid profile' => %w[preferred_username name],
+      'openid membership' => %w[qed_member],
+      'openid roles' => %w[roles],
+      'openid events' => %w[events]
+    }.each do |scope, expected|
+      login(@person)
+      get '/oauth/authorize', params: authorize_params(scope: scope)
+      claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
+
+      assert_equal expected.sort, (claims.keys - standard_claims).sort, "Claims for scope '#{scope}'"
+      delete logout_path
+    end
+  end
+
+  test 'the roles claim contains fixed roles instead of group titles' do
+    {
+      admin: %w[admins members],
+      testvorstand: %w[board_members members],
+      testkassier: %w[board_members members],
+      testmitglied: %w[members],
+      testextern: %w[externals]
+    }.each do |fixture, expected|
+      login(people(fixture))
+      get '/oauth/authorize', params: authorize_params(scope: 'openid roles')
+      claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
+
+      assert_equal expected, claims['roles'], "Roles of #{fixture}"
+      delete logout_path
+    end
+  end
+
+  test 'scopes we do not offer are refused' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params(scope: 'openid email')
+
+    assert_redirected_to(/error=invalid_scope/)
+  end
+
+  test 'a logged-in person is sent straight back without login form or consent screen' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params
+
+    assert_redirected_to(/\A#{Regexp.escape(REDIRECT_URI)}\?code=/)
+  end
+
+  test 'clients cannot request scopes they are not registered for' do
+    @client.update!(scopes: 'openid profile')
+    login(@person)
+    get '/oauth/authorize', params: authorize_params(scope: 'openid roles')
+
+    assert_redirected_to(/error=invalid_scope/)
+  end
+
+  test 'authorization codes need the right PKCE verifier and work only once' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params
+    code = code_from_redirect
+
+    post '/oauth/token', params: token_params(code).merge(code_verifier: 'wrong' * 10), headers: client_auth
+
+    assert_response :bad_request
+
+    get '/oauth/authorize', params: authorize_params
+    code = code_from_redirect
+    exchange_code(code)
+    post '/oauth/token', params: token_params(code), headers: client_auth
+
+    assert_response :bad_request
+  end
+
+  test 'the client secret is required' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params
+    post '/oauth/token', params: token_params(code_from_redirect),
+                         headers: client_auth(secret: 'not-the-secret')
+
+    assert_response :unauthorized
+  end
+
+  test 'deactivated people are logged out instead of getting tokens' do
+    login(@person)
+    @person.update_columns(active: false) # rubocop:disable Rails/SkipsModelValidations
+    get '/oauth/authorize', params: authorize_params
+
+    assert_redirected_to login_path
+
+    login(@person)
+    get '/oauth/authorize', params: authorize_params
+
+    assert_redirected_to login_path
+  end
+
+  test 'prompt=none without a session returns login_required instead of showing a form' do
+    get '/oauth/authorize', params: authorize_params(prompt: 'none')
+
+    assert_redirected_to(/error=login_required/)
+  end
+
+  test 'prompt=login asks for the password again' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params(prompt: 'login')
+
+    assert_redirected_to login_path
+    login(@person)
+
+    assert_redirected_to %r{/oauth/authorize\?}
+    assert_not_includes response.location, 'prompt'
+  end
+
+  test 'redirect URIs must stay on our domain and use https' do
+    [
+      'https://evil.example.com/callback',
+      'https://qed-verein.de.evil.example.com/callback',
+      'https://evilqed-verein.de/callback',
+      'http://wiki.qed-verein.de/callback',
+      # Out-of-Band, auch versteckt als zweite URI
+      'urn:ietf:wg:oauth:2.0:oob',
+      'urn:ietf:wg:oauth:2.0:oob:auto',
+      "https://wiki.qed-verein.de/callback\nurn:ietf:wg:oauth:2.0:oob"
+    ].each do |uri|
+      client = OauthApplication.new(name: 'Evil', redirect_uri: uri)
+
+      assert_not client.valid?, "#{uri} must be rejected"
+    end
+
+    %w[https://qed-verein.de/callback https://gallery.qed-verein.de/callback].each do |uri|
+      assert OauthApplication.new(name: 'Good', redirect_uri: uri).valid?, "#{uri} must be accepted"
+    end
+  end
+
+  test 'only confidential clients can be created' do
+    assert_not OauthApplication.new(name: 'SPA', redirect_uri: REDIRECT_URI, confidential: false).valid?
+
+    login(people(:admin))
+    post '/admin/privileged_mode'
+
+    assert_no_difference -> { OauthApplication.count } do
+      post '/oauth/applications', params: {
+        doorkeeper_application: { name: 'SPA', redirect_uri: REDIRECT_URI, scopes: 'openid', confidential: '0' }
+      }
+    end
+    assert_includes response.body, 'Öffentliche Clients (ohne Client Secret) sind nicht erlaubt'
+
+    assert_difference -> { OauthApplication.count } do
+      post '/oauth/applications', params: {
+        doorkeeper_application: { name: 'Chat', redirect_uri: REDIRECT_URI, scopes: 'openid', confidential: '1' }
+      }
+    end
+  end
+
+  test 'the test client from the fixtures is valid and has the documented secret' do
+    client = oauth_applications(:testclient)
+
+    assert_predicate client, :valid?
+    assert_equal client, OauthApplication.by_uid_and_secret('testclient', 'testsecret')
+    assert_nil OauthApplication.by_uid_and_secret('testclient', 'wrong')
+  end
+
+  test 'Doorkeeper uses our client class' do
+    assert_equal OauthApplication, Doorkeeper.config.application_model
+  end
+
+  test 'the page for out-of-band codes is gone' do
+    login(@person)
+    get '/oauth/authorize/native', params: { code: 'Bitte an +49 123 456 schicken' }
+
+    assert_response :not_found
+    assert_not_includes response.body, 'Bitte'
+  end
+
+  # Doorkeeper hält Out-of-Band-URIs zwar immer für gültig, verlangt aber, dass
+  # sie beim Client gespeichert sind. Das verhindert OauthApplication.
+  test 'clients cannot request an out-of-band redirect they are not registered for' do
+    login(@person)
+
+    %w[urn:ietf:wg:oauth:2.0:oob urn:ietf:wg:oauth:2.0:oob:auto].each do |uri|
+      assert_no_difference -> { Doorkeeper::AccessGrant.count } do
+        get '/oauth/authorize', params: authorize_params(redirect_uri: uri)
+      end
+
+      assert_response :bad_request, "#{uri} must be refused"
+      assert_nil response.location
+    end
+  end
+
+  test 'the code exchange must use the same redirect URI, not an out-of-band one' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params
+    code = code_from_redirect
+
+    post '/oauth/token', params: token_params(code).merge(redirect_uri: 'urn:ietf:wg:oauth:2.0:oob'),
+                         headers: client_auth
+
+    assert_response :bad_request
+    assert_equal 'invalid_grant', response.parsed_body['error']
+  end
+
+  test 'only admins in privileged mode can manage clients' do
+    login(@person)
+    get '/oauth/applications'
+
+    assert_response :forbidden
+
+    delete logout_path
+    login(people(:admin))
+    get '/oauth/applications'
+
+    assert_response :forbidden
+
+    post '/admin/privileged_mode'
+    get '/oauth/applications'
+
+    assert_response :success
+  end
+
+  test 'the menu links to client management only for admins in privileged mode' do
+    login(people(:admin))
+    get root_path
+
+    assert_select '#mainnav a[href=?]', oauth_applications_path, count: 0
+
+    post '/admin/privileged_mode'
+    get root_path
+
+    assert_select '#mainnav a[href=?]', oauth_applications_path, text: 'Anwendungen'
+  end
+
+  private
+
+  def login(person)
+    post login_path, params: { account_name: person.account_name, password: 'mypassword' }
+  end
+
+  def authorize_params(**overrides)
+    {
+      client_id: @client.uid, redirect_uri: REDIRECT_URI, response_type: 'code',
+      scope: ALL_SCOPES, state: 'xyz',
+      code_challenge: Base64.urlsafe_encode64(Digest::SHA256.digest(@code_verifier), padding: false),
+      code_challenge_method: 'S256'
+    }.merge(overrides)
+  end
+
+  def code_from_redirect
+    assert_response :redirect
+    location = URI.parse(response.location)
+
+    assert_equal REDIRECT_URI, "#{location.scheme}://#{location.host}#{location.path}"
+    query = Rack::Utils.parse_query(location.query)
+
+    assert_equal 'xyz', query['state']
+    query.fetch('code')
+  end
+
+  def token_params(code)
+    { grant_type: 'authorization_code', code: code, redirect_uri: REDIRECT_URI, code_verifier: @code_verifier }
+  end
+
+  def client_auth(secret: @client_secret)
+    { 'Authorization' => ActionController::HttpAuthentication::Basic.encode_credentials(@client.uid, secret) }
+  end
+
+  def exchange_code(code)
+    post '/oauth/token', params: token_params(code), headers: client_auth
+
+    assert_response :success
+    response.parsed_body
+  end
+
+  def decode_id_token(id_token)
+    get '/oauth/discovery/keys'
+    jwks = JWT::JWK::Set.new(response.parsed_body)
+    JWT.decode(id_token, nil, true, algorithms: ['RS256'], jwks: jwks,
+                                    iss: Rails.application.config.oidc_issuer, verify_iss: true,
+                                    aud: @client.uid, verify_aud: true).first
+  end
+end

@@ -100,6 +100,14 @@ GEM
     crass (1.0.9)
     csv (3.3.7)
     date (3.6.0)
+    doorkeeper (5.9.10)
+      railties (>= 5)
+    doorkeeper-i18n (5.2.9)
+      doorkeeper (>= 5.2)
+    doorkeeper-openid_connect (1.10.5)
+      doorkeeper (>= 5.5, < 6.0)
+      jwt (>= 2.5)
+      ostruct (>= 0.5)
     drb (2.2.3)
     erb (6.1.0)
     erb_lint (0.9.0)
@@ -221,6 +229,7 @@ GEM
       rack (>= 1.2, < 4)
       snaky_hash (~> 2.0, >= 2.0.9)
       version_gem (~> 1.1, >= 1.1.17)
+    ostruct (0.6.3)
     pagy (43.8.9)
       json
       uri
@@ -430,6 +439,9 @@ DEPENDENCIES
   awesome_print (~> 1.9.2)
   bootsnap (>= 1.26.2)
   csv (~> 3.3)
+  doorkeeper (~> 5.9)
+  doorkeeper-i18n (~> 5.2)
+  doorkeeper-openid_connect (~> 1.10)
   erb_lint
   irb
   jbuilder (~> 2.15)
@@ -489,6 +501,9 @@ CHECKSUMS
   crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   date (3.6.0) sha256=18ac945c4e24ebd93534f8eab8c2fd8c5604b3e977105b3798d62a1e8d27b580
+  doorkeeper (5.9.10) sha256=6345423418223edb196d1609dc31165315e40b96945ab2c77850b98eea3f1375
+  doorkeeper-i18n (5.2.9) sha256=dea73afae44ffbf3bf7f2921b24ca801ee199d931591f15e24cb07af9c45b4a4
+  doorkeeper-openid_connect (1.10.5) sha256=1382e5573e2fdfef2b16ce9969af777e61496b8e9cff0197789d8bf9c12efb02
   drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
   erb_lint (0.9.0) sha256=dfb5e40ad839e8d1f0d56ca85ec9a7ac4c9cd966ec281138282f35b323ca7c31
@@ -540,6 +555,7 @@ CHECKSUMS
   oauth (1.1.9) sha256=8f400c7e24983bf5d8e5f165c81e668f72a33d1ccb2b9ed5e666418e0101f1b3
   oauth-tty (1.0.13) sha256=71ad5f93ceea6fd21fe9a731dc02a4b892c5de9d77e0b303e81bd73f9daeb4a3
   oauth2 (2.1.0) sha256=69925a45030c231cdca3ef4a54a8e848e5319f12c3fdbbfa5065dfbeb4efe835
+  ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   pagy (43.8.9) sha256=fe8545b54417d6e344b02bf1ef62cee7597987b551f724e547fa465a96394457
   paper_trail (17.0.0) sha256=1c2842061d3874ca7015908e821e2aa14f9b982af2acb2a7974713bf79021c85
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f

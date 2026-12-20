@@ -1,0 +1,113 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Minimal OIDC test client for the qeddb dev instance.
+#
+# Usage:
+#     bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES] [ISSUER]
+#     docker compose exec qeddb bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES]
+#
+# Register the client in qeddb with the redirect URI http://localhost:8080/callback.
+# The script prints a login URL, waits for qeddb to redirect back, exchanges the
+# code for tokens, verifies the ID token and prints its claims and the userinfo
+# response.
+
+require_relative '../config/boot'
+require 'digest'
+require 'json'
+require 'jwt'
+require 'net/http'
+require 'puma'
+require 'rack'
+require 'securerandom'
+
+abort "Usage: #{$PROGRAM_NAME} CLIENT_ID CLIENT_SECRET [SCOPES] [ISSUER]" if ARGV.length < 2
+
+CLIENT_ID = ARGV[0]
+CLIENT_SECRET = ARGV[1]
+SCOPES = ARGV[2] || 'openid profile membership roles events'
+ISSUER = (ARGV[3] || 'http://localhost:3000').chomp('/')
+REDIRECT_URI = 'http://localhost:8080/callback'
+
+def get_json(url, headers: {}, form: nil)
+  uri = URI(url)
+  request = form ? Net::HTTP::Post.new(uri) : Net::HTTP::Get.new(uri)
+  request.set_form_data(form) if form
+  headers.each { |name, value| request[name] = value }
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https') do |http|
+    http.request(request)
+  end
+  abort "#{url} answered #{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+  JSON.parse(response.body)
+end
+
+config = get_json("#{ISSUER}/.well-known/openid-configuration")
+state = SecureRandom.urlsafe_base64(16)
+nonce = SecureRandom.urlsafe_base64(16)
+verifier = SecureRandom.urlsafe_base64(48)
+login_url = "#{config['authorization_endpoint']}?" + URI.encode_www_form(
+  client_id: CLIENT_ID,
+  redirect_uri: REDIRECT_URI,
+  response_type: 'code',
+  scope: SCOPES,
+  state: state,
+  nonce: nonce,
+  code_challenge: [Digest::SHA256.digest(verifier)].pack('m0').tr('+/', '-_').delete('='),
+  code_challenge_method: 'S256'
+)
+
+handle_callback = lambda do |query|
+  return { error: query } if query.key?('error')
+  return { error: 'state does not match' } if query['state'] != state
+
+  tokens = get_json(
+    config['token_endpoint'],
+    headers: { 'Authorization' => "Basic #{["#{CLIENT_ID}:#{CLIENT_SECRET}"].pack('m0')}" },
+    form: {
+      grant_type: 'authorization_code',
+      code: query['code'],
+      redirect_uri: REDIRECT_URI,
+      code_verifier: verifier
+    }
+  )
+  # Checks signature, issuer, audience and expiry against the provider's keys.
+  id_token, = JWT.decode(
+    tokens['id_token'], nil, true,
+    algorithms: config['id_token_signing_alg_values_supported'],
+    jwks: JWT::JWK::Set.new(get_json(config['jwks_uri'])),
+    iss: config['issuer'], verify_iss: true,
+    aud: CLIENT_ID, verify_aud: true
+  )
+  userinfo = get_json(
+    config['userinfo_endpoint'],
+    headers: { 'Authorization' => "Bearer #{tokens['access_token']}" }
+  )
+  { nonce_ok: id_token['nonce'] == nonce, id_token: id_token, userinfo: userinfo }
+rescue JWT::DecodeError => e
+  { error: "ID token is invalid: #{e.message}" }
+end
+
+results = Queue.new
+app = lambda do |env|
+  request = Rack::Request.new(env)
+  next [404, { 'content-type' => 'text/plain' }, ['Not Found']] unless request.path == '/callback'
+
+  result = JSON.pretty_generate(handle_callback.call(request.GET))
+  results << result
+  [200, { 'content-type' => 'text/html; charset=utf-8' }, ["<pre>#{Rack::Utils.escape_html(result)}</pre>"]]
+end
+
+server = Puma::Server.new(app)
+# In Docker the published port only reaches listeners on all interfaces.
+server.add_tcp_listener(File.exist?('/.dockerenv') ? '0.0.0.0' : 'localhost', 8080)
+server.run
+
+puts "Open this URL in your browser and log in:\n\n#{login_url}\n\n"
+$stdout.flush
+opener = { /darwin/ => 'open', /mswin|mingw|cygwin/ => 'start' }
+         .find { |pattern, _| RbConfig::CONFIG['host_os'] =~ pattern }&.last || 'xdg-open'
+system(opener, login_url, out: File::NULL, err: File::NULL, exception: false)
+
+result = results.pop
+server.stop(true)
+puts result

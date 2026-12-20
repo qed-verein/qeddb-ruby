@@ -62,6 +62,8 @@ bin/rails db:fixtures:load
 
 Testnutzernamen: Admin, carlfriedrichgauss, leonhardeuler, pierredefermat, Testadmin, Testextern, Testkassenprüferin, Testkassier, Testmitglied, Testvorstand
 
+Zum Testen des Logins per OpenID Connect gibt es den Client `testclient` mit Secret `testsecret`, allen Scopes und der Redirect-URI `http://localhost:8080/callback`.
+
 Der Server kann jetzt lokal gestartet werden:
 
 ```
@@ -91,6 +93,37 @@ yarn cypress open
 ## Konfiguration
 
 In config/application.rb befinden sich die Einstellungen zum Konfigurieren.
+
+## Login für andere Anwendungen (OpenID Connect)
+
+Die QEDDB ist ein [OIDC](<https://en.wikipedia.org/wiki/OpenID#OpenID_Connect_(OIDC)>)-Provider (mit [Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper) und dessen [OIDC-Plugin](https://github.com/doorkeeper-gem/doorkeeper-openid_connect)): unsere anderen Websites können Nutzerauthentifizierung und -authorisierung darüber abhandeln. Die Konfiguration steht in `config/initializers/doorkeeper.rb` und `config/initializers/doorkeeper_openid_connect.rb`.
+
+In Produktion müssen folgende Umgebungsvariablen gesetzt sein, sonst startet die QEDDB nicht:
+
+- `QEDDB_OIDC_ISSUER`: die öffentliche URL der QEDDB, z.B. `https://qeddb.qed-verein.de`
+- `QEDDB_OIDC_SIGNING_KEY_FILE`: Pfad zum privaten Schlüssel, mit dem die ID-Tokens signiert werden. Erzeugen mit `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out oidc_signing_key.pem`. Die Datei sollte nur für den Benutzer lesbar sein, unter dem die QEDDB läuft. Der Schlüssel kann auch länger sein. Andere Algorithmen als RSA sind eventuell nicht von allen Clients supported.
+
+Optional: `QEDDB_OIDC_REDIRECT_DOMAIN` (Standard `qed-verein.de`). Clients dürfen nur auf diese Domain und ihre Subdomains zurückleiten, und zwar nur per HTTPS.
+
+Clients werden von Admins im privilegierten Modus unter `/oauth/applications` verwaltet. Dort wird ein client secret erzeugt, dass dann an den client weitergegeben werden muss. Insgesamt muss ein client die folgenden Konfiguration haben:
+
+- Discovery-URL: `https://qeddb.qed-verein.de/.well-known/openid-configuration` (daraus holen sich die meisten Anwendungen alles Weitere)
+- Client ID und Client Secret aus der Verwaltung
+- Scopes: `openid` und nur die, die die Anwendung braucht. Welche Scopes ein Client anfragen darf, wird beim Client in der Verwaltung festgelegt.
+
+Die Person wird über den Claim `sub` (die Personen-ID) identifiziert. Weitere Daten je nach Scope:
+
+| Scope        | Claims                       | Inhalt                                                                                                                                               |
+| ------------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openid`     | `sub`                        | Personen-ID                                                                                                                                          |
+| `profile`    | `preferred_username`, `name` | Accountname und voller Name                                                                                                                          |
+| `membership` | `qed_member`                 | `true`, wenn die Person derzeit Vereinsmitglied ist                                                                                                  |
+| `roles`      | `roles`                      | Feste Rollen statt Gruppentitel: `admins` (Webmaster), `board_members` (Vorstand), dazu `members` oder `externals` je nach aktuellem Mitgliedsstatus |
+| `events`     | `events`                     | Veranstaltungen mit ausstehender oder bestätigter Anmeldung als `[{"id": …, "title": …}]`.                                                           |
+
+Aktuelle Zuordnung: Chat `openid profile membership`, Gallery `openid profile roles events`, Kalender `openid`, Drupal `openid roles`.
+
+Zum Ausprobieren in der Entwicklung gibt es `bin/oidc_test_client`: Unter `/oauth/applications` einen Client mit der Redirect-URI `http://localhost:8080/callback` anlegen, dann `bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES]` aufrufen (mit Docker: `docker compose exec qeddb bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES]`). Das Skript gibt eine Login-URL aus, wartet auf den Redirect und zeigt dann die geprüften Claims des ID-Tokens und die Antwort des Userinfo-Endpoints an.
 
 ## Beim Updaten
 
