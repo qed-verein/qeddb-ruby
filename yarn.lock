@@ -991,10 +991,10 @@ slice-ansi@^8.0.0:
     ansi-styles "^6.2.3"
     is-fullwidth-code-point "^5.1.0"
 
-slim-select@^4.7.0:
-  version "4.7.0"
-  resolved "https://registry.yarnpkg.com/slim-select/-/slim-select-4.7.0.tgz#681b023e549e286768ba6e1fc3699c3b3f039685"
-  integrity sha512-YvdtjVpy8w5z0wEnhX7d2E0oOOFh9wgdoMCIXgI3htVN8eTQ1bfN1SVK1fzFBBTbGgOBycDnu03ma8YQGvIpGg==
+slim-select@^4.8.0:
+  version "4.8.0"
+  resolved "https://registry.yarnpkg.com/slim-select/-/slim-select-4.8.0.tgz#548e46d773296cae80d45753cbae0e799555e61f"
+  integrity sha512-3E+kzx7f7EoNPeF7f8xVBE3anelM65BNXAJMniT6aMxtHu0/1cY7obeWEQV7qfJydrE96oYn7YX3/5FHDXznBw==
 
 sshpk@^1.18.0:
   version "1.18.0"
