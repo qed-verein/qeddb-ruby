@@ -1,0 +1,15 @@
+# OpenID-Connect-Clients (siehe config/initializers/doorkeeper.rb).
+# Das Secret wird wie in Produktion nur gehasht gespeichert (hash_application_secrets).
+
+# Lokaler Testclient mit allen Scopes, z.B. für ein Testskript, das auf
+# http://localhost:8080/callback lauscht. localhost und http sind nur in
+# Entwicklung und Tests als Redirect-URI erlaubt.
+#   Client ID:     testclient
+#   Client Secret: testsecret
+testclient:
+  name: Testclient (lokal)
+  uid: testclient
+  secret: <%= Doorkeeper::SecretStoring::Sha256Hash.transform_secret('testsecret') %>
+  redirect_uri: http://localhost:8080/callback
+  scopes: openid profile membership roles events
+  confidential: true

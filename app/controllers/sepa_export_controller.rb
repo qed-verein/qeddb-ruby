@@ -31,7 +31,7 @@ class SepaExportController < ApplicationController
   def export
     if params[:transactions].blank?
       flash[:error] = t('actions.export_sepa.no_transactions')
-      return redirect_back_or_to sepa_export_path(event_id: @event, year: @year)
+      return redirect_to sepa_export_path(event_id: @event, year: @year)
     end
 
     to_use = params[:transactions].values.select { |transaction| transaction[:use] == '1' }
@@ -43,7 +43,7 @@ class SepaExportController < ApplicationController
     rescue StandardError => e
       flash[:error] = t('actions.export_sepa.export_failed')
       logger.error e
-      return redirect_back_or_to sepa_export_path(event_id: @event, year: @year)
+      return redirect_to sepa_export_path(event_id: @event, year: @year)
     end
 
     notify_debtors to_use, execution_date if params[:notify] == '1'

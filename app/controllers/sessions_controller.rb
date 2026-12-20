@@ -12,7 +12,8 @@ class SessionsController < ApplicationController
     redirect_to root_url, notice: t('.already') if logged_in?
     @person = login(params[:account_name], params[:password])
     if @person
-      redirect_back_or_to root_path, notice: t('.success')
+      session[:auth_time] = Time.current.to_i
+      redirect_to_before_login_path root_path, notice: t('.success')
     else
       flash.now[:error] = t('.failed')
       render 'new'

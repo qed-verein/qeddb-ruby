@@ -1,0 +1,72 @@
+---
+# Deutsche Texte für Doorkeeper (OAuth2/OpenID Connect), die doorkeeper-i18n
+# nicht mitbringt
+de:
+  activerecord:
+    models:
+      oauth_application:
+        one: Anwendung
+        other: Anwendungen
+    attributes:
+      oauth_application:
+        name: Name
+        redirect_uri: Redirect-URI
+        scopes: Scopes
+        confidential: Vertraulich
+    errors:
+      models:
+        oauth_application:
+          attributes:
+            redirect_uri:
+              fragment_present: darf kein Fragment (#…) enthalten.
+              invalid_uri: muss eine gültige URI sein.
+              unspecified_scheme: muss ein Schema (https://) angeben.
+              relative_uri: muss eine absolute URI sein.
+              secured_uri: muss HTTPS verwenden.
+              forbidden_uri: ist nicht erlaubt (nur HTTPS-Adressen auf unserer Domain, keine Out-of-Band-URI).
+            scopes:
+              not_match_configured: passen nicht zu den auf dem Server konfigurierten Scopes.
+            confidential:
+              inclusion: muss angehakt sein. Öffentliche Clients (ohne Client Secret) sind nicht erlaubt.
+
+  doorkeeper:
+    applications:
+      help:
+        # Ersetzt den Text aus doorkeeper-i18n, siehe OauthApplication
+        confidential: Muss angehakt bleiben. Alle unsere Anwendungen laufen auf Servern und können das Client Secret geheim halten.
+
+    # Werden auf der Zustimmungsseite angezeigt. email, address und phone bieten
+    # wir nicht an, die Texte stammen aus doorkeeper-openid_connect.
+    scopes:
+      openid: Dich mit deinem QED-Account anmelden
+      profile: Deinen Namen und Accountnamen sehen
+      membership: Sehen, ob du Vereinsmitglied bist
+      roles: Sehen, ob du Webmaster, Vorstand, Mitglied oder extern bist
+      events: Deine Veranstaltungen sehen (nur wenn du kein Mitglied bist)
+
+    errors:
+      messages:
+        invalid_request:
+          invalid_code_challenge: Code Challenge (PKCE) ist erforderlich.
+          multiple_client_auth_methods: Die Anfrage verwendet mehr als ein Verfahren zur Authentifizierung des Clients.
+        invalid_code_challenge_method:
+          zero: Der Autorisierungsserver unterstützt kein PKCE, da keine code_challenge_method zugelassen ist.
+          one: "Die code_challenge_method muss %{challenge_methods} sein."
+          other: "Die code_challenge_method muss eine der folgenden sein: %{challenge_methods}."
+        login_required: Der Autorisierungsserver erfordert eine Anmeldung.
+        consent_required: Der Autorisierungsserver erfordert eine Zustimmung.
+        interaction_required: Der Autorisierungsserver erfordert eine Interaktion.
+        account_selection_required: Der Autorisierungsserver erfordert eine Auswahl des Accounts.
+
+    openid_connect:
+      errors:
+        messages:
+          resource_owner_from_access_token_not_configured: Fehler wegen fehlender Konfiguration von Doorkeeper::OpenidConnect.configure.resource_owner_from_access_token.
+          auth_time_from_resource_owner_not_configured: Fehler wegen fehlender Konfiguration von Doorkeeper::OpenidConnect.configure.auth_time_from_resource_owner.
+          reauthenticate_resource_owner_not_configured: Fehler wegen fehlender Konfiguration von Doorkeeper::OpenidConnect.configure.reauthenticate_resource_owner.
+          select_account_for_resource_owner_not_configured: Fehler wegen fehlender Konfiguration von Doorkeeper::OpenidConnect.configure.select_account_for_resource_owner.
+          subject_not_configured: ID-Token konnte nicht erzeugt werden, da Doorkeeper::OpenidConnect.configure.subject nicht konfiguriert ist.
+          signing_key_not_configured: Doorkeeper::OpenidConnect.configure.signing_key muss mindestens einen Schlüssel liefern.
+          issuer_not_configured: Doorkeeper::OpenidConnect.configure.issuer darf nicht leer sein.
+          dynamic_client_registration_unauthorized: Für die Registrierung von Clients ist eine Autorisierung erforderlich.
+          missing_required_claim: "Der erforderliche Claim `%{claim}` im ID-Token fehlt oder ist leer."
