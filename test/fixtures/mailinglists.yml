@@ -14,8 +14,11 @@ mailinglist_mathematikkonferenz_teilis:
   receiver_group: group_mathematikkonferenz_teilis
 
 # <% 2012.upto(2027) do |i| %>
+# Wir nehmen für die Listen bis 2022 die alten Formen,
+# damit wir auch dafür noch Test-Cases haben
+# <% legacy = (i <= 2022) %>
 mailinglist_akademie_<%= i %>_orgas:
-  title: aka-<%= i %>
+  title: "aka-<%= i %><%= legacy ? '' : '-orgas' %>"
   kind: organizers
   moderation_state: never
   event: akademie_<%= i %>
@@ -23,8 +26,8 @@ mailinglist_akademie_<%= i %>_orgas:
   can_unsubscribe: false
 
 mailinglist_akademie_<%= i %>_teilis:
-  title: aka-<%= i %>-teilis
-  kind: participants
+  title: "aka-<%= i %>-<%= legacy ? 'teilnehmer' : 'teilis' %>"
+  kind: <% if legacy %>participants_legacy<% else %>participants<% end %>
   moderation_state: unknown_senders
   event: akademie_<%= i %>
   moderator_group: group_akademie_<%= i %>_orgas
@@ -34,8 +37,11 @@ mailinglist_akademie_<%= i %>_teilis:
 # <% end %>
 
 # <% 2019.upto(2027) do |i| %>
+# Wir nehmen für die Listen bis 2022 die alten Formen,
+# damit wir auch dafür noch Test-Cases haben
+# <% legacy = (i <= 2022) %>
 mailinglist_fruehaka_<%= i %>_orgas:
-  title: fruehaka-<%= i %>-orgas
+  title: "fruehaka-<%= i %><%= legacy ? '' : '-orgas' %>"
   kind: organizers
   moderation_state: never
   event: fruehaka_<%= i %>
@@ -43,8 +49,8 @@ mailinglist_fruehaka_<%= i %>_orgas:
   can_unsubscribe: false
 
 mailinglist_fruehaka_<%= i %>_teilis:
-  title: fruehaka-<%= i %>-teilis
-  kind: participants
+  title: "fruehaka-<%= i %>-<%= legacy ? 'teilnehmer' : 'teilis' %>"
+  kind: <% if legacy %>participants_legacy<% else %>participants<% end %>
   moderation_state: unknown_senders
   event: fruehaka_<%= i %>
   moderator_group: group_fruehaka_<%= i %>_orgas

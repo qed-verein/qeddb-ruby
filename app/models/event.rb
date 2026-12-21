@@ -209,9 +209,9 @@ class Event < ApplicationRecord
     mailinglist_email_address(:organizers)
   end
 
-  # Die Emailadresse für Ankündigungen an die Teilis (-teilis)
+  # Die Emailadresse für Ankündigungen an die Teilis (-teilis, bei alten Veranstaltungen -teilnehmer)
   def participant_email_address
-    mailinglist_email_address(:participants)
+    mailinglist_email_address(%i[participants participants_legacy])
   end
 
   # Die Emailadresse zum Austausch unter den Teilis (-austausch)
