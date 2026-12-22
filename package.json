@@ -10,7 +10,6 @@
     "turbolinks": "^5.2.0"
   },
   "devDependencies": {
-    "@types/jquery": "^3.5.30",
     "cypress": "^16.5.1",
     "prettier": "^3.10.3"
   }
