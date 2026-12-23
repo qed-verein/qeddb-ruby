@@ -1,0 +1,51 @@
+name: Update Nix hashes
+
+# Dependabot ändert nur Gemfile.lock und yarn.lock. Dieser Workflow zieht nix/gemset.nix und
+# nix/hashes.json nach.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - Gemfile.lock
+      - yarn.lock
+
+jobs:
+  update:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      # um check.yml zu starten
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          # Code aus neuen Abhängigkeiten soll das Token nicht lesen können
+          persist-credentials: false
+
+      - name: Set up Nix
+        uses: cachix/install-nix-action@v31
+
+      - name: Update hashes
+        run: nix run .#update
+
+      - name: Commit and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if git diff --quiet -- nix; then
+            echo "Nichts zu tun."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Mit [dependabot skip] darf Dependabot den Branch weiterhin rebasen
+          git commit -m "nix: Hashes aktualisieren [dependabot skip]" -- nix
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$BRANCH"
+          # Pushes mit dem GITHUB_TOKEN lösen keine Workflows aus, daher die Checks selbst starten
+          gh workflow run check.yml --ref "$BRANCH"

@@ -132,6 +132,67 @@ Der Diener bindet sich standardmäßig an Hafen 3000; die Datenbank an Hafen 330
 Die Häfen können über die Umgebungsvariablen `RAILS_HTTP_PORT` und `MARIADB_PORT` überschrieben werden.
 Um den Diener im Netzwerk erreichbar zu machen (z.B. zum Testen am Handy), `RAILS_HTTP_HOST` auf die eigene IP im Netzwerk setzen; diese wird dann auch für generierte Links verwendet.
 
+## Mit Nix
+
+Das Flake baut die QEDDB als Paket und stellt ein NixOS-Modul bereit. `nix develop` öffnet eine Shell mit Ruby, allen Gems, Node und Yarn.
+
+Nach jeder Änderung an `Gemfile.lock` oder `yarn.lock` müssen `nix/gemset.nix` und `nix/hashes.json` neu erzeugt und mit committet werden, sonst schlägt die Github-Pipeline fehl. In Dependabot-PRs erledigt das der Workflow `nix-update.yml`, sonst von Hand:
+
+```
+nix run .#update
+```
+
+Alles prüfen, inklusive eines Tests des NixOS-Moduls in einer VM (braucht KVM):
+
+```
+nix flake check
+```
+
+### NixOS-Modul
+
+Mit der QEDDB als Flake-Input `qeddb`:
+
+```nix
+{
+  imports = [ qeddb.nixosModules.default ];
+
+  services.qeddb = {
+    enable = true;
+    hostName = "qeddb.qed-verein.de";
+    # Erzeugt mit `openssl rand -hex 64`, nicht im Nix-Store ablegen
+    secretKeyBaseFile = "/run/secrets/qeddb-secret-key-base";
+    nginx.enable = true;
+    # Andere Dienste auf demselben Rechner, die Views der QEDDB lesen
+    database.grants.qedlists.all_subscriptions = [ "SELECT" ];
+  };
+
+  services.nginx.virtualHosts."qeddb.qed-verein.de" = {
+    forceSSL = true;
+    enableACME = true;
+  };
+}
+```
+
+Standardmäßig richtet das Modul eine lokale MariaDB ein. Beim Start wird das Schema geladen bzw. migriert, die Seeds werden aber nicht geladen. Admin-Befehle laufen auf dem Server als root mit `qeddb-rails`, z.B. `qeddb-rails console`. Alle Optionen stehen in `nix/module.nix`.
+
+#### Neue, leere Datenbank
+
+Ohne Seeds fehlen der Benutzer "Admin" und die Standardgruppen (Vorstand, Kassier, Webmaster, Mitglieder, ...). Bei einer Neuinstallation einmalig laden:
+
+```
+qeddb-rails db:seed
+```
+
+Der Benutzer "Admin" hat danach das öffentlich bekannte Passwort aus `db/seeds.rb`. Also sofort anmelden und Passwort und E-Mail-Adresse ändern, am besten bevor der Server von außen erreichbar ist. Wird stattdessen ein Dump einer bestehenden Datenbank eingespielt, sind die Seeds nicht nötig.
+
+#### Alte Änderungslogs löschen
+
+Aus Datenschutzgründen müssen geloggte Änderungen nach einer Frist gelöscht werden (`QEDDB_VERSION_LOG_PERIOD` in Sekunden, standardmäßig 3 Jahre). Das Modul richtet dafür **keinen** Timer ein. Der folgende Befehl muss also regelmäßig laufen, z.B. über einen eigenen systemd-Timer oder Cronjob als root:
+
+```
+qeddb-rails changelog:cleanup_old
+```
+
 ## Linting/Formatting
 
 Wir linten und formatten den rubycode mit rubocop. Das lässt sich mit `docker compose exec qeddb bundler exec rubocop` überprüfen (sofern der docker container läuft). Mit der flag `-A` lassen sich auch Probleme automatisch korrigieren.
