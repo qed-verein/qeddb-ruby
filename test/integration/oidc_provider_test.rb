@@ -37,7 +37,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_path
 
     login(@person)
-    events = @person.participated_events.sort_by(&:start).map{ |ev| {"id" => ev.id, "title" => ev.title} }
+    events = @person.participated_events.sort_by(&:start).map { |ev| { 'id' => ev.id, 'title' => ev.title } }
 
     assert_redirected_to %r{/oauth/authorize\?}
     follow_redirect!
