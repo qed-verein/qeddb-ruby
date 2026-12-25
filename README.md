@@ -129,6 +129,16 @@ Der Claim `email` ist absichtlich nicht die echte Adresse: Anwendungen wie Drupa
 
 Bei Drupal (Modul `openid_connect`) ist zu beachten: Die Rollenzuordnung liest nur den Claim `groups`. `profile` wird wegen der voreingestellten Zuordnung der Zeitzone immer mit angefragt, der Client muss den Scope also haben. „Automatically connect existing users“ muss ausgeschaltet bleiben, da es Accounts anhand der E-Mail-Adresse verknüpft.
 
+### Alte Tokens löschen
+
+Bei jedem Login über eine Anwendung entstehen Einträge in `oauth_access_grants` und `oauth_access_tokens`, die auch nach ihrem Ablauf stehen bleiben. Damit sie sich nicht ansammeln und niemand daraus ablesen kann, wer wann welche Anwendung benutzt hat, sollte in Produktion täglich dieser Befehl laufen (z.B. per Cron):
+
+```
+bin/rails doorkeeper:db:cleanup
+```
+
+Er löscht nur abgelaufene und widerrufene Einträge, laufende Logins sind nicht betroffen.
+
 ### Testclient
 
 In der Entwicklung lässt sich der Login unter <http://localhost:3000/oidc_test> ausprobieren (`dev/oidc_test_client.rb`). Die Seite leitet wie eine echte Anwendung zum Login weiter und zeigt danach die geprüften Claims des ID-Tokens und die Antwort des Userinfo-Endpoints an. URL-Parameter werden an `/oauth/authorize` weitergegeben, z.B. `/oidc_test?scope=openid+groups&prompt=login`.
