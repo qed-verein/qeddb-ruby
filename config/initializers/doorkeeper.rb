@@ -15,11 +15,8 @@ Doorkeeper.configure do
 
   # Wer ist gerade angemeldet?
   resource_owner_authenticator do
-    # Ein aktiver nutzer ist eingeloggt, der wird zurückgegeben
-    next current_user if current_user&.active_for_authentication?
+    next current_user if logged_in?
 
-    # Jemand ist eingeloggt aber der Account ist deaktiviert, also loggen wir hier aus
-    logout if logged_in?
     session[:return_to_url] = request.fullpath
     # Es geht weiter zur Login-Seite
     redirect_to login_path, notice: t('sessions.login_required')
