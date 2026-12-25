@@ -56,6 +56,9 @@ Doorkeeper::OpenidConnect.configure do
     redirect_to login_path
   end
 
+  # prompt auch beachten, wenn der Client den Scope openid vergisst
+  apply_prompt_to_non_oidc_requests true
+
   # Jede Person hat nur einen Account. Ohne Redirect antwortet der Server
   # gemäß Standard mit dem Fehler account_selection_required.
   select_account_for_resource_owner { |_resource_owner, _return_to| nil }

@@ -26,6 +26,7 @@ de:
               forbidden_uri: ist nicht erlaubt (nur HTTPS-Adressen auf unserer Domain, keine Out-of-Band-URI).
             scopes:
               not_match_configured: passen nicht zu den auf dem Server konfigurierten Scopes.
+              openid_missing: müssen openid enthalten.
             confidential:
               inclusion: muss angehakt sein. Öffentliche Clients (ohne Client Secret) sind nicht erlaubt.
 
@@ -34,7 +35,7 @@ de:
       help:
         # Ersetzt den Text aus doorkeeper-i18n, siehe OauthApplication
         confidential: Muss angehakt bleiben. Alle unsere Anwendungen laufen auf Servern und können das Client Secret geheim halten.
-        scopes: Scopes mit Leerzeichen trennen. Darf nicht leer sein.
+        scopes: Scopes mit Leerzeichen trennen. Muss openid enthalten.
 
     # Werden auf der Zustimmungsseite angezeigt. address und phone bieten wir
     # nicht an, die Texte stammen aus doorkeeper-openid_connect.

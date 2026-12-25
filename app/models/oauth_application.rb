@@ -18,11 +18,20 @@ class OauthApplication < ApplicationRecord
   # Eine leere Liste hier würde einem Zugriff auf alles entsprechen.
   validates :scopes, presence: true
 
+  # Ohne openid gibt es kein ID-Token und keinen Zugriff auf /oauth/userinfo
+  validate :openid_scope_included
+
   private
 
   def no_out_of_band_redirect_uri
     return unless redirect_uri.to_s.split.any? { |uri| Doorkeeper::OAuth::Helpers::URIChecker.oob_uri?(uri) }
 
     errors.add(:redirect_uri, :forbidden_uri)
+  end
+
+  def openid_scope_included
+    return if scopes.blank? || scopes.exists?('openid')
+
+    errors.add(:scopes, :openid_missing)
   end
 end

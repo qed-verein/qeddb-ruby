@@ -89,7 +89,9 @@ Doorkeeper.configure do
   hash_token_secrets
   hash_application_secrets
 
-  # Scopes: openid ist Pflicht, der Rest optional. Ein Scope pro Art von Daten,
+  # Scopes: openid ist für jeden Client Pflicht (siehe OauthApplication), der Rest
+  # optional. Fragt ein Client trotzdem ohne openid an, bekommt er kein ID-Token und
+  # keinen Zugriff auf /oauth/userinfo. Ein Scope pro Art von Daten,
   # damit jede Anwendung nur bekommt, was sie braucht. Die Client-Verwaltung
   # legt fest, welche scopes ein client anfragen darf. Der Inhalt der Scopes
   # wird in doorkeeper_openid_connect.rb festgelegt.
