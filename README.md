@@ -113,15 +113,20 @@ Clients werden von Admins im privilegierten Modus unter `/oauth/applications` ve
 
 Die Person wird über den Claim `sub` (die Personen-ID) identifiziert. Weitere Daten je nach Scope:
 
-| Scope        | Claims                       | Inhalt                                                                                                                                               |
-| ------------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `openid`     | `sub`                        | Personen-ID                                                                                                                                          |
-| `profile`    | `preferred_username`, `name` | Accountname und voller Name                                                                                                                          |
-| `membership` | `qed_member`                 | `true`, wenn die Person derzeit Vereinsmitglied ist                                                                                                  |
-| `roles`      | `roles`                      | Feste Rollen statt Gruppentitel: `admins` (Webmaster), `board_members` (Vorstand), dazu `members` oder `externals` je nach aktuellem Mitgliedsstatus |
-| `events`     | `events`                     | Veranstaltungen mit ausstehender oder bestätigter Anmeldung als `[{"id": …, "title": …}]`.                                                           |
+| Scope        | Claims                       | Inhalt                                                                                                                                                |
+| ------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openid`     | `sub`                        | Personen-ID                                                                                                                                           |
+| `profile`    | `preferred_username`, `name` | Accountname und voller Name                                                                                                                           |
+| `email`      | `email`                      | Platzhalter `person-<sub>@oidc.invalid`, **nicht** die echte Adresse                                                                                  |
+| `membership` | `qed_member`                 | `true`, wenn die Person derzeit Vereinsmitglied ist                                                                                                   |
+| `groups`     | `groups`                     | Feste Rollen statt Gruppentitel: `admins` (Webmaster), `board_members` (Vorstand), dazu `members` oder `externals` je nach aktuellem Mitgliedsstatus. |
+| `events`     | `events`                     | Veranstaltungen mit ausstehender oder bestätigter Anmeldung als `[{"id": …, "title": …}]`.                                                            |
 
-Aktuelle Zuordnung: Chat `openid profile membership`, Gallery `openid profile roles events`, Kalender `openid`, Drupal `openid roles`.
+Geplante Zuordnung (bisher ist noch keine Anwendung angebunden): Chat `openid profile membership`, Gallery `openid profile groups events`, Kalender `openid`, Drupal `openid profile email groups`.
+
+Der Claim `email` ist absichtlich nicht die echte Adresse: Anwendungen wie Drupal verlangen eine eindeutige Adresse pro Account, in der QEDDB ist das aber nicht garantiert. Mails an diese Adressen kommen nie an, die Anwendung sollte also keine verschicken.
+
+Bei Drupal (Modul `openid_connect`) ist zu beachten: Die Rollenzuordnung liest nur den Claim `groups`. `profile` wird wegen der voreingestellten Zuordnung der Zeitzone immer mit angefragt, der Client muss den Scope also haben. „Automatically connect existing users“ muss ausgeschaltet bleiben, da es Accounts anhand der E-Mail-Adresse verknüpft.
 
 Zum Ausprobieren in der Entwicklung gibt es `bin/oidc_test_client`: Unter `/oauth/applications` einen Client mit der Redirect-URI `http://localhost:8080/callback` anlegen, dann `bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES]` aufrufen (mit Docker: `docker compose exec qeddb bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES]`). Das Skript gibt eine Login-URL aus, wartet auf den Redirect und zeigt dann die geprüften Claims des ID-Tokens und die Antwort des Userinfo-Endpoints an.
 

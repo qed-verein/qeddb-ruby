@@ -77,7 +77,7 @@ Doorkeeper.configure do
   # legt fest, welche scopes ein client anfragen darf. Der Inhalt der Scopes
   # wird in doorkeeper_openid_connect.rb festgelegt.
   default_scopes :openid
-  optional_scopes :profile, :membership, :roles, :events
+  optional_scopes :profile, :email, :membership, :groups, :events
   enforce_configured_scopes
 
   # Nur Redirects auf unsere eigene Domain (und in der Entwicklung localhost)

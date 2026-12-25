@@ -76,21 +76,25 @@ Doorkeeper::OpenidConnect.configure do
     claim(:preferred_username, scope: :profile, response: both) { |person, _, _| person.account_name }
     claim(:name, scope: :profile, response: both) { |person, _, _| person.full_name }
 
+    # email: Platzhalter, NICHT die echte Adresse. Manche Clients (z.B. Drupal)
+    # verlangen eine eindeutige Adresse pro Account. Die QEDDb garantiert das nicht.
+    claim(:email, scope: :email, response: both) { |person, _, _| "person-#{person.id}@oidc.invalid" }
+
     # membership: Ist die Person derzeit Vereinsmitglied?
     claim(:qed_member, scope: :membership, response: both) { |person, _, _| person.member? }
 
-    # roles: feste Rollen statt Gruppentitel, damit nur das Nötige rausgeht
+    # groups: feste Rollen statt Gruppentitel, damit nur das Nötige rausgeht
     # (keine Veranstaltungsgruppen o.ä.)
     # Die Anwendungen bilden diese auf ihre eigenen Rollen ab.
     #   admins         Webmaster
     #   board_members  Vorstand
     #   members        derzeit Vereinsmitglied
     #   externals      derzeit kein Vereinsmitglied
-    claim(:roles, scope: :roles, response: both) do |person|
-      roles = []
-      roles << 'admins' if person.admin?
-      roles << 'board_members' if person.board_member?
-      roles << (person.member? ? 'members' : 'externals')
+    claim(:groups, scope: :groups, response: both) do |person|
+      groups = []
+      groups << 'admins' if person.admin?
+      groups << 'board_members' if person.board_member?
+      groups << (person.member? ? 'members' : 'externals')
     end
 
     # events: Veranstaltungen, zu denen ein Nicht-Mitglied angemeldet ist

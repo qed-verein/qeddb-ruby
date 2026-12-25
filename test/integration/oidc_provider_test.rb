@@ -4,7 +4,7 @@ require 'test_helper'
 # (config/initializers/doorkeeper.rb und doorkeeper_openid_connect.rb)
 class OidcProviderTest < ActionDispatch::IntegrationTest
   REDIRECT_URI = 'https://wiki.qed-verein.de/oidc/callback'.freeze
-  ALL_SCOPES = 'openid profile membership roles events'.freeze
+  ALL_SCOPES = 'openid profile email membership groups events'.freeze
 
   setup do
     # Wie in default_url_options, sonst sind Redirects mit *_url (z.B. beim Logout) "fremde" Hosts
@@ -52,7 +52,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_equal 'Testmitglied', claims['preferred_username']
     assert_equal 'Tim Geidl', claims['name']
     assert claims['qed_member']
-    assert_equal %w[members], claims['roles']
+    assert_equal %w[members], claims['groups']
     assert_predicate @person.participated_events, :exists?
     assert_equal events, claims['events']
 
@@ -64,7 +64,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_equal @person.id.to_s, userinfo['sub']
     assert_equal 'Testmitglied', userinfo['preferred_username']
     assert userinfo['qed_member']
-    assert_equal %w[members], userinfo['roles']
+    assert_equal %w[members], userinfo['groups']
     assert_equal events, userinfo['events']
   end
 
@@ -76,7 +76,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
 
     assert_not claims['qed_member']
-    assert_equal %w[externals], claims['roles']
+    assert_equal %w[externals], claims['groups']
     # Ausstehend bei der Mathematikkonferenz zählt, abgelehnt bei der Physikerkonferenz nicht
     event = events(:event_mathematikkonferenz)
 
@@ -89,7 +89,8 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
       'openid' => [],
       'openid profile' => %w[preferred_username name],
       'openid membership' => %w[qed_member],
-      'openid roles' => %w[roles],
+      'openid email' => %w[email],
+      'openid groups' => %w[groups],
       'openid events' => %w[events]
     }.each do |scope, expected|
       login(@person)
@@ -101,7 +102,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'the roles claim contains fixed roles instead of group titles' do
+  test 'the groups claim contains fixed roles instead of group titles' do
     {
       admin: %w[admins members],
       testvorstand: %w[board_members members],
@@ -110,17 +111,32 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
       testextern: %w[externals]
     }.each do |fixture, expected|
       login(people(fixture))
-      get '/oauth/authorize', params: authorize_params(scope: 'openid roles')
+      get '/oauth/authorize', params: authorize_params(scope: 'openid groups')
       claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
 
-      assert_equal expected, claims['roles'], "Roles of #{fixture}"
+      assert_equal expected, claims['groups'], "Groups of #{fixture}"
+      delete logout_path
+    end
+  end
+
+  test 'the email claim is a unique placeholder and never the real address' do
+    [@person, people(:testvorstand)].each do |person|
+      person.update_columns(email_address: 'shared@example.com') # rubocop:disable Rails/SkipsModelValidations
+      login(person)
+      get '/oauth/authorize', params: authorize_params(scope: 'openid email')
+      tokens = exchange_code(code_from_redirect)
+      claims = decode_id_token(tokens['id_token'])
+      get '/oauth/userinfo', headers: { 'Authorization' => "Bearer #{tokens['access_token']}" }
+
+      assert_equal "person-#{person.id}@oidc.invalid", claims['email']
+      assert_equal claims['email'], response.parsed_body['email']
       delete logout_path
     end
   end
 
   test 'scopes we do not offer are refused' do
     login(@person)
-    get '/oauth/authorize', params: authorize_params(scope: 'openid email')
+    get '/oauth/authorize', params: authorize_params(scope: 'openid phone')
 
     assert_redirected_to(/error=invalid_scope/)
   end
@@ -135,7 +151,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
   test 'clients cannot request scopes they are not registered for' do
     @client.update!(scopes: 'openid profile')
     login(@person)
-    get '/oauth/authorize', params: authorize_params(scope: 'openid roles')
+    get '/oauth/authorize', params: authorize_params(scope: 'openid groups')
 
     assert_redirected_to(/error=invalid_scope/)
   end

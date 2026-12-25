@@ -25,7 +25,7 @@ abort "Usage: #{$PROGRAM_NAME} CLIENT_ID CLIENT_SECRET [SCOPES] [ISSUER]" if ARG
 
 CLIENT_ID = ARGV[0]
 CLIENT_SECRET = ARGV[1]
-SCOPES = ARGV[2] || 'openid profile membership roles events'
+SCOPES = ARGV[2] || 'openid profile email membership groups events'
 ISSUER = (ARGV[3] || 'http://localhost:3000').chomp('/')
 REDIRECT_URI = 'http://localhost:8080/callback'
 
