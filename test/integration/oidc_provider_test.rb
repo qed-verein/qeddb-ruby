@@ -83,6 +83,27 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_equal [{ 'id' => event.id, 'title' => 'Mathematikkonferenz 2002' }], claims['events']
   end
 
+  test 'the id token contains the time of the login, not of the token' do
+    freeze_time
+    login(@person)
+    login_time = Time.current.to_i
+    travel 10.minutes
+    get '/oauth/authorize', params: authorize_params(max_age: 3600)
+    claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
+
+    assert_equal login_time, claims['auth_time']
+    assert_equal login_time + 10.minutes.to_i, claims['iat']
+  end
+
+  test 'the time of the login cannot be forged with a parameter' do
+    freeze_time
+    login(@person)
+    get '/oauth/authorize', params: authorize_params(auth_time: 1.day.from_now.to_i)
+    claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
+
+    assert_equal Time.current.to_i, claims['auth_time']
+  end
+
   test 'each scope sends exactly its claims' do
     standard_claims = %w[iss sub aud exp iat nonce auth_time]
     {
