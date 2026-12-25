@@ -264,6 +264,47 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_not_includes response.location, 'prompt'
   end
 
+  test 'prompt=login asks for the password only once when logged out' do
+    get '/oauth/authorize', params: authorize_params(prompt: 'login')
+
+    assert_redirected_to login_path
+    login(@person)
+    follow_redirect!
+
+    assert_predicate code_from_redirect, :present?
+  end
+
+  test 'prompt=none does not change where the next login leads' do
+    get '/oauth/authorize', params: authorize_params(prompt: 'none')
+
+    assert_redirected_to(/error=login_required/)
+    assert_nil flash[:notice]
+    login(@person)
+
+    assert_redirected_to root_path
+  end
+
+  test 'max_age asks for the password only once, even on slow connections' do
+    freeze_time
+    login(@person)
+    travel 5.seconds
+
+    # Erst eingeloggt mit zu altem Login, dann ausgeloggt
+    2.times do
+      get '/oauth/authorize', params: authorize_params(max_age: 0)
+
+      assert_redirected_to login_path
+      login(@person)
+      login_time = Time.current.to_i
+      travel 3.seconds
+      follow_redirect!
+      claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
+
+      assert_equal login_time, claims['auth_time']
+      delete logout_path
+    end
+  end
+
   test 'redirect URIs must stay on our domain and use https' do
     [
       'https://evil.example.com/callback',

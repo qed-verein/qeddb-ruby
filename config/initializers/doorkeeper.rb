@@ -17,9 +17,13 @@ Doorkeeper.configure do
   resource_owner_authenticator do
     next current_user if logged_in?
 
-    session[:return_to_url] = request.fullpath
-    # Es geht weiter zur Login-Seite
-    redirect_to login_path, notice: t('sessions.login_required')
+    # Es geht weiter zur Login-Seite. Bei prompt=none (keine return_url) ersetzt das
+    # Gem den Redirect durch login_required, dann darf nichts in der Session bleiben.
+    if (return_url = OidcReturnUrl.for(request))
+      session[:return_to_url] = return_url
+      flash[:notice] = t('sessions.login_required')
+    end
+    redirect_to login_path
     nil
   end
 
