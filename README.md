@@ -62,6 +62,8 @@ bin/rails db:fixtures:load
 
 Testnutzernamen: Admin, carlfriedrichgauss, leonhardeuler, pierredefermat, Testadmin, Testextern, Testkassenprüferin, Testkassier, Testmitglied, Testvorstand
 
+Zum Testen des Logins per OpenID Connect gibt es den Client `testclient` mit Secret `testsecret` und allen Scopes, siehe [Testclient](#testclient).
+
 Der Server kann jetzt lokal gestartet werden:
 
 ```
@@ -91,6 +93,57 @@ yarn cypress open
 ## Konfiguration
 
 In config/application.rb befinden sich die Einstellungen zum Konfigurieren.
+
+## Login für andere Anwendungen (OpenID Connect)
+
+Die QEDDB ist ein [OIDC](<https://en.wikipedia.org/wiki/OpenID#OpenID_Connect_(OIDC)>)-Provider (mit [Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper) und dessen [OIDC-Plugin](https://github.com/doorkeeper-gem/doorkeeper-openid_connect)): unsere anderen Websites können Nutzerauthentifizierung und -authorisierung darüber abhandeln. Die Konfiguration steht in `config/initializers/doorkeeper.rb` und `config/initializers/doorkeeper_openid_connect.rb`.
+
+In Produktion müssen folgende Umgebungsvariablen gesetzt sein, sonst startet die QEDDB nicht:
+
+- `QEDDB_OIDC_ISSUER`: die öffentliche URL der QEDDB, z.B. `https://qeddb.qed-verein.de`
+- `RAILS_HTTP_PROTOCOL`, `RAILS_HTTP_HOST` und `RAILS_HTTP_PORT`: dieselbe URL in Einzelteilen, z.B. `https`, `qeddb.qed-verein.de` und `443`. Daraus werden die Adressen der Endpoints gebildet (und die Links in E-Mails).
+- `QEDDB_OIDC_SIGNING_KEY_FILE`: Pfad zum privaten Schlüssel, mit dem die ID-Tokens signiert werden. Erzeugen mit `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out oidc_signing_key.pem`. Die Datei sollte nur für den Benutzer lesbar sein, unter dem die QEDDB läuft. Der Schlüssel kann auch länger sein. Andere Algorithmen als RSA sind eventuell nicht von allen Clients supported.
+
+Optional: `QEDDB_OIDC_REDIRECT_DOMAIN` (Standard `qed-verein.de`). Clients dürfen nur auf diese Domain und ihre Subdomains zurückleiten, und zwar nur per HTTPS.
+
+Clients werden von Admins im privilegierten Modus unter `/oauth/applications` verwaltet. Dort wird ein client secret erzeugt, dass dann an den client weitergegeben werden muss. Insgesamt muss ein client die folgenden Konfiguration haben:
+
+- Discovery-URL: `https://qeddb.qed-verein.de/.well-known/openid-configuration` (daraus holen sich die meisten Anwendungen alles Weitere)
+- Client ID und Client Secret aus der Verwaltung
+- Scopes: `openid` und nur die, die die Anwendung braucht. Welche Scopes ein Client anfragen darf, wird beim Client in der Verwaltung festgelegt.
+
+Die Person wird über den Claim `sub` (die Personen-ID) identifiziert. Weitere Daten je nach Scope:
+
+| Scope        | Claims                       | Inhalt                                                                                                                                                |
+| ------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openid`     | `sub`                        | Personen-ID                                                                                                                                           |
+| `profile`    | `preferred_username`, `name` | Accountname und voller Name                                                                                                                           |
+| `email`      | `email`                      | Platzhalter `person-<sub>@oidc.invalid`, **nicht** die echte Adresse                                                                                  |
+| `membership` | `qed_member`                 | `true`, wenn die Person derzeit Vereinsmitglied ist                                                                                                   |
+| `groups`     | `groups`                     | Feste Rollen statt Gruppentitel: `admins` (Webmaster), `board_members` (Vorstand), dazu `members` oder `externals` je nach aktuellem Mitgliedsstatus. |
+| `events`     | `events`                     | Veranstaltungen mit ausstehender oder bestätigter Anmeldung als `[{"id": …, "title": …}]`.                                                            |
+
+Geplante Zuordnung (bisher ist noch keine Anwendung angebunden): Chat `openid profile membership`, Gallery `openid profile groups events`, Kalender `openid`, Drupal `openid profile email groups`.
+
+Der Claim `email` ist absichtlich nicht die echte Adresse: Anwendungen wie Drupal verlangen eine eindeutige Adresse pro Account, in der QEDDB ist das aber nicht garantiert. Mails an diese Adressen kommen nie an, die Anwendung sollte also keine verschicken.
+
+Bei Drupal (Modul `openid_connect`) ist zu beachten: Die Rollenzuordnung liest nur den Claim `groups`. `profile` wird wegen der voreingestellten Zuordnung der Zeitzone immer mit angefragt, der Client muss den Scope also haben. „Automatically connect existing users“ muss ausgeschaltet bleiben, da es Accounts anhand der E-Mail-Adresse verknüpft.
+
+### Alte Tokens löschen
+
+Bei jedem Login über eine Anwendung entstehen Einträge in `oauth_access_grants` und `oauth_access_tokens`, die auch nach ihrem Ablauf stehen bleiben. Damit sie sich nicht ansammeln und niemand daraus ablesen kann, wer wann welche Anwendung benutzt hat, sollte in Produktion täglich dieser Befehl laufen (z.B. per Cron):
+
+```
+bin/rails doorkeeper:db:cleanup
+```
+
+Er löscht nur abgelaufene und widerrufene Einträge, laufende Logins sind nicht betroffen.
+
+### Testclient
+
+In der Entwicklung lässt sich der Login unter <http://localhost:3000/oidc_test> ausprobieren (`dev/oidc_test_client.rb`). Die Seite leitet wie eine echte Anwendung zum Login weiter und zeigt danach die geprüften Claims des ID-Tokens und die Antwort des Userinfo-Endpoints an. URL-Parameter werden an `/oauth/authorize` weitergegeben, z.B. `/oidc_test?scope=openid+groups&prompt=login`.
+
+Benutzt wird der Client `testclient` aus den Fixtures. Die Seite muss über `localhost` aufgerufen werden, nicht über eine IP.
 
 ## Beim Updaten
 
