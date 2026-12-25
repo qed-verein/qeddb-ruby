@@ -284,6 +284,76 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
   end
 
+  test 'requests that fail immediately do not change where the next login leads' do
+    {
+      'select_account' => 'account_selection_required',
+      'consent select_account' => 'account_selection_required',
+      'unknown' => 'invalid_request'
+    }.each do |prompt, error|
+      get '/oauth/authorize', params: authorize_params(prompt: prompt)
+
+      assert_redirected_to(/error=#{error}/)
+      assert_nil flash[:notice]
+      login(@person)
+
+      assert_redirected_to root_path, "prompt=#{prompt}"
+      reset!
+      host! 'localhost:3000'
+    end
+  end
+
+  test 'prompt=consent shows a form that keeps all parameters including the nonce' do
+    get '/oauth/authorize', params: authorize_params(prompt: 'consent', nonce: 'n-0S6_WzA2Mj')
+
+    assert_redirected_to login_path
+    login(@person)
+    follow_redirect!
+
+    assert_response :success
+    # Abschicken wie im Browser, mit genau den Feldern des Formulars
+    forms = css_select('form[action="/oauth/authorize"]').map do |form|
+      form.css('input[type=hidden]').to_h { |input| [input['name'], input['value']] }
+    end
+
+    assert_equal(%w[n-0S6_WzA2Mj] * 2, forms.pluck('nonce'))
+    approve = forms.find { |fields| fields['_method'].nil? }
+    post '/oauth/authorize', params: approve
+    claims = decode_id_token(exchange_code(code_from_redirect)['id_token'])
+
+    assert_equal 'n-0S6_WzA2Mj', claims['nonce']
+  end
+
+  test 'the longest return URL fits into the session cookie, longer ones are dropped' do
+    get '/oauth/authorize', params: authorize_params(state: '')
+    padding = OidcReturnUrl::MAX_BYTES - session[:return_to_url].bytesize
+    reset!
+    host! 'localhost:3000'
+
+    get '/oauth/authorize', params: authorize_params(state: 'x' * padding)
+
+    assert_redirected_to login_path
+    assert_equal OidcReturnUrl::MAX_BYTES, session[:return_to_url].bytesize
+    # Auch mit fehlgeschlagenem Login muss die Session noch ins Cookie passen
+    post login_path, params: { account_name: @person.account_name, password: 'wrong' }
+
+    assert_response :success
+    login(@person)
+
+    assert_redirected_to %r{/oauth/authorize\?}
+    reset!
+    host! 'localhost:3000'
+
+    [padding + 1, 5000].each do |length|
+      get '/oauth/authorize', params: authorize_params(state: 'x' * length)
+
+      assert_redirected_to login_path
+      assert_nil session[:return_to_url]
+    end
+    login(@person)
+
+    assert_redirected_to root_path
+  end
+
   test 'max_age asks for the password only once, even on slow connections' do
     freeze_time
     login(@person)
@@ -311,6 +381,9 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
       'https://qed-verein.de.evil.example.com/callback',
       'https://evilqed-verein.de/callback',
       'http://wiki.qed-verein.de/callback',
+      'ftp://wiki.qed-verein.de/callback',
+      'myapp://wiki.qed-verein.de/callback',
+      'myapp://localhost/callback',
       # Out-of-Band, auch versteckt als zweite URI
       'urn:ietf:wg:oauth:2.0:oob',
       'urn:ietf:wg:oauth:2.0:oob:auto',
