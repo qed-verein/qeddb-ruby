@@ -62,7 +62,7 @@ bin/rails db:fixtures:load
 
 Testnutzernamen: Admin, carlfriedrichgauss, leonhardeuler, pierredefermat, Testadmin, Testextern, Testkassenprüferin, Testkassier, Testmitglied, Testvorstand
 
-Zum Testen des Logins per OpenID Connect gibt es den Client `testclient` mit Secret `testsecret`, allen Scopes und der Redirect-URI `http://localhost:8080/callback`.
+Zum Testen des Logins per OpenID Connect gibt es den Client `testclient` mit Secret `testsecret` und allen Scopes, siehe [Testclient](#testclient).
 
 Der Server kann jetzt lokal gestartet werden:
 
@@ -128,7 +128,11 @@ Der Claim `email` ist absichtlich nicht die echte Adresse: Anwendungen wie Drupa
 
 Bei Drupal (Modul `openid_connect`) ist zu beachten: Die Rollenzuordnung liest nur den Claim `groups`. `profile` wird wegen der voreingestellten Zuordnung der Zeitzone immer mit angefragt, der Client muss den Scope also haben. „Automatically connect existing users“ muss ausgeschaltet bleiben, da es Accounts anhand der E-Mail-Adresse verknüpft.
 
-Zum Ausprobieren in der Entwicklung gibt es `bin/oidc_test_client`: Unter `/oauth/applications` einen Client mit der Redirect-URI `http://localhost:8080/callback` anlegen, dann `bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES]` aufrufen (mit Docker: `docker compose exec qeddb bin/oidc_test_client CLIENT_ID CLIENT_SECRET [SCOPES]`). Das Skript gibt eine Login-URL aus, wartet auf den Redirect und zeigt dann die geprüften Claims des ID-Tokens und die Antwort des Userinfo-Endpoints an.
+### Testclient
+
+In der Entwicklung lässt sich der Login unter <http://localhost:3000/oidc_test> ausprobieren (`dev/oidc_test_client.rb`). Die Seite leitet wie eine echte Anwendung zum Login weiter und zeigt danach die geprüften Claims des ID-Tokens und die Antwort des Userinfo-Endpoints an. URL-Parameter werden an `/oauth/authorize` weitergegeben, z.B. `/oidc_test?scope=openid+groups&prompt=login`.
+
+Benutzt wird der Client `testclient` aus den Fixtures. Die Seite muss über `localhost` aufgerufen werden, nicht über eine IP.
 
 ## Beim Updaten
 
