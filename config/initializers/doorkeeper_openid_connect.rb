@@ -100,7 +100,7 @@ Doorkeeper::OpenidConnect.configure do
       groups << (person.member? ? 'members' : 'externals')
     end
 
-    # events: Veranstaltungen, zu denen ein Nicht-Mitglied angemeldet ist
+    # events: Veranstaltungen, zu denen die Person angemeldet ist
     # (ausstehend oder bestätigt)
     claim(:events, scope: :events, response: both) do |person|
       person.participated_events.reorder(:start).map { |event| { id: event.id, title: event.title } }

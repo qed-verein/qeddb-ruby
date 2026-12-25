@@ -44,7 +44,7 @@ de:
       email: Eine Platzhalter-Adresse erhalten (nicht deine echte E-Mail-Adresse)
       membership: Sehen, ob du Vereinsmitglied bist
       groups: Sehen, ob du Webmaster, Vorstand, Mitglied oder extern bist
-      events: Deine Veranstaltungen sehen (nur wenn du kein Mitglied bist)
+      events: Sehen, zu welchen Veranstaltungen du angemeldet bist
 
     errors:
       messages:
