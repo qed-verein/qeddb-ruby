@@ -101,6 +101,7 @@ Die QEDDB ist ein [OIDC](<https://en.wikipedia.org/wiki/OpenID#OpenID_Connect_(O
 In Produktion müssen folgende Umgebungsvariablen gesetzt sein, sonst startet die QEDDB nicht:
 
 - `QEDDB_OIDC_ISSUER`: die öffentliche URL der QEDDB, z.B. `https://qeddb.qed-verein.de`
+- `RAILS_HTTP_PROTOCOL`, `RAILS_HTTP_HOST` und `RAILS_HTTP_PORT`: dieselbe URL in Einzelteilen, z.B. `https`, `qeddb.qed-verein.de` und `443`. Daraus werden die Adressen der Endpoints gebildet (und die Links in E-Mails).
 - `QEDDB_OIDC_SIGNING_KEY_FILE`: Pfad zum privaten Schlüssel, mit dem die ID-Tokens signiert werden. Erzeugen mit `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out oidc_signing_key.pem`. Die Datei sollte nur für den Benutzer lesbar sein, unter dem die QEDDB läuft. Der Schlüssel kann auch länger sein. Andere Algorithmen als RSA sind eventuell nicht von allen Clients supported.
 
 Optional: `QEDDB_OIDC_REDIRECT_DOMAIN` (Standard `qed-verein.de`). Clients dürfen nur auf diese Domain und ihre Subdomains zurückleiten, und zwar nur per HTTPS.
