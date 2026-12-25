@@ -43,6 +43,17 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to person_path(@person)
   end
 
+  test 'submitting the login form again while logged in leads to the start page' do
+    login
+
+    %w[mypassword wrong].each do |password|
+      post login_path, params: { account_name: @person.account_name, password: password }
+
+      assert_redirected_to root_path
+      assert_equal I18n.t('sessions.new.already'), flash[:notice]
+    end
+  end
+
   private
 
   def login
