@@ -223,18 +223,19 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
       'urn:ietf:wg:oauth:2.0:oob:auto',
       "https://wiki.qed-verein.de/callback\nurn:ietf:wg:oauth:2.0:oob"
     ].each do |uri|
-      client = OauthApplication.new(name: 'Evil', redirect_uri: uri)
+      client = OauthApplication.new(name: 'Evil', redirect_uri: uri, scopes: 'openid')
 
       assert_not client.valid?, "#{uri} must be rejected"
     end
 
     %w[https://qed-verein.de/callback https://gallery.qed-verein.de/callback].each do |uri|
-      assert OauthApplication.new(name: 'Good', redirect_uri: uri).valid?, "#{uri} must be accepted"
+      assert OauthApplication.new(name: 'Good', redirect_uri: uri, scopes: 'openid').valid?, "#{uri} must be accepted"
     end
   end
 
   test 'only confidential clients can be created' do
-    assert_not OauthApplication.new(name: 'SPA', redirect_uri: REDIRECT_URI, confidential: false).valid?
+    assert_not OauthApplication.new(name: 'SPA', redirect_uri: REDIRECT_URI, confidential: false,
+                                    scopes: 'openid').valid?
 
     login(people(:admin))
     post '/admin/privileged_mode'
@@ -245,6 +246,31 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
       }
     end
     assert_includes response.body, 'Öffentliche Clients (ohne Client Secret) sind nicht erlaubt'
+
+    assert_difference -> { OauthApplication.count } do
+      post '/oauth/applications', params: {
+        doorkeeper_application: { name: 'Chat', redirect_uri: REDIRECT_URI, scopes: 'openid', confidential: '1' }
+      }
+    end
+  end
+
+  test 'only clients with scopes can be created' do
+    assert_not OauthApplication.new(name: 'SPA', redirect_uri: REDIRECT_URI, confidential: true, scopes: '').valid?
+    assert_not OauthApplication.new(name: 'SPA', redirect_uri: REDIRECT_URI, confidential: true, scopes: nil).valid?
+    assert_not OauthApplication.new(name: 'SPA', redirect_uri: REDIRECT_URI, confidential: true,
+                                    scopes: '           ').valid?
+
+    login(people(:admin))
+    post '/admin/privileged_mode'
+
+    ['', nil, '     '].each do |scopes|
+      assert_no_difference -> { OauthApplication.count } do
+        post '/oauth/applications', params: {
+          doorkeeper_application: { name: 'SPA', redirect_uri: REDIRECT_URI, scopes: scopes, confidential: '1' }
+        }
+      end
+      assert_includes response.body, 'Muss ausgefüllt werden'
+    end
 
     assert_difference -> { OauthApplication.count } do
       post '/oauth/applications', params: {
