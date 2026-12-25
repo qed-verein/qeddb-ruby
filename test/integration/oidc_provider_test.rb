@@ -239,7 +239,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     code = code_from_redirect
     @person.update_columns(active: false) # rubocop:disable Rails/SkipsModelValidations
 
-    assert_no_difference -> { Doorkeeper::AccessToken.count } do
+    assert_no_difference -> { OauthAccessToken.count } do
       post '/oauth/token', params: token_params(code), headers: client_auth
     end
 
@@ -453,8 +453,10 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_nil OauthApplication.by_uid_and_secret('testclient', 'wrong')
   end
 
-  test 'Doorkeeper uses our client class' do
+  test 'Doorkeeper uses our classes' do
     assert_equal OauthApplication, Doorkeeper.config.application_model
+    assert_equal OauthAccessGrant, Doorkeeper.config.access_grant_model
+    assert_equal OauthAccessToken, Doorkeeper.config.access_token_model
   end
 
   test 'the page for out-of-band codes is gone' do
@@ -471,7 +473,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     login(@person)
 
     %w[urn:ietf:wg:oauth:2.0:oob urn:ietf:wg:oauth:2.0:oob:auto].each do |uri|
-      assert_no_difference -> { Doorkeeper::AccessGrant.count } do
+      assert_no_difference -> { OauthAccessGrant.count } do
         get '/oauth/authorize', params: authorize_params(redirect_uri: uri)
       end
 

@@ -13,6 +13,11 @@ Doorkeeper.configure do
   # Eigene Klasse für Clients um restriktiver sein zu können
   application_class 'OauthApplication'
 
+  # Eigene Klassen für Codes und Tokens, damit die von deaktivierten Personen
+  # ungültig sind (RequiresActiveOwner)
+  access_grant_class 'OauthAccessGrant'
+  access_token_class 'OauthAccessToken'
+
   # Wer ist gerade angemeldet?
   resource_owner_authenticator do
     next current_user if logged_in?
