@@ -17,8 +17,7 @@ Doorkeeper.configure do
   resource_owner_authenticator do
     next current_user if logged_in?
 
-    # Es geht weiter zur Login-Seite. Bei prompt=none (keine return_url) ersetzt das
-    # Gem den Redirect durch login_required, dann darf nichts in der Session bleiben.
+    # Return url nur setzen, wenn sie nicht-leer ist.
     if (return_url = OidcReturnUrl.for(request))
       session[:return_to_url] = return_url
       flash[:notice] = t('sessions.login_required')
@@ -84,20 +83,19 @@ Doorkeeper.configure do
   optional_scopes :profile, :email, :membership, :groups, :events
   enforce_configured_scopes
 
-  # Nur Redirects auf unsere eigene Domain (und in der Entwicklung localhost)
+  # Nur Redirects per HTTPS auf unsere eigene Domain (und in Entwicklung und Tests
+  # localhost).
   forbid_redirect_uri do |uri|
     domain = Rails.application.config.oidc_redirect_domain
     host = uri.host.to_s.downcase
-    allowed = host == domain || host.end_with?(".#{domain}")
-    allowed ||= %w[localhost 127.0.0.1].include?(host) if Rails.env.local?
+    allowed = uri.scheme == 'https' && (host == domain || host.end_with?(".#{domain}"))
+    allowed ||= %w[http https].include?(uri.scheme) && %w[localhost 127.0.0.1].include?(host) if Rails.env.local?
     !allowed
   end
 
-  # Redirects nur per HTTPS. Ausnahme: localhost in Entwicklung und Tests, z.B.
-  # für den Testclient aus den Fixtures (test/fixtures/oauth_applications.yml)
-  force_ssl_in_redirect_uri do |uri|
-    !(Rails.env.local? && %w[localhost 127.0.0.1].include?(uri.host.to_s.downcase))
-  end
+  # Wir testen das für prod bereits strenger in forbid_redirect_uri. Der default hier würde
+  # aber tests kaputt machen.
+  force_ssl_in_redirect_uri false
 
   # Alle Clients sind interne Anwendungen und vertraulich (siehe OauthApplication),
   # daher kein Bestätigungsdialog.

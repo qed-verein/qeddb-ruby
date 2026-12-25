@@ -6,15 +6,22 @@
 # noch einen Login. Den Zeitpunkt des Logins kann die Anwendung trotzdem prüfen, er
 # steht als auth_time im ID-Token.
 module OidcReturnUrl
-  # nil bei prompt=none: Die Anwendung will nur wissen, ob jemand eingeloggt ist. Ein
-  # späterer Login in der QEDDB hat damit nichts zu tun.
+  # Nur mit diesen Werten von prompt geht es nach dem Login weiter.
+  RESUMABLE_PROMPTS = %w[login consent create].freeze
+
+  # Die URL landet im Session-Cookie. Wenn dieser enkodiert 4kb übersteigen
+  # würde, werfen wir einen 500er. Dann ist kein redirect besser.
+  MAX_BYTES = 1500
+
+  # nil, wenn es nach dem Login nicht zur Anwendung zurückgehen soll oder kann
   def self.for(request)
     prompts = request.query_parameters['prompt'].to_s.split
-    return if prompts.include?('none')
+    return if (prompts - RESUMABLE_PROMPTS).any?
 
     prompts.delete('login')
     query = request.query_parameters.except('prompt', 'max_age')
     query['prompt'] = prompts.join(' ') if prompts.any?
-    query.empty? ? request.path : "#{request.path}?#{query.to_query}"
+    url = query.empty? ? request.path : "#{request.path}?#{query.to_query}"
+    url if url.bytesize <= MAX_BYTES
   end
 end
