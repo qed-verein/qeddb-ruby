@@ -1,5 +1,5 @@
 class SessionsController < ApplicationController
-  skip_before_action :require_login, only: %i[new create]
+  skip_before_action :require_login, only: %i[new create destroy]
 
   # Ein Benutzer ruft das Loginformular auf
   def new
