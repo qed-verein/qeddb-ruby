@@ -15,6 +15,9 @@ class OauthApplication < ApplicationRecord
   # nochmal auf Sicherheit überprüft werden.
   validates :confidential, inclusion: { in: [true] }
 
+  # Eine leere Liste hier würde einem Zugriff auf alles entsprechen.
+  validates :scopes, presence: true
+
   private
 
   def no_out_of_band_redirect_uri
