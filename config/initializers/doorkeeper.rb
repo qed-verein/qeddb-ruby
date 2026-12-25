@@ -36,7 +36,11 @@ Doorkeeper.configure do
   admin_authenticator do
     if logged_in?
       user_context = ApplicationController::UserContext.new(current_user, session[:mode])
-      head :forbidden unless OauthApplicationPolicy.new(user_context, OauthApplication).index?
+      unless OauthApplicationPolicy.new(user_context, OauthApplication).index?
+        # Wie ApplicationController#access_denied_handler
+        flash[:alert] = t('sessions.access_denied')
+        redirect_to root_path
+      end
     else
       session[:return_to_url] = request.fullpath
       redirect_to login_path

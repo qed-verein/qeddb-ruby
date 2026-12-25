@@ -532,13 +532,15 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     login(@person)
     get '/oauth/applications'
 
-    assert_response :forbidden
+    assert_redirected_to root_path
+    assert_equal I18n.t('sessions.access_denied'), flash[:alert]
 
     delete logout_path
     login(people(:admin))
     get '/oauth/applications'
 
-    assert_response :forbidden
+    assert_redirected_to root_path
+    assert_equal I18n.t('sessions.access_denied'), flash[:alert]
 
     post '/admin/privileged_mode'
     get '/oauth/applications'
