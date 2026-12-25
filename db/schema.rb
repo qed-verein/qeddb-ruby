@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_111925) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_120000) do
   create_table "addresses", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "addressable_type"
     t.integer "addressable_id"
@@ -146,6 +146,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_111925) do
     t.string "code_challenge_method"
     t.datetime "created_at", null: false
     t.datetime "revoked_at"
+    t.bigint "auth_time"
     t.index ["application_id"], name: "index_oauth_access_grants_on_application_id"
     t.index ["resource_owner_id"], name: "index_oauth_access_grants_on_resource_owner_id"
     t.index ["token"], name: "index_oauth_access_grants_on_token", unique: true
@@ -161,6 +162,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_111925) do
     t.datetime "created_at", null: false
     t.datetime "revoked_at"
     t.string "previous_refresh_token", default: "", null: false
+    t.bigint "auth_time"
     t.index ["application_id"], name: "index_oauth_access_tokens_on_application_id"
     t.index ["refresh_token"], name: "index_oauth_access_tokens_on_refresh_token", unique: true
     t.index ["resource_owner_id"], name: "index_oauth_access_tokens_on_resource_owner_id"

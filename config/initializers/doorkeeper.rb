@@ -64,6 +64,9 @@ Doorkeeper.configure do
   access_token_expires_in 15.minutes
   revoke_previous_authorization_code_token
 
+  # Zeitpunkt des Logins, wird vom Code ans Token weitergegeben
+  custom_access_token_attributes [:auth_time]
+
   # Tokens und Client Secrets werden nur gehasht gespeichert. Das Secret wird
   # nur einmal direkt nach dem Anlegen eines Clients angezeigt.
   hash_token_secrets

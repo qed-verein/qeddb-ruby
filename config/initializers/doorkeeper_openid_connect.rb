@@ -47,6 +47,9 @@ Doorkeeper::OpenidConnect.configure do
     session[:auth_time]
   end
 
+  # Für den Claim auth_time im ID-Token. Pflicht, wenn der Client max_age mitschickt.
+  auth_time_from_access_token(&:auth_time)
+
   reauthenticate_resource_owner do |_resource_owner, return_to|
     logout
     session[:return_to_url] = return_to
