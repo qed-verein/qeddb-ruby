@@ -195,6 +195,37 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_redirected_to login_path
   end
 
+  test 'access tokens of deactivated people are refused' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params
+    access_token = exchange_code(code_from_redirect)['access_token']
+    @person.update_columns(active: false) # rubocop:disable Rails/SkipsModelValidations
+
+    get '/oauth/userinfo', headers: { 'Authorization' => "Bearer #{access_token}" }
+
+    assert_response :unauthorized
+    assert_includes response.headers['WWW-Authenticate'], 'invalid_token'
+
+    post '/oauth/introspect', params: { token: access_token }, headers: client_auth
+
+    assert_response :success
+    assert_equal({ 'active' => false }, response.parsed_body)
+  end
+
+  test 'codes of deactivated people cannot be exchanged' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params
+    code = code_from_redirect
+    @person.update_columns(active: false) # rubocop:disable Rails/SkipsModelValidations
+
+    assert_no_difference -> { Doorkeeper::AccessToken.count } do
+      post '/oauth/token', params: token_params(code), headers: client_auth
+    end
+
+    assert_response :bad_request
+    assert_equal 'invalid_grant', response.parsed_body['error']
+  end
+
   test 'prompt=none without a session returns login_required instead of showing a form' do
     get '/oauth/authorize', params: authorize_params(prompt: 'none')
 
