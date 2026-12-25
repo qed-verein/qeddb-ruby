@@ -9,7 +9,9 @@ class SessionsController < ApplicationController
 
   # Der Benutzer hat das ausgefüllte Loginformular abgeschickt
   def create
-    redirect_to root_url, notice: t('.already') if logged_in?
+    # Z.B. wenn das Loginformular in zwei Tabs offen war
+    return redirect_to root_url, notice: t('sessions.new.already') if logged_in?
+
     @person = login(params[:account_name], params[:password])
     if @person
       session[:auth_time] = Time.current.to_i
