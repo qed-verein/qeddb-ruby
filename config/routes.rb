@@ -9,8 +9,9 @@ Rails.application.routes.draw do
   match '/oauth/authorize/native', to: ->(_env) { [404, {}, []] }, via: :all
 
   use_doorkeeper do
-    # Nur relevant für 3rd-party clients
-    skip_controllers :authorized_applications
+    # authorized_applications ist nur relevant für 3rd-party clients, token_info
+    # (/oauth/token/info) benutzt keine unserer Anwendungen
+    skip_controllers :authorized_applications, :token_info
   end
   use_doorkeeper_openid_connect
 
