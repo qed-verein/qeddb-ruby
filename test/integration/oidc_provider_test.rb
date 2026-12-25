@@ -445,6 +445,29 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'only clients with the scope openid can be created' do
+    client = OauthApplication.new(name: 'Chat', redirect_uri: REDIRECT_URI, scopes: 'profile groups')
+
+    assert_not client.valid?
+    assert client.errors.of_kind?(:scopes, :openid_missing)
+  end
+
+  test 'requests without the scope openid give no access to data and still respect prompt' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params(scope: 'profile')
+    tokens = exchange_code(code_from_redirect)
+
+    assert_not_includes tokens.keys, 'id_token'
+
+    get '/oauth/userinfo', headers: { 'Authorization' => "Bearer #{tokens['access_token']}" }
+
+    assert_response :forbidden
+
+    get '/oauth/authorize', params: authorize_params(scope: 'profile', prompt: 'login')
+
+    assert_redirected_to login_path
+  end
+
   test 'the test client from the fixtures is valid and has the documented secret' do
     client = oauth_applications(:testclient)
 
