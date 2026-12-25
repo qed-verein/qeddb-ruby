@@ -501,6 +501,12 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, 'Bitte'
   end
 
+  test 'the unused token info endpoint is gone' do
+    get '/oauth/token/info'
+
+    assert_response :not_found
+  end
+
   # Doorkeeper hält Out-of-Band-URIs zwar immer für gültig, verlangt aber, dass
   # sie beim Client gespeichert sind. Das verhindert OauthApplication.
   test 'clients cannot request an out-of-band redirect they are not registered for' do
