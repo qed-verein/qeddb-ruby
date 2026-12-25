@@ -70,6 +70,15 @@ Doorkeeper.configure do
   # Zeitpunkt des Logins, wird vom Code ans Token weitergegeben
   custom_access_token_attributes [:auth_time]
 
+  # Doorkeeper übernimmt custom_access_token_attributes aus den URL-Parametern. Der
+  # Zeitpunkt des Logins muss aber aus der Session kommen, sonst könnte man ihn mit
+  # ?auth_time=... fälschen. Ein übergebener Wert wird daher immer überschrieben.
+  before_successful_authorization do |controller, context|
+    # Beim Einlösen des Codes (/oauth/token) gibt es weder pre_auth noch Session
+    pre_auth = context&.pre_auth
+    pre_auth.custom_access_token_attributes[:auth_time] = controller.session[:auth_time] if pre_auth
+  end
+
   # Tokens und Client Secrets werden nur gehasht gespeichert. Das Secret wird
   # nur einmal direkt nach dem Anlegen eines Clients angezeigt.
   hash_token_secrets
