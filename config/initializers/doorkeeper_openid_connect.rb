@@ -33,6 +33,19 @@ Rails.application.config.oidc_issuer =
     raise 'QEDDB_OIDC_ISSUER ist nicht gesetzt (siehe config/initializers/doorkeeper_openid_connect.rb)'
   end
 
+# Die Endpoints im Discovery-Dokument benutzen default_url_options (RAILS_HTTP_*, siehe
+# config/application.rb). Passen die nicht zum Issuer, scheitert jeder Login.
+if Rails.env.production?
+  options = Rails.application.config.action_controller.default_url_options
+  base_url = "#{options[:protocol]}://#{options[:host]}:#{options[:port]}"
+  issuer_uri = URI.parse(Rails.application.config.oidc_issuer)
+  base_uri = URI.parse(base_url)
+  unless %i[scheme host port].all? { |part| issuer_uri.public_send(part) == base_uri.public_send(part) }
+    raise "QEDDB_OIDC_ISSUER (#{issuer_uri}) passt nicht zu RAILS_HTTP_PROTOCOL, RAILS_HTTP_HOST und " \
+          "RAILS_HTTP_PORT (#{base_url}), siehe README.md"
+  end
+end
+
 Doorkeeper::OpenidConnect.configure do
   issuer Rails.application.config.oidc_issuer
   signing_key oidc_signing_keys
