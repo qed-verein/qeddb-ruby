@@ -54,6 +54,49 @@ jobs:
       - name: Run Prettier in check mode
         run: yarn prettier --check .
 
+  unit_tests:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=3
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: mysql2://root:root@127.0.0.1:3306/qeddb-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Set up Yarn
+        run: corepack enable
+
+      # Die Seiten binden CSS und JavaScript aus node_modules ein
+      - name: Install JavaScript dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Prepare database
+        run: bin/rails db:create db:schema:load
+
+      - name: Run unit tests
+        run: bin/rails test
+
   cypress:
     runs-on: ubuntu-latest
     services:
