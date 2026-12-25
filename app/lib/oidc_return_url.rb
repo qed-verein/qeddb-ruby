@@ -13,15 +13,24 @@ module OidcReturnUrl
   # würde, werfen wir einen 500er. Dann ist kein redirect besser.
   MAX_BYTES = 1500
 
+  # Kann es mit diesem prompt nach einem Login weitergehen?
+  def self.resumable?(request)
+    (prompts(request) - RESUMABLE_PROMPTS).empty?
+  end
+
   # nil, wenn es nach dem Login nicht zur Anwendung zurückgehen soll oder kann
   def self.for(request)
-    prompts = request.query_parameters['prompt'].to_s.split
-    return if (prompts - RESUMABLE_PROMPTS).any?
+    return unless resumable?(request)
 
-    prompts.delete('login')
+    prompts = prompts(request) - ['login']
     query = request.query_parameters.except('prompt', 'max_age')
     query['prompt'] = prompts.join(' ') if prompts.any?
     url = query.empty? ? request.path : "#{request.path}?#{query.to_query}"
     url if url.bytesize <= MAX_BYTES
   end
+
+  def self.prompts(request)
+    request.query_parameters['prompt'].to_s.split
+  end
+  private_class_method :prompts
 end

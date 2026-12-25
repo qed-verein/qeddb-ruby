@@ -302,6 +302,17 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'requests that cannot succeed do not log people out' do
+    login(@person)
+    get '/oauth/authorize', params: authorize_params(prompt: 'login select_account')
+
+    assert_redirected_to(/error=login_required/)
+
+    get person_path(@person)
+
+    assert_response :success
+  end
+
   test 'prompt=consent shows a form that keeps all parameters including the nonce' do
     get '/oauth/authorize', params: authorize_params(prompt: 'consent', nonce: 'n-0S6_WzA2Mj')
 

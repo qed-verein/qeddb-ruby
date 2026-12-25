@@ -51,6 +51,10 @@ Doorkeeper::OpenidConnect.configure do
   auth_time_from_access_token(&:auth_time)
 
   reauthenticate_resource_owner do |_resource_owner, _return_to|
+    # Z.B. bei prompt="login select_account" ginge es nach dem Login nicht weiter. Dann
+    # nicht ausloggen, ohne Redirect bekommt die Anwendung den Fehler login_required.
+    next unless OidcReturnUrl.resumable?(request)
+
     logout
     session[:return_to_url] = OidcReturnUrl.for(request)
     redirect_to login_path
