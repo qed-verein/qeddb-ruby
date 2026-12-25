@@ -26,7 +26,7 @@ class DoorkeeperTranslationsTest < ActiveSupport::TestCase
     keys.uniq.reject { |key| key.start_with?(*IGNORED_PREFIXES) || unoffered_scope?(key) }
   end
 
-  # Texte für Scopes, die wir gar nicht anbieten (z.B. email), werden nie angezeigt
+  # Texte für Scopes, die wir gar nicht anbieten (z.B. phone), werden nie angezeigt
   def unoffered_scope?(key)
     return false unless key.start_with?('doorkeeper.scopes.')
 

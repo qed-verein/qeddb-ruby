@@ -11,5 +11,5 @@ testclient:
   uid: testclient
   secret: <%= Doorkeeper::SecretStoring::Sha256Hash.transform_secret('testsecret') %>
   redirect_uri: http://localhost:8080/callback
-  scopes: openid profile membership roles events
+  scopes: openid profile email membership groups events
   confidential: true
