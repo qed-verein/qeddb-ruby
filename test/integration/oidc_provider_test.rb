@@ -149,7 +149,7 @@ class OidcProviderTest < ActionDispatch::IntegrationTest
       claims = decode_id_token(tokens['id_token'])
       get '/oauth/userinfo', headers: { 'Authorization' => "Bearer #{tokens['access_token']}" }
 
-      assert_equal "person-#{person.id}@oidc.invalid", claims['email']
+      assert_equal "person-#{person.id}@qed.oidc.invalid", claims['email']
       assert_equal claims['email'], response.parsed_body['email']
       delete logout_path
     end

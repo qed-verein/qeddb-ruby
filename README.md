@@ -118,7 +118,7 @@ Die Person wird über den Claim `sub` (die Personen-ID) identifiziert. Weitere D
 | ------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `openid`     | `sub`                        | Personen-ID                                                                                                                                           |
 | `profile`    | `preferred_username`, `name` | Accountname und voller Name                                                                                                                           |
-| `email`      | `email`                      | Platzhalter `person-<sub>@oidc.invalid`, **nicht** die echte Adresse                                                                                  |
+| `email`      | `email`                      | Platzhalter `person-<sub>@qed.oidc.invalid`, **nicht** die echte Adresse                                                                              |
 | `membership` | `qed_member`                 | `true`, wenn die Person derzeit Vereinsmitglied ist                                                                                                   |
 | `groups`     | `groups`                     | Feste Rollen statt Gruppentitel: `admins` (Webmaster), `board_members` (Vorstand), dazu `members` oder `externals` je nach aktuellem Mitgliedsstatus. |
 | `events`     | `events`                     | Veranstaltungen mit ausstehender oder bestätigter Anmeldung als `[{"id": …, "title": …}]`.                                                            |
