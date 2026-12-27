@@ -73,7 +73,7 @@ Doorkeeper.configure do
   # /oauth/userinfo benötigt, daher kurze Laufzeit und keine Refresh Tokens:
   # die Anwendungen verwalten ihre Sessions selbst.
   authorization_code_expires_in 5.minutes
-  access_token_expires_in 15.minutes
+  access_token_expires_in 5.minutes
   revoke_previous_authorization_code_token
 
   # Zeitpunkt des Logins, wird vom Code ans Token weitergegeben
