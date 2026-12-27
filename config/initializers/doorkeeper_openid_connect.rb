@@ -100,7 +100,7 @@ Doorkeeper::OpenidConnect.configure do
     claim(:name, scope: :profile, response: both) { |person, _, _| person.full_name }
 
     # email: Platzhalter, NICHT die echte Adresse. Manche Clients (z.B. Drupal)
-    # verlangen eine eindeutige Adresse pro Account. Die QEDDb garantiert das nicht.
+    # verlangen eine eindeutige Adresse pro Account. Die QEDDB garantiert das nicht.
     claim(:email, scope: :email, response: both) { |person, _, _| "person-#{person.id}@qed.oidc.invalid" }
 
     # membership: Ist die Person derzeit Vereinsmitglied?
