@@ -8,7 +8,7 @@ ruby '>= 4.0.0'
 gem 'mysql2'
 
 ## PaperTrail for Version managment
-gem 'paper_trail', '~> 17.0.0'
+gem 'paper_trail', '~> 17.0.1'
 # Pundit for Authorization
 gem 'pundit', '~> 2.5.2'
 # Pundit Implications to handle permission implications
