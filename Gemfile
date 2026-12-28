@@ -36,7 +36,7 @@ gem 'puma', '~> 8.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.15'
 
-gem 'csv', '~> 3.3'
+gem 'csv', '~> 3.4'
 
 # Internationalization
 gem 'rails-i18n'
