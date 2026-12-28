@@ -15,6 +15,11 @@ gem 'pundit', '~> 2.5.2'
 gem 'pundit_implications', '~> 0.1.1'
 # Sorcery for Authentification
 gem 'sorcery', '~> 0.19.0'
+# Doorkeeper als OAuth2/OpenID-Connect-Provider (Login für andere Anwendungen)
+gem 'doorkeeper', '~> 5.9'
+gem 'doorkeeper-openid_connect', '~> 1.10'
+# Deutsche Texte für Doorkeeper
+gem 'doorkeeper-i18n', '~> 5.2'
 # awesome_print for Object Rendering
 gem 'awesome_print', '~> 1.9.2'
 # pagy for Paging

@@ -4,6 +4,17 @@ Rails.application.routes.draw do
   delete '/logout', to: 'sessions#destroy'
   get '/logout', to: 'sessions#destroy'
 
+  # Seite für Out-of-Band-Codes abschalten. Das würde einen Code zum manuellen
+  # Eingeben anzeigen, was anfällig für Fischereien ist.
+  match '/oauth/authorize/native', to: ->(_env) { [404, {}, []] }, via: :all
+
+  use_doorkeeper do
+    # authorized_applications ist nur relevant für 3rd-party clients, token_info
+    # (/oauth/token/info) benutzt keine unserer Anwendungen
+    skip_controllers :authorized_applications, :token_info
+  end
+  use_doorkeeper_openid_connect
+
   get '/export', to: 'export#prepare'
   post '/export', to: 'export#export'
   get '/import', to: 'import#prepare'
