@@ -226,7 +226,7 @@ GEM
       rack (>= 1.2, < 4)
       snaky_hash (~> 2.0, >= 2.0.9)
       version_gem (~> 1.1, >= 1.1.17)
-    pagy (43.8.9)
+    pagy (43.8.16)
       json
       uri
       yaml
@@ -451,7 +451,7 @@ DEPENDENCIES
   material_icons (~> 4.0.0)
   minitest (~> 6.1)
   mysql2
-  pagy (~> 43.8.9)
+  pagy (~> 43.8.16)
   paper_trail (~> 17.0.1)
   puma (~> 8.2)
   pundit (~> 2.5.2)
@@ -555,7 +555,7 @@ CHECKSUMS
   oauth (1.1.9) sha256=8f400c7e24983bf5d8e5f165c81e668f72a33d1ccb2b9ed5e666418e0101f1b3
   oauth-tty (1.0.13) sha256=71ad5f93ceea6fd21fe9a731dc02a4b892c5de9d77e0b303e81bd73f9daeb4a3
   oauth2 (2.1.0) sha256=69925a45030c231cdca3ef4a54a8e848e5319f12c3fdbbfa5065dfbeb4efe835
-  pagy (43.8.9) sha256=fe8545b54417d6e344b02bf1ef62cee7597987b551f724e547fa465a96394457
+  pagy (43.8.16) sha256=71b60c360e0d11afade0818c33d9a11246b2188d88073862d0c67211374696c8
   paper_trail (17.0.1) sha256=c7cec9ba3b3bfc6de8a54abd972be4197836b8fd1d5fe1b0b87892ed340956da
   parallel (2.3.1) sha256=3cec4d2f5dadff562e50599f1f36cab8742e14c346bfc6404fbf645369532bca
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f

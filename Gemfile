@@ -18,7 +18,7 @@ gem 'sorcery', '~> 0.19.0'
 # awesome_print for Object Rendering
 gem 'awesome_print', '~> 1.9.2'
 # pagy for Paging
-gem 'pagy', '~> 43.8.9'
+gem 'pagy', '~> 43.8.16'
 # scenic for migrating views
 gem 'scenic', '~> 1.9.0'
 gem 'scenic-mysql_adapter'
