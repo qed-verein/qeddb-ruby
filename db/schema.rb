@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_28_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_120000) do
   create_table "addresses", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "addressable_type"
     t.integer "addressable_id"
@@ -250,7 +250,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_200000) do
     t.index ["mailinglist_id"], name: "index_subscriptions_on_mailinglist_id"
   end
 
-  create_table "unsubscribe_tokens", primary_key: "token", id: :string, charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+  create_table "unsubscribe_tokens", primary_key: "token_digest", id: { type: :string, limit: 64 }, charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "address", null: false
     t.datetime "expires", null: false
     t.bigint "mailinglist_id", null: false

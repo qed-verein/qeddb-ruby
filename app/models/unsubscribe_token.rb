@@ -1,10 +1,15 @@
-# Das Mailinglistenskript erzeugt die UnsubscribeToken.
-# Mit denen kann man sich von außen ohne Anmeldung von Listen abmelden
+# Das Mailinglistenskript erzeugt die UnsubscribeToken und speichert dessen
+# SHA-256-Hash in lowercase in der Datenbank. Mit denen kann man sich von
+# außen ohne Anmeldung von Listen abmelden.
 
 class UnsubscribeToken < ApplicationRecord
-  self.primary_key = :token
+  self.primary_key = :token_digest
 
   belongs_to :mailinglist
+
+  def self.digest(token)
+    Digest::SHA256.hexdigest(token)
+  end
 
   def expired?
     expires < Time.current

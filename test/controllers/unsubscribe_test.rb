@@ -4,8 +4,15 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
   ADDRESS = 'abmelden@example.com'.freeze
 
   def create_token(mailinglist, address: ADDRESS, expires: 1.day.from_now)
-    UnsubscribeToken.create!(token: SecureRandom.hex(16), address: address,
-                             expires: expires, mailinglist: mailinglist)
+    raw_token = SecureRandom.urlsafe_base64(32)
+    token = UnsubscribeToken.create!(token_digest: Digest::SHA256.hexdigest(raw_token), address: address,
+                                     expires: expires, mailinglist: mailinglist)
+    raw_tokens[token] = raw_token
+    token
+  end
+
+  def raw_tokens
+    @raw_tokens ||= {}
   end
 
   def create_mailinglist(receiver_group)
@@ -21,9 +28,10 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     @mailinglist.subscriptions.create!(email_address: ADDRESS, as_receiver: true)
     token = create_token(@mailinglist)
 
-    get unsubscribe_path(token.token)
+    get unsubscribe_path(raw_tokens[token])
 
     assert_response :success
+    assert_select 'form[action=?]', unsubscribe_path(raw_tokens[token])
     assert @mailinglist.subscriptions.find_by(email_address: ADDRESS).as_receiver
   end
 
@@ -31,7 +39,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     @mailinglist.subscriptions.create!(email_address: ADDRESS, as_receiver: true, as_sender: true)
     token = create_token(@mailinglist)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :success
     subscription = @mailinglist.subscriptions.find_by(email_address: ADDRESS)
@@ -44,14 +52,14 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     other = create_token(@mailinglist)
     other_list = create_token(mailinglists(:mailinglist_fruehaka_2026_austausch))
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :success
-    assert_not UnsubscribeToken.exists?(token.token)
-    assert_not UnsubscribeToken.exists?(other.token)
-    assert UnsubscribeToken.exists?(other_list.token)
+    assert_not UnsubscribeToken.exists?(token.token_digest)
+    assert_not UnsubscribeToken.exists?(other.token_digest)
+    assert UnsubscribeToken.exists?(other_list.token_digest)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
     assert_response :not_found
   end
 
@@ -62,7 +70,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     assert_predicate token, :subscribed?
 
     assert_difference -> { mailinglist.subscriptions.count }, 1 do
-      post unsubscribe_path(token.token)
+      post unsubscribe_path(raw_tokens[token])
     end
 
     assert_response :success
@@ -80,7 +88,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     token = create_token(mailinglist, address: address)
 
     assert_no_difference -> { mailinglist.subscriptions.count } do
-      post unsubscribe_path(token.token)
+      post unsubscribe_path(raw_tokens[token])
     end
 
     assert_response :success
@@ -92,7 +100,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     token = create_token(@mailinglist)
 
     assert_no_difference -> { @mailinglist.subscriptions.count } do
-      post unsubscribe_path(token.token)
+      post unsubscribe_path(raw_tokens[token])
     end
 
     assert_response :success
@@ -106,7 +114,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     assert_predicate token, :subscribed?
 
     assert_no_difference -> { mailinglist.subscriptions.count } do
-      post unsubscribe_path(token.token)
+      post unsubscribe_path(raw_tokens[token])
     end
 
     assert_response :success
@@ -125,7 +133,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     mailinglist.subscriptions.create!(email_address: person.email_address, as_receiver: true)
     token = create_token(mailinglist, address: person.email_address)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :success
     assert_not mailinglist.subscriptions.exists?(email_address: person.email_address)
@@ -141,7 +149,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     mailinglist.subscriptions.create!(email_address: ADDRESS, as_receiver: true)
     token = create_token(mailinglist)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :success
     assert_not mailinglist.subscriptions.exists?(email_address: ADDRESS)
@@ -154,7 +162,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     assert_not person.valid?
     token = create_token(mailinglist, address: person.email_address)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :success
     assert_not person.reload.newsletter
@@ -166,7 +174,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     person.update!(newsletter: true)
     token = create_token(mailinglist, address: person.email_address)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :success
     assert person.reload.newsletter
@@ -177,7 +185,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     mailinglist.subscriptions.create!(email_address: ADDRESS, as_receiver: true)
     token = create_token(mailinglist)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :success
     assert_not mailinglist.subscriptions.find_by(email_address: ADDRESS).as_receiver
@@ -187,7 +195,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     ActionController::Base.allow_forgery_protection = true
     token = create_token(@mailinglist)
 
-    post unsubscribe_path(token.token), params: { 'List-Unsubscribe' => 'One-Click' }
+    post unsubscribe_path(raw_tokens[token]), params: { 'List-Unsubscribe' => 'One-Click' }
 
     assert_response :success
   ensure
@@ -197,7 +205,7 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
   test 'expired and unknown tokens are rejected' do
     token = create_token(@mailinglist, expires: 1.minute.ago)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
     assert_response :not_found
 
     post unsubscribe_path('does-not-exist')
@@ -206,11 +214,19 @@ class UnsubscribeTest < ActionDispatch::IntegrationTest
     assert_not @mailinglist.subscriptions.exists?(email_address: ADDRESS)
   end
 
+  test 'the stored digest does not work as a token' do
+    token = create_token(@mailinglist)
+
+    post unsubscribe_path(token.token_digest)
+
+    assert_response :not_found
+  end
+
   test 'mailinglists without can_unsubscribe are rejected' do
     mailinglist = mailinglists(:mailinglist_akademie_2026_teilis)
     token = create_token(mailinglist)
 
-    post unsubscribe_path(token.token)
+    post unsubscribe_path(raw_tokens[token])
 
     assert_response :forbidden
     assert_not mailinglist.subscriptions.exists?(email_address: ADDRESS)

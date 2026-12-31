@@ -3,12 +3,12 @@ require 'test_helper'
 class UnsubscribeTokenCleanupJobTest < ActiveJob::TestCase
   test 'deletes expired tokens and keeps all others' do
     expired = unsubscribe_tokens(:unsubscribe_expired)
-    valid = UnsubscribeToken.where.not(token: expired.token).pluck(:token)
+    valid = UnsubscribeToken.where.not(token_digest: expired.token_digest).pluck(:token_digest)
     assert_not_empty valid
 
     UnsubscribeTokenCleanupJob.perform_now
 
-    assert_equal valid.sort, UnsubscribeToken.pluck(:token).sort
+    assert_equal valid.sort, UnsubscribeToken.pluck(:token_digest).sort
   end
 
   test 'only deletes a token once its expiry time has passed' do
@@ -17,11 +17,11 @@ class UnsubscribeTokenCleanupJobTest < ActiveJob::TestCase
     token.update!(expires: Time.current)
 
     UnsubscribeTokenCleanupJob.perform_now
-    assert UnsubscribeToken.exists?(token.token)
+    assert UnsubscribeToken.exists?(token.token_digest)
 
     travel 1.second
     UnsubscribeTokenCleanupJob.perform_now
-    assert_not UnsubscribeToken.exists?(token.token)
+    assert_not UnsubscribeToken.exists?(token.token_digest)
   end
 
   test 'is scheduled once a day in production' do

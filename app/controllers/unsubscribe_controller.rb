@@ -20,7 +20,8 @@ class UnsubscribeController < ApplicationController
   private
 
   def load_token
-    @token = UnsubscribeToken.includes(:mailinglist).find_by(token: params[:token])
+    @token = UnsubscribeToken.includes(:mailinglist)
+                             .find_by(token_digest: UnsubscribeToken.digest(params[:token]))
     if @token.nil? || @token.expired?
       render :invalid, status: :not_found
     elsif !@token.mailinglist.can_unsubscribe

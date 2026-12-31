@@ -2,7 +2,7 @@
 <% names = { address: @token.address, mailinglist: @token.mailinglist.title } %>
 
 <div class="login">
-  <%= form_tag unsubscribe_path(@token.token), method: :post do %>
+  <%= form_tag unsubscribe_path(params[:token]), method: :post do %>
     <fieldset>
       <legend><%= t(".title") %></legend>
       <% if @token.subscribed? %>
