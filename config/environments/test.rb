@@ -28,6 +28,11 @@ Rails.application.configure do
   # Disable request forgery protection in test environment.
   config.action_controller.allow_forgery_protection = false
 
+  # Jobs nur sammeln statt sie einzureihen, sonst funktioniert z.B. assert_enqueued_with nicht.
+  config.active_job.queue_adapter = :test
+  # Die Modelle von Solid Queue (z.B. RecurringTask) brauchen trotzdem ihre Datenbank
+  config.solid_queue.connects_to = { database: { writing: :queue } }
+
   # Store uploaded files on the local file system in a temporary directory.
   config.active_storage.service = :test
 

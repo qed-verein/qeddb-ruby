@@ -70,6 +70,7 @@ jobs:
           --health-retries=3
     env:
       DATABASE_URL: mysql2://root:root@127.0.0.1:3306/qeddb-ci
+      QUEUE_DATABASE_URL: mysql2://root:root@127.0.0.1:3306/qeddb-ci-queue
     steps:
       - uses: actions/checkout@v4
 

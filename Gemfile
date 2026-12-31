@@ -70,3 +70,5 @@ group :test do
   # Adds support for Capybara system testing and selenium driver
   gem 'minitest', '~> 6.1'
 end
+
+gem 'solid_queue', '~> 1.7'
