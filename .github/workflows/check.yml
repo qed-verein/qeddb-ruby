@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Wird von nix-update.yml für Dependabot-PRs gestartet
+  workflow_dispatch:
 
 jobs:
   rubocop:
@@ -53,6 +55,32 @@ jobs:
 
       - name: Run Prettier in check mode
         run: yarn prettier --check .
+
+  nix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Nix
+        uses: cachix/install-nix-action@v31
+
+      - name: Cache Nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('nix/**', 'flake.*', 'Gemfile*', 'yarn.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 1G
+
+      - name: Run flake checks
+        run: nix flake check --print-build-logs
+
+      # GC-Roots, damit die selbst gebauten Gems (v.a. typst) und node_modules im Cache landen.
+      # Alles andere kommt schnell genug von cache.nixos.org.
+      - name: Keep build results for the cache
+        run: |
+          nix build .#default --out-link result-qeddb
+          nix build .#gems --out-link result-gems
+          nix build .#default.nodeModules --out-link result-node-modules
 
   cypress:
     runs-on: ubuntu-latest

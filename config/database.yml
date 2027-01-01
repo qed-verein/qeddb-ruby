@@ -1,9 +1,11 @@
 default: &default
   adapter: mysql2
   # In docker compose "mariadb"
-  host: <%= ENV.fetch('DB_HOST', 'localhost') %>
-  username: root
-  password: root
+  host: <%= ENV.fetch('DB_HOST', 'localhost').to_json %>
+  # Für Verbindungen über einen Unix-Socket (z.B. im NixOS-Modul)
+  socket: <%= ENV.fetch('DB_SOCKET', nil).to_json %>
+  username: <%= ENV.fetch('DB_USERNAME', 'root').to_json %>
+  password: <%= ENV.fetch('DB_PASSWORD', 'root').to_json %>
   timeout: 5000
 
 development:
@@ -19,4 +21,4 @@ test:
 
 production:
   <<: *default
-  database: qeddb
+  database: <%= ENV.fetch('DB_NAME', 'qeddb').to_json %>
